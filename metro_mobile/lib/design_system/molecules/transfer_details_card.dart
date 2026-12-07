@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:metro_mobile/design_system/organisms/mascot/mascot_toast.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:metro_mobile/design_system/molecules/metro_card.dart';
+import 'package:metro_mobile/design_system/organisms/mascot/mascot_toast.dart';
 import 'package:metro_mobile/design_system/theme/metro_colors_ext.dart';
 import 'package:metro_mobile/design_system/tokens/spacing.dart';
 import 'package:metro_mobile/l10n/l10n.dart';

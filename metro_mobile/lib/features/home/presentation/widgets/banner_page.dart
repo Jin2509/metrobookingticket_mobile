@@ -5,7 +5,7 @@ import 'package:metro_mobile/features/home/data/home_banner_source.dart';
 
 /// Một trang của băng banner: ảnh, lớp phủ tối và chữ. Chỉ mở màn trong app.
 class BannerPage extends StatelessWidget {
-  const BannerPage({required this.banner});
+  const BannerPage({required this.banner, super.key});
 
   final HomeBanner banner;
 

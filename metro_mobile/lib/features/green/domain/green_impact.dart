@@ -36,7 +36,7 @@ enum TravelMode {
   motorbike(GreenFactors.motorbikeKgPerKm, GreenFactors.motorbikeRoadM2),
   car(GreenFactors.carKgPerKm, GreenFactors.carRoadM2);
 
-  const TravelMode(this.kgPerKm, this.roadM2);
+  TravelMode(this.kgPerKm, this.roadM2);
 
   final double kgPerKm;
   final double roadM2;
@@ -92,7 +92,7 @@ class GreenSummary {
   int get cpoint => (savedKg * cpointPerKg).floor();
 }
 
-/// CPoint (Carbon Point): thang ưu đãi quy từ CO2 đã bớt, không bị trừ khi dùng.
+/// CPoint (Carbon Point): ưu đãi theo CO2 tiết kiệm, không trừ khi dùng.
 const cpointPerKg = 100;
 
 /// Bốn cấp độ theo lượng CO2 đã bớt.
@@ -102,7 +102,7 @@ enum GreenTier {
   tree(5, 20, 5),
   forest(20, null, 8);
 
-  const GreenTier(this.fromKg, this.toKg, this.discountPercent);
+  GreenTier(this.fromKg, this.toKg, this.discountPercent);
 
   final double fromKg;
   final double? toKg;

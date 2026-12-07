@@ -5,8 +5,8 @@ import 'package:metro_mobile/features/forecast/domain/repositories/forecast_repo
 
 typedef _Json = Map<String, Object?>;
 
-/// Backend chưa có các endpoint này. Đây là hợp đồng đề xuất để hai bên thống
-/// nhất; khi đổi cách tính (quy tắc, thống kê, ML) app không phải sửa.
+/// Forecast is a time-based estimate; the backend may change its calculation
+/// without changing this response contract.
 class ForecastRemoteSource implements ForecastRepository {
   const ForecastRemoteSource(this._dio);
   final Dio _dio;
@@ -20,7 +20,7 @@ class ForecastRemoteSource implements ForecastRepository {
   ) async {
     try {
       final res = await _dio.get<_Json>(
-        '/api/stations/$stationId/forecast',
+        '/api/v1/stations/$stationId/forecast',
         queryParameters: {'date': at.toIso8601String().substring(0, 10)},
       );
       final j = res.data!;
@@ -49,7 +49,9 @@ class ForecastRemoteSource implements ForecastRepository {
   @override
   Future<Map<String, ForecastLevel>> getNetworkCrowd(DateTime at) async {
     try {
-      final res = await _dio.get<List<dynamic>>('/api/stations/forecast/now');
+      final res = await _dio.get<List<dynamic>>(
+        '/api/v1/stations/forecast/now',
+      );
       return {
         for (final s in res.data ?? const <dynamic>[])
           (s as _Json)['stationId']! as String: ForecastLevel.parse(

@@ -9,7 +9,7 @@ import 'package:metro_mobile/features/parking/presentation/mappers/parking_label
 import 'package:metro_mobile/features/parking/presentation/widgets/vehicle_chips.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
-/// Bước 3: tóm tắt để kiểm tra lần cuối, nói rõ điều gì xảy ra sau khi trả tiền.
+/// Bước 3: tóm tắt lần cuối, nêu rõ điều xảy ra sau khi trả tiền.
 class ParkingStepConfirm extends ConsumerWidget {
   const ParkingStepConfirm({required this.lot, super.key});
 

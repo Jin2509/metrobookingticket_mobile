@@ -11,6 +11,7 @@ make run                 # flavor local: backend chạy trên máy
 make run-device          # máy Android thật cắm USB, auth thật ở backend local
 make run FLAVOR=staging  # hoặc prod
 make test                # unit + widget test
+make test-coverage       # unit + widget test kèm coverage/lcov.info
 make golden              # cập nhật ảnh golden
 make analyze             # very_good_analysis
 make check-size          # cảnh báo file widget > 150 dòng, screen > 100 dòng

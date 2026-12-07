@@ -54,6 +54,7 @@ Future<ProviderContainer> pumpApp(
   DateTime Function()? ledgerClock,
   ScannerHub? scanners,
   CameraAccess camera = CameraAccess.granted,
+  bool disableProviderRetries = false,
 }) async {
   await initializeDateFormatting('vi_VN');
   FlutterSecureStorage.setMockInitialValues(Map.of(storage));
@@ -64,6 +65,7 @@ Future<ProviderContainer> pumpApp(
   addTearDown(tester.view.reset);
 
   final container = ProviderContainer(
+    retry: disableProviderRetries ? (_, _) => null : null,
     overrides: [
       authSourceProvider.overrideWith(
         (ref) => AuthFakeSource(

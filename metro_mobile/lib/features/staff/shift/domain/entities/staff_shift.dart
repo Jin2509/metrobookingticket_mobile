@@ -24,7 +24,7 @@ class StaffShift {
   /// Số nhân viên đang được phân công tại ga, `null` nếu chưa có dữ liệu.
   final int? staffOnDuty;
 
-  /// Giới hạn nhân viên mỗi ga. Chưa quyết định nên để trống và không ràng buộc.
+  /// Giới hạn nhân viên mỗi ga; `null` nếu chưa thiết lập.
   final int? staffLimit;
 }
 

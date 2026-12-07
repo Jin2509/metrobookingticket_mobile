@@ -21,6 +21,7 @@ class MetroNavButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final m = context.metro;
     final color = selected ? context.colors.primary : m.mutedForeground;
+    final labelColor = selected ? color : context.colors.onSurface;
     return Semantics(
       button: true,
       selected: selected,
@@ -55,7 +56,7 @@ class MetroNavButton extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: MetroTypography.label.copyWith(
-                color: color,
+                color: labelColor,
                 fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
               ),
             ),

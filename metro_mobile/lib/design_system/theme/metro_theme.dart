@@ -107,6 +107,8 @@ abstract final class MetroTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: ext.muted,
+        labelStyle: MetroTypography.label.copyWith(color: foreground),
+        floatingLabelStyle: MetroTypography.label.copyWith(color: foreground),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: MetroSpacing.md,
           vertical: 14,

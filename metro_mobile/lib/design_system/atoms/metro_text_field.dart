@@ -42,6 +42,9 @@ class MetroTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = context.metro;
+    final labelColor = Theme.of(context).brightness == Brightness.light
+        ? Colors.black
+        : context.colors.onSurface;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -50,7 +53,10 @@ class MetroTextField extends StatelessWidget {
           // Co theo chữ: nhãn không chiếm cả hàng khi nằm trên nền có họa tiết.
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: Text(label!, style: context.text.labelMedium),
+            child: Text(
+              label!,
+              style: context.text.labelMedium?.copyWith(color: labelColor),
+            ),
           ),
           MetroSpacing.gapXs,
         ],

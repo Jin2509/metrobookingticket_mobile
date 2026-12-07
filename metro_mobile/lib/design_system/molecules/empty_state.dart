@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:metro_mobile/design_system/organisms/mascot/metro_mascot.dart';
 import 'package:metro_mobile/design_system/atoms/metro_button.dart';
+import 'package:metro_mobile/design_system/organisms/mascot/metro_mascot.dart';
 import 'package:metro_mobile/design_system/theme/metro_colors_ext.dart';
 import 'package:metro_mobile/design_system/tokens/spacing.dart';
 

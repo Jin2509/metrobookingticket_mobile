@@ -38,19 +38,22 @@ class EarthPainter extends CustomPainter {
     final sphere = Rect.fromCircle(center: center, radius: r);
     const light = Alignment(-.35, -.4);
 
-    canvas.drawCircle(
-      center,
-      size.width / 2,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            _mix(0xFF9AA5A8, 0xFF7CF0B5).withValues(alpha: .55),
-            _mix(0xFF9AA5A8, 0xFF7CF0B5).withValues(alpha: 0),
-          ],
-          stops: const [.8, 1],
-        ).createShader(Rect.fromCircle(center: center, radius: size.width / 2)),
-    );
     canvas
+      ..drawCircle(
+        center,
+        size.width / 2,
+        Paint()
+          ..shader =
+              RadialGradient(
+                colors: [
+                  _mix(0xFF9AA5A8, 0xFF7CF0B5).withValues(alpha: .55),
+                  _mix(0xFF9AA5A8, 0xFF7CF0B5).withValues(alpha: 0),
+                ],
+                stops: const [.8, 1],
+              ).createShader(
+                Rect.fromCircle(center: center, radius: size.width / 2),
+              ),
+      )
       ..save()
       ..clipPath(Path()..addOval(sphere))
       ..drawCircle(

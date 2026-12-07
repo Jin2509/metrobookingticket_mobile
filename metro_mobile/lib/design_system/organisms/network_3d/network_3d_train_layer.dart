@@ -60,8 +60,7 @@ class _Network3dTrainLayerState extends State<Network3dTrainLayer>
 
   Map<String, Point3> _locate() => {
     for (final t in widget.trains)
-      if (widget.scene.locateTrain(t.lineId, t.lat, t.lng) case final p?)
-        t.id: p,
+      t.id: ?widget.scene.locateTrain(t.lineId, t.lat, t.lng),
   };
 
   Point3? _at(String id) {

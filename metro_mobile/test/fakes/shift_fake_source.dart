@@ -17,7 +17,6 @@ class ShiftFakeSource implements ShiftRepository {
     lotId: StaffDemo.lotId,
     lotName: StaffDemo.lotName,
     staffOnDuty: StaffDemo.staffOnDuty,
-    staffLimit: StaffDemo.staffLimit,
   );
 
   @override

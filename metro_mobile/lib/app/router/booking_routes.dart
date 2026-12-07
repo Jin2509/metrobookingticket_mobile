@@ -7,8 +7,8 @@ import 'package:metro_mobile/features/booking/presentation/screens/fare_table_sc
 import 'package:metro_mobile/features/booking/presentation/screens/payment_qr_screen.dart';
 import 'package:metro_mobile/features/booking/presentation/screens/payment_result_screen.dart';
 import 'package:metro_mobile/features/booking/presentation/screens/ticket_purchase_screen.dart';
-import 'package:metro_mobile/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:metro_mobile/features/green/presentation/screens/green_impact_screen.dart';
+import 'package:metro_mobile/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:metro_mobile/features/parking/presentation/screens/parking_booking_screen.dart';
 import 'package:metro_mobile/features/student/presentation/screens/student_verify_screen.dart';
 

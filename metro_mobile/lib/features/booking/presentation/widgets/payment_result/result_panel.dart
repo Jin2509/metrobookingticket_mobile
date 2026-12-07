@@ -7,8 +7,7 @@ class ResultPanel extends StatelessWidget {
     required this.icon,
     required this.color,
     required this.title,
-    this.message,
-    required this.actions,
+    required this.actions, this.message,
     this.mood = MascotMood.normal,
     super.key,
   });

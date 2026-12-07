@@ -50,6 +50,7 @@ void main() {
     final c = await pumpApp(
       tester,
       storage: {'refresh_token': 'fake-refresh-${AuthDemo.staff}'},
+      disableProviderRetries: true,
     );
     expect(currentPath(c), '/s/scan');
   });

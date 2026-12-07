@@ -6,8 +6,8 @@ import 'package:metro_mobile/features/green/domain/green_impact.dart';
 import 'package:metro_mobile/features/green/presentation/controllers/green_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Cấp vừa đạt được và chưa chúc mừng. Mỗi lần lên cấp chỉ báo một lần, lưu theo
-/// từng tài khoản. Lần đầu thấy tài khoản chỉ ghi nhận, không chúc mừng nhầm.
+/// Ghi nhận cấp mới theo tài khoản; chỉ thông báo một lần sau lần đầu.
+/// Lần đầu chỉ lưu trạng thái, không thông báo nhầm.
 final greenTierUpProvider = NotifierProvider<GreenTierWatcher, GreenTier?>(
   GreenTierWatcher.new,
 );

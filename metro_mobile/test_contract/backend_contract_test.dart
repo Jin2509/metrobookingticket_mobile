@@ -110,16 +110,26 @@ void main() {
 
     test('dự báo đông khách theo ga (forecast)', () async {
       final f = ForecastRemoteSource(_dio(passenger));
-      await f.getNetworkCrowd(DateTime.now());
+      final at = DateTime.now();
+      final levels = await f.getNetworkCrowd(at);
+      expect(levels, isNotEmpty);
+      final stationId = (await NetworkRemoteSource(
+        _dio(passenger),
+      ).fetchCatalog()).stations.keys.first;
+      final forecast = await f.getStationForecast(stationId, at);
+      expect(forecast.stationId, stationId);
+      expect(forecast.crowdByHour, isNotEmpty);
     });
 
-    test('chatbot: mở phiên (không gửi câu hỏi để tránh gọi AI tốn phí)', () async {
-      final (session, reply) = await ChatRemoteSource(
-        _dio(passenger),
-      ).startSession();
-      expect(reply.text, isNotEmpty);
-      expect(session, isNotNull);
-    });
+    test(
+      'chatbot: mở phiên (không gửi câu hỏi để tránh gọi AI tốn phí)',
+      () async {
+        final (session, reply) = await ChatRemoteSource(_dio(passenger))
+            .startSession();
+        expect(reply.text, isNotEmpty);
+        expect(session, isNotNull);
+      },
+    );
   });
 
   group('Nhân viên', skip: skip, () {

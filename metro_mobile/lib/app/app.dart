@@ -24,42 +24,43 @@ class MetroApp extends ConsumerWidget {
     // Futu chạy qua màn hình ngay khi đăng nhập xong; ai tắt chuyển động thì
     // chỉ hiện bảng chào. Khôi phục phiên lúc mở app không tính vì trạng thái
     // trước đó còn đang tải.
-    ref.listen(authControllerProvider, (prev, next) {
-      final user = next.value;
-      if (user == null || prev == null || prev.isLoading) return;
-      if (prev.value != null) return;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final ctx = rootNavigatorKey.currentContext;
-        if (ctx == null || !ctx.mounted) return;
-        final l = AppLocalizations.of(ctx);
-        final title = l.futuLoginTitle(user.name.split(' ').last);
-        if (MediaQuery.disableAnimationsOf(ctx)) {
-          MascotBoard.show(
-            ctx,
-            title: title,
-            message: l.futuLoginBody,
-            mood: MascotMood.happy,
-          );
-        } else {
-          MascotRunIntro.show(ctx, title: title, message: l.futuLoginBody);
+    ref
+      ..listen(authControllerProvider, (prev, next) {
+        final user = next.value;
+        if (user == null || prev == null || prev.isLoading) return;
+        if (prev.value != null) return;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          final ctx = rootNavigatorKey.currentContext;
+          if (ctx == null || !ctx.mounted) return;
+          final l = AppLocalizations.of(ctx);
+          final title = l.futuLoginTitle(user.name.split(' ').last);
+          if (MediaQuery.disableAnimationsOf(ctx)) {
+            MascotBoard.show(
+              ctx,
+              title: title,
+              message: l.futuLoginBody,
+              mood: MascotMood.happy,
+            );
+          } else {
+            MascotRunIntro.show(ctx, title: title, message: l.futuLoginBody);
+          }
+        });
+      })
+      // Thông báo mới khi đang dùng app: Futu báo ngay, không chỉ tăng số trên
+      // chuông. Thanh toán đã có màn kết quả riêng nên bỏ qua.
+      ..listen(inboxProvider, (prev, next) {
+        final before = prev?.value;
+        final now = next.value;
+        if (before == null || before.isEmpty || now == null || now.isEmpty) {
+          return;
         }
+        final newest = now.first;
+        if (newest.kind == 'PAYMENT' || before.any((n) => n.id == newest.id)) {
+          return;
+        }
+        final ctx = rootNavigatorKey.currentContext;
+        if (ctx != null && ctx.mounted) MascotToast.of(ctx)(newest.title);
       });
-    });
-    // Thông báo mới khi đang dùng app: Futu báo ngay, không chỉ tăng số trên
-    // chuông. Thanh toán đã có màn kết quả riêng nên bỏ qua.
-    ref.listen(inboxProvider, (prev, next) {
-      final before = prev?.value;
-      final now = next.value;
-      if (before == null || before.isEmpty || now == null || now.isEmpty) {
-        return;
-      }
-      final newest = now.first;
-      if (newest.kind == 'PAYMENT' || before.any((n) => n.id == newest.id)) {
-        return;
-      }
-      final ctx = rootNavigatorKey.currentContext;
-      if (ctx != null && ctx.mounted) MascotToast.of(ctx)(newest.title);
-    });
     return MaterialApp.router(
       title: 'HopOn',
       debugShowCheckedModeBanner: Env.isDev,

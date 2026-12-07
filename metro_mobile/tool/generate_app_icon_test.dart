@@ -11,8 +11,9 @@ Future<void> _render(String path, int size, double scale, {Color? bg}) async {
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
   final s = size.toDouble();
-  if (bg != null)
+  if (bg != null) {
     canvas.drawRect(Rect.fromLTWH(0, 0, s, s), Paint()..color = bg);
+  }
   final inner = s * scale;
   canvas.translate((s - inner) / 2, (s - inner) / 2);
   const MascotPainter(blink: false).paint(canvas, Size.square(inner));

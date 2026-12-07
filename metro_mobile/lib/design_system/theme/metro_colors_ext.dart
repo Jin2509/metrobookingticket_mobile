@@ -35,7 +35,7 @@ class MetroColorsExt extends ThemeExtension<MetroColorsExt> {
     bus: MetroColors.bus,
     sidebar: MetroColors.sidebar,
     sidebarForeground: MetroColors.sidebarForeground,
-    sidebarPrimary: MetroColors.sidebarPrimary,
+    sidebarPrimary: MetroColors.primary,
     sidebarAccent: MetroColors.sidebarAccent,
   );
 

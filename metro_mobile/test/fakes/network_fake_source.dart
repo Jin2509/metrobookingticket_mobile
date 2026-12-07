@@ -12,6 +12,7 @@ class NetworkFakeSource implements NetworkSource {
   NetworkFakeSource({this.latency = const Duration(milliseconds: 400)});
 
   final Duration latency;
+  int catalogFetches = 0;
   final _catalog = NetworkCatalog(
     lines: NetworkFakeData.lines,
     stations: NetworkFakeData.stations,
@@ -21,6 +22,7 @@ class NetworkFakeSource implements NetworkSource {
 
   @override
   Future<NetworkCatalog> fetchCatalog() async {
+    catalogFetches++;
     await _wait();
     return _catalog;
   }

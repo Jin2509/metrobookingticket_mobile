@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -78,14 +80,14 @@ class _MascotGreetingState extends ConsumerState<MascotGreeting> {
       mood = MascotMood.worried;
       onTap = () {
         setState(() => _expiryDismissed = true);
-        context.push(Routes.ticketDetail(expiring.id));
+        unawaited(context.push(Routes.ticketDetail(expiring.id)));
       };
     } else if (tierUp != null) {
       text = l.mascotTierUp(greenTierLabel(l, tierUp));
       mood = MascotMood.happy;
       onTap = () {
         ref.read(greenTierUpProvider.notifier).dismiss();
-        context.push(Routes.pGreen);
+        unawaited(context.push(Routes.pGreen));
       };
     } else {
       text = lines[_index];

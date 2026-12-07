@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:metro_mobile/design_system/organisms/mascot/metro_mascot.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:metro_mobile/design_system/atoms/metro_button.dart';
 import 'package:metro_mobile/design_system/molecules/empty_state.dart';
+import 'package:metro_mobile/design_system/organisms/mascot/metro_mascot.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
 /// Trạng thái lỗi + "Thử lại" (nhánh A-x của use case).

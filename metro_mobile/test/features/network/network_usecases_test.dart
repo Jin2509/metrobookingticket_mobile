@@ -52,10 +52,14 @@ void main() {
     );
   });
 
-  test('danh mục được cache trong phiên', () async {
-    final a = await repo.getCatalog();
-    final b = await repo.getCatalog();
+  test('danh mục được cache trong phiên trừ khi yêu cầu refresh', () async {
+    final source = NetworkFakeSource(latency: Duration.zero);
+    final repository = NetworkRepositoryImpl(source);
+    final a = await repository.getCatalog();
+    final b = await repository.getCatalog();
     expect(identical(a, b), isTrue);
-    expect(identical(a, await repo.getCatalog(refresh: true)), isFalse);
+    expect(source.catalogFetches, 1);
+    await repository.getCatalog(refresh: true);
+    expect(source.catalogFetches, 2);
   });
 }

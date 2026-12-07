@@ -10,9 +10,8 @@ abstract final class MetroColors {
   static const foreground = Color(0xFF101B2B);
   static const card = Color(0xFFFFFFFF);
 
-  /// Web dùng `#00878F` (4,3:1 trên nền trắng). Mobile đậm hơn để chữ
-  /// nhỏ đạt WCAG AA ≥ 4,5:1 trên mọi nền sáng (mục 10.2).
-  static const primary = Color(0xFF00767E);
+  /// Đậm hơn màu web `#00878F` để chữ nhỏ đạt WCAG AA trên nền sáng.
+  static const primary = Color(0xFF006D74);
   static const primaryForeground = Color(0xFFFCFCFC);
   static const secondary = Color(0xFFDDF1F2);
   static const muted = Color(0xFFEDF1F4);
@@ -25,7 +24,7 @@ abstract final class MetroColors {
 
   /// Web `#25984D` (3,7:1); đậm hơn để chữ xanh đạt ≥ 4,5:1.
   static const success = Color(0xFF1B7A3D);
-  static const bus = Color(0xFF4EA739);
+  static const bus = Color(0xFF367E2B);
   static const border = Color(0xFFE2E7EC);
 
   /// Bóng đổ nhẹ cho sheet/nút nổi trên bản đồ.

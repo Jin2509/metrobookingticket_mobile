@@ -31,7 +31,7 @@ class ScanModeSwitch extends StatelessWidget {
         ),
         foregroundColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? MetroColors.primaryForeground
+              ? MetroColors.sidebar
               : null,
         ),
       ),

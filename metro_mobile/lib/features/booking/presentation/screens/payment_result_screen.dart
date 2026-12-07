@@ -43,7 +43,10 @@ class _ResultState extends ConsumerState<PaymentResultScreen> {
           );
         case PaymentStatus.refundPending:
           say(l.mascotPaidRefund, mood: MascotMood.worried);
-        default:
+        case PaymentStatus.pending:
+        case PaymentStatus.failed:
+        case PaymentStatus.expired:
+        case PaymentStatus.cancelled:
           say(l.mascotPaidFailed, mood: MascotMood.worried);
       }
     });
