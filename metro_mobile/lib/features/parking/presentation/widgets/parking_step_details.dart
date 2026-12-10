@@ -9,7 +9,7 @@ import 'package:metro_mobile/features/parking/presentation/widgets/package_chips
 import 'package:metro_mobile/features/parking/presentation/widgets/plate_field.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
-/// Bước 2: biển số và gói gửi. Biển số đang có lượt hiệu lực thì báo ngay (A4).
+/// Phần dưới màn gửi xe: biển số và gói gửi. Biển số đang có lượt hiệu lực thì báo ngay (A4).
 class ParkingStepDetails extends ConsumerWidget {
   const ParkingStepDetails({required this.lot, super.key});
 

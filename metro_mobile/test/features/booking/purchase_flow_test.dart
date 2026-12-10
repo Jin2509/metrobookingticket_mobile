@@ -38,7 +38,8 @@ void main() {
     );
     expect(currentPath(c), startsWith('/p/book/payment/DH'));
     expect(find.text('Quét mã VietQR'), findsOneWidget);
-    expect(find.text('MB Bank'), findsOneWidget);
+    // BE trả `bank` là mã ngân hàng cấu hình SePay (SEPAY_BANK).
+    expect(find.text('MBBank'), findsOneWidget);
     final order = c.read(demoLedgerProvider).orders.keys.last;
     expect(find.text(order), findsWidgets);
 

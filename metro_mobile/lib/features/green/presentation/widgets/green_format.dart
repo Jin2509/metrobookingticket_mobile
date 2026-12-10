@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:metro_mobile/core/utils/money_formatter.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/green/domain/green_impact.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
@@ -25,6 +24,7 @@ String greenNumber(double v) =>
 String greenTierLabel(AppLocalizations l, GreenTier t) => switch (t) {
   GreenTier.seed => l.greenTierSeed,
   GreenTier.sprout => l.greenTierSprout,
+  GreenTier.sapling => l.greenTierSapling,
   GreenTier.tree => l.greenTierTree,
   GreenTier.forest => l.greenTierForest,
 };
@@ -32,16 +32,10 @@ String greenTierLabel(AppLocalizations l, GreenTier t) => switch (t) {
 IconData greenTierIcon(GreenTier t) => switch (t) {
   GreenTier.seed => LucideIcons.sprout,
   GreenTier.sprout => LucideIcons.leaf,
+  GreenTier.sapling => LucideIcons.treeDeciduous,
   GreenTier.tree => LucideIcons.treePine,
   GreenTier.forest => LucideIcons.trees,
 };
-
-/// `635 CPoint · Giảm 5% mọi vé`.
-String greenCpointLine(AppLocalizations l, GreenSummary s) {
-  final amount = l.cpointAmount(count(s.cpoint));
-  final percent = s.tier.discountPercent;
-  return percent == 0 ? amount : l.cpointDiscount(amount, percent);
-}
 
 /// Câu Futu nói theo tiến độ hiện tại.
 String greenFutuLine(AppLocalizations l, GreenSummary s) {

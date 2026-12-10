@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:metro_mobile/design_system/organisms/mascot/mascot_run_track.dart';
+import 'package:metro_mobile/design_system/organisms/mascot/root_overlay.dart';
 import 'package:metro_mobile/design_system/theme/metro_colors_ext.dart';
 import 'package:metro_mobile/design_system/tokens/colors.dart';
 import 'package:metro_mobile/design_system/tokens/spacing.dart';
@@ -16,7 +17,8 @@ abstract final class MascotRunIntro {
     required String title,
     required String message,
   }) {
-    final overlay = Overlay.of(context, rootOverlay: true);
+    final overlay = rootOverlayOf(context);
+    if (overlay == null) return;
     if (_current?.mounted ?? false) _current!.remove();
     late final OverlayEntry entry;
     entry = OverlayEntry(

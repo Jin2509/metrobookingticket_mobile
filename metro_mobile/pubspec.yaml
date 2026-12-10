@@ -57,6 +57,7 @@ dependencies:
   screen_brightness: ^2.1.11
   share_plus: ^13.3.1
   shared_preferences: ^2.5.6
+  url_launcher: ^6.3.2
   web_socket_channel: ^3.0.3
 
 dev_dependencies:
@@ -87,13 +88,14 @@ flutter:
   uses-material-design: false
   generate: true
   fonts:
-    - family: BeVietnamPro
+    - family: Quicksand
       fonts:
-        - asset: assets/fonts/BeVietnamPro-Regular.ttf
+        # Quicksand 400 khá mảnh trên máy: chữ thường dùng bản 500.
+        - asset: assets/fonts/Quicksand-500.ttf
           weight: 400
-        - asset: assets/fonts/BeVietnamPro-Medium.ttf
+        - asset: assets/fonts/Quicksand-500.ttf
           weight: 500
-        - asset: assets/fonts/BeVietnamPro-SemiBold.ttf
+        - asset: assets/fonts/Quicksand-600.ttf
           weight: 600
-        - asset: assets/fonts/BeVietnamPro-Bold.ttf
+        - asset: assets/fonts/Quicksand-700.ttf
           weight: 700

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/network/domain/entities/metro_line.dart';
+import 'package:metro_mobile/features/network/presentation/mappers/network_view_mappers.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
 /// Thanh trên của sơ đồ: quay lại, tiêu đề, chuyển 3D/2D, lọc theo tuyến.
@@ -67,7 +68,7 @@ class Network3dToolbar extends StatelessWidget {
                 for (final line in lines) ...[
                   MetroSpacing.gapXs,
                   ChoiceChip(
-                    label: Text(line.code),
+                    label: Text(line.displayName),
                     showCheckmark: false,
                     selected: line.id == lineId,
                     onSelected: (_) => onLineChanged(line.id),

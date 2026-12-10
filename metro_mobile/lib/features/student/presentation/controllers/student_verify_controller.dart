@@ -72,8 +72,7 @@ class StudentVerifyController extends Notifier<StudentVerifyState> {
     }
   }
 
-  void setConsent({required bool value}) =>
-      state = state.next(consent: value);
+  void setConsent({required bool value}) => state = state.next(consent: value);
 
   void setDeclaration(StudentDeclaration d) =>
       state = state.next(declaration: d);

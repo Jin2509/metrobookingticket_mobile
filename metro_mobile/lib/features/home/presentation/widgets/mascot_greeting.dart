@@ -8,7 +8,6 @@ import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:metro_mobile/features/green/presentation/controllers/green_tier_watcher.dart';
 import 'package:metro_mobile/features/green/presentation/widgets/green_format.dart';
-import 'package:metro_mobile/features/home/presentation/widgets/member_chip.dart';
 import 'package:metro_mobile/features/wallet/domain/entities/ticket.dart';
 import 'package:metro_mobile/features/wallet/presentation/controllers/wallet_controllers.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
@@ -105,44 +104,39 @@ class _MascotGreetingState extends ConsumerState<MascotGreeting> {
         ),
         MetroSpacing.gapXs,
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                excludeFromSemantics: true,
-                onTap: onTap,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: MetroColors.primaryForeground.withValues(alpha: .14),
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(MetroRadius.lg),
-                      topRight: Radius.circular(MetroRadius.lg),
-                      bottomRight: Radius.circular(MetroRadius.lg),
-                      bottomLeft: Radius.circular(MetroSpacing.xxs),
-                    ),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: MetroSpacing.sm,
-                      vertical: MetroSpacing.xs,
-                    ),
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 200),
-                      child: Text(
-                        text,
-                        key: ValueKey(text),
-                        style: MetroTypography.label.copyWith(
-                          color: MetroColors.primaryForeground,
-                          fontSize: 13,
-                        ),
-                      ),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            excludeFromSemantics: true,
+            onTap: onTap,
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                color: MetroColors.card,
+                boxShadow: MetroColors.cardShadow,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(MetroRadius.lg),
+                  topRight: Radius.circular(MetroRadius.lg),
+                  bottomRight: Radius.circular(MetroRadius.lg),
+                  bottomLeft: Radius.circular(MetroSpacing.xxs),
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: MetroSpacing.sm,
+                  vertical: MetroSpacing.xs,
+                ),
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  child: Text(
+                    text,
+                    key: ValueKey(text),
+                    style: MetroTypography.label.copyWith(
+                      color: context.colors.onSurface,
+                      fontSize: 15,
                     ),
                   ),
                 ),
               ),
-              const MemberChip(),
-            ],
+            ),
           ),
         ),
       ],

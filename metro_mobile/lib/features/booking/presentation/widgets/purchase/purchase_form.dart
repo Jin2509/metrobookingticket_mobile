@@ -5,7 +5,6 @@ import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/booking/domain/entities/booking_request.dart';
 import 'package:metro_mobile/features/booking/domain/entities/ticket_type.dart';
 import 'package:metro_mobile/features/booking/presentation/controllers/purchase_controller.dart';
-import 'package:metro_mobile/features/booking/presentation/widgets/purchase/booking_steps.dart';
 import 'package:metro_mobile/features/booking/presentation/widgets/purchase/purchase_stations.dart';
 import 'package:metro_mobile/features/booking/presentation/widgets/purchase/student_ticket_notice.dart';
 import 'package:metro_mobile/features/booking/presentation/widgets/purchase/ticket_type_option.dart';
@@ -13,7 +12,7 @@ import 'package:metro_mobile/features/network/domain/entities/route_plan.dart';
 import 'package:metro_mobile/features/student/student_providers.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
-/// Nội dung P29: bước 1/3, danh sách loại vé, hành trình (vé lượt).
+/// Nội dung P29: danh sách loại vé, hành trình (vé lượt).
 class PurchaseForm extends ConsumerWidget {
   const PurchaseForm({
     required this.initial,
@@ -38,8 +37,6 @@ class PurchaseForm extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(MetroSpacing.md),
       children: [
-        const BookingSteps(current: 0),
-        MetroSpacing.gapMd,
         Text(l.ticketTypeTitle, style: context.text.titleMedium),
         MetroSpacing.gapSm,
         for (final t in table.types) ...[

@@ -24,10 +24,12 @@ class PaymentQrSheet extends StatelessWidget {
     required this.onCancel,
     this.cancelling = false,
     this.details,
+    this.qrImageUrl,
     super.key,
   });
 
   final String qrData;
+  final String? qrImageUrl;
   final int amount;
   final String orderCode;
   final Duration timeLeft;
@@ -68,6 +70,7 @@ class PaymentQrSheet extends StatelessWidget {
               Center(
                 child: PaymentQrCode(
                   data: qrData,
+                  imageUrl: qrImageUrl,
                   expired: expired,
                   onRenew: onRenew,
                 ),

@@ -1,32 +1,40 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:metro_mobile/features/network/presentation/mappers/place_groups.dart';
 
-/// Hai ngăn của sheet trên bản đồ.
-enum MapPanel { nearby, places }
-
+/// Lựa chọn trên bản đồ. Chưa chọn ga thì sheet hiện "Ga gần bạn".
 @immutable
 class MapPanelState {
-  const MapPanelState({this.panel = MapPanel.nearby, this.stationId});
+  const MapPanelState({this.stationId, this.group, this.placeKey});
 
-  final MapPanel panel;
-
-  /// Ga đang xem ở ngăn Quanh ga, cũng là ga được đánh dấu trên bản đồ.
+  /// Ga đang xem, được đánh dấu trên bản đồ cùng tiện ích quanh ga.
   final String? stationId;
+
+  /// Nhóm tiện ích đang lọc; `null` = tất cả.
+  final PlaceGroup? group;
+
+  /// Tiện ích đang được chọn (`NearbyPlace.key`).
+  final String? placeKey;
 }
 
-final mapPanelProvider =
-    NotifierProvider.autoDispose<MapPanelController, MapPanelState>(
-      MapPanelController.new,
-    );
+final mapPanelProvider = NotifierProvider<MapPanelController, MapPanelState>(
+  MapPanelController.new,
+);
 
 class MapPanelController extends Notifier<MapPanelState> {
   @override
   MapPanelState build() => const MapPanelState();
 
-  void show(MapPanel panel) =>
-      state = MapPanelState(panel: panel, stationId: state.stationId);
+  void selectStation(String id) => state = MapPanelState(stationId: id);
 
-  /// Chọn ga (chạm trên bản đồ hoặc bộ chọn) thì mở Quanh ga của ga đó.
-  void selectStation(String id) =>
-      state = MapPanelState(panel: MapPanel.places, stationId: id);
+  void clear() => state = const MapPanelState();
+
+  void filter(PlaceGroup? group) =>
+      state = MapPanelState(stationId: state.stationId, group: group);
+
+  void selectPlace(String key) => state = MapPanelState(
+    stationId: state.stationId,
+    group: state.group,
+    placeKey: key,
+  );
 }

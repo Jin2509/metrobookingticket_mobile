@@ -6,9 +6,9 @@ import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/chatbot/presentation/widgets/chat_sheet.dart';
 import 'package:metro_mobile/l10n/gen/app_localizations.dart';
 
-/// Scaffold + bottom nav 4 tab, giữ state từng tab (StatefulShellRoute).
-/// Nút Trợ lý nổi chỉ hiện ở màn gốc của tab để không che nút hành động
-/// ở các màn con.
+/// Scaffold + bottom nav 5 tab, giữ state từng tab (StatefulShellRoute).
+/// Nút Trợ lý nổi chỉ hiện ở Trang chủ để không che nội dung và nút hành
+/// động ở màn khác.
 class PassengerShell extends StatelessWidget {
   const PassengerShell({
     required this.shell,
@@ -19,19 +19,12 @@ class PassengerShell extends StatelessWidget {
   final StatefulNavigationShell shell;
   final String location;
 
-  static const _tabRoots = {
-    Routes.pHome,
-    Routes.pExplore,
-    Routes.pTickets,
-    Routes.pAccount,
-  };
-
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Scaffold(
       body: shell,
-      floatingActionButton: _tabRoots.contains(location)
+      floatingActionButton: location == Routes.pHome
           ? FloatingActionButton(
               heroTag: 'assistant',
               tooltip: l.assistantTitle,

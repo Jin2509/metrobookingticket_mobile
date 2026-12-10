@@ -2,47 +2,52 @@ import 'package:metro_mobile/core/utils/geo.dart';
 import 'package:metro_mobile/features/network/domain/entities/network_catalog.dart';
 import 'package:metro_mobile/features/network/domain/entities/route_plan.dart';
 
-/// Hệ số ước tính phát thải theo kg CO2 cho mỗi km của một người.
-///
-/// Chọn thận trọng để không phóng đại lợi ích. Metro và xe máy là giả định của
-/// app, cần thay bằng số vận hành thật khi có.
+/// Hằng số chỉ dùng để minh hoạ. Hệ số tính CO2 và điểm của xe máy, Metro lấy
+/// từ backend ([GreenRules]).
 abstract final class GreenFactors {
-  /// Lưới điện Việt Nam năm 2024, kg CO2/kWh (nghiên cứu của ĐH Bách khoa Hà Nội).
-  static const gridKgPerKwh = .681;
-
-  /// Giả định điện năng cho mỗi km của một hành khách.
-  static const metroKwhPerKm = .05;
-  static const metroKgPerKm = gridKgPerKwh * metroKwhPerKm;
-
-  /// Giả định xe máy tiêu thụ 2,7 lít/100 km; xăng phát thải 2,31 kg CO2/lít.
-  static const motorbikeKgPerKm = 2.7 / 100 * 2.31;
-
   /// Ô tô xăng 0,162 kg CO2/km (DEFRA), chia cho 1,6 người trên xe.
   static const carKgPerKm = .162 / 1.6;
 
   /// Một cây xanh hấp thụ khoảng 21 kg CO2 mỗi năm.
   static const treeKgPerDay = 21 / 365;
 
-  /// Giả định mặt đường một xe chiếm khi lưu thông, m².
-  static const motorbikeRoadM2 = 4.0;
-  static const carRoadM2 = 18.0;
-
   /// Sức chở một đoàn tàu Tuyến 1 và số người trung bình trên một xe máy.
   static const trainCapacity = 930;
   static const peoplePerMotorbike = 1.1;
 }
 
-enum TravelMode {
-  motorbike(GreenFactors.motorbikeKgPerKm, GreenFactors.motorbikeRoadM2),
-  car(GreenFactors.carKgPerKm, GreenFactors.carRoadM2);
+/// Quy tắc tích và dùng CPoint do backend quản lý, quản trị đổi trên web.
+/// Giá trị mặc định chỉ dùng khi chưa tải được.
+class GreenRules {
+  const GreenRules({
+    this.baselineGramsPerKm = 90,
+    this.metroGramsPerKm = 30,
+    this.pointsPerKm = 10,
+    this.minTripMinutes = 2,
+    this.maxTripMinutes = 240,
+    this.maxTripsPerDay = 6,
+    this.pointsPerCheckIn = 0,
+    this.maxDiscountVnd = 0,
+  });
 
-  const TravelMode(this.kgPerKm, this.roadM2);
+  final int baselineGramsPerKm;
+  final int metroGramsPerKm;
+  final int pointsPerKm;
+  final int minTripMinutes;
+  final int maxTripMinutes;
+  final int maxTripsPerDay;
+  final int pointsPerCheckIn;
 
-  final double kgPerKm;
-  final double roadM2;
+  /// Mức giảm tối đa mỗi đơn; 1 CPoint = 1 đồng.
+  final int maxDiscountVnd;
 
-  /// Lượng CO2 bớt được khi đi metro thay vì phương tiện này.
-  double savedKg(double km) => km * (kgPerKm - GreenFactors.metroKgPerKm);
+  /// CO2 bớt được so với xe máy, kg.
+  double savedKg(double km) =>
+      km * (baselineGramsPerKm - metroGramsPerKm) / 1000;
+
+  /// Số CPoint dùng được cho đơn [price] khi đang có [balance].
+  int redeemable(int balance, int price) =>
+      [balance, price, maxDiscountVnd].reduce((a, b) => a < b ? a : b);
 }
 
 /// Một đoàn tàu đầy khách tương đương bao nhiêu xe máy trên đường.
@@ -67,51 +72,45 @@ double routeKm(RoutePlan plan, NetworkCatalog catalog) {
   return meters / 1000;
 }
 
-/// Tổng kết các chuyến đã đi. So với xe máy vì đây là phương tiện phổ biến nhất
-/// và cho kết quả thận trọng hơn so với ô tô.
+/// Tổng kết Hành trình xanh do backend tính khi quẹt ra ở cổng.
 class GreenSummary {
   const GreenSummary({
     required this.trips,
     required this.km,
+    this.savedKg = 0,
     this.monthTrips = 0,
     this.monthKm = 0,
+    this.monthSavedKg = 0,
+    this.cpoint = 0,
   });
 
   final int trips;
   final double km;
+  final double savedKg;
 
   /// Riêng tháng hiện tại, dùng cho thẻ chia sẻ.
   final int monthTrips;
   final double monthKm;
+  final double monthSavedKg;
 
-  double get monthSavedKg => TravelMode.motorbike.savedKg(monthKm);
+  /// Số dư CPoint trong ví, dùng được khi mua vé.
+  final int cpoint;
 
-  double get savedKg => TravelMode.motorbike.savedKg(km);
-  double get roadM2 => trips * TravelMode.motorbike.roadM2;
   GreenTier get tier => GreenTier.of(savedKg);
-  int get cpoint => (savedKg * cpointPerKg).floor();
 }
 
-/// CPoint (Carbon Point): thang ưu đãi quy từ CO2 đã bớt, không bị trừ khi dùng.
-const cpointPerKg = 100;
-
-/// Bốn cấp độ theo lượng CO2 đã bớt.
+/// Năm cấp theo tổng CO2 đã bớt, khớp `GreenLevel` của backend.
 enum GreenTier {
-  seed(0, 1, 0),
-  sprout(1, 5, 3),
-  tree(5, 20, 5),
-  forest(20, null, 8);
+  seed(0, 5),
+  sprout(5, 25),
+  sapling(25, 100),
+  tree(100, 500),
+  forest(500, null);
 
-  const GreenTier(this.fromKg, this.toKg, this.discountPercent);
+  const GreenTier(this.fromKg, this.toKg);
 
   final double fromKg;
   final double? toKg;
-
-  /// Mức giảm trên mọi loại vé. Backend phải là nơi áp giá thật.
-  final int discountPercent;
-
-  /// Mốc CPoint để vào cấp này.
-  int get fromCpoint => (fromKg * cpointPerKg).round();
 
   static GreenTier of(double kg) =>
       values.lastWhere((t) => kg >= t.fromKg, orElse: () => seed);

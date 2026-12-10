@@ -34,6 +34,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get navHistory => 'Lịch sử';
 
   @override
+  String get accountSectionPersonal => 'Cá nhân';
+
+  @override
+  String get accountSectionTickets => 'Vé và thanh toán';
+
+  @override
   String get accountTitle => 'Tài khoản';
 
   @override
@@ -69,19 +75,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get settingsTitle => 'Cài đặt ứng dụng';
-
-  @override
-  String get appearance => 'Giao diện';
-
-  @override
-  String get appearanceSystem => 'Theo hệ thống';
-
-  @override
-  String get appearanceLight => 'Sáng';
-
-  @override
-  String get appearanceDark => 'Tối';
+  String get settingsTitle => 'Cài đặt';
 
   @override
   String get language => 'Ngôn ngữ';
@@ -303,7 +297,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get stationSearchHint => 'Tìm ga, VD: ben thanh';
+  String get stationSearchHint => 'Bạn muốn đi đâu?';
 
   @override
   String get stationSearchEmptyHint => 'Thử gõ tên khác, VD \"suoi tien\"';
@@ -707,6 +701,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get openTicketQr => 'Mở QR vé';
 
   @override
+  String get mapSearchHint => 'Bạn muốn đi đâu?';
+
+  @override
+  String get routeFromHere => 'Đi từ đây';
+
+  @override
+  String get routeToHere => 'Đến đây';
+
+  @override
   String get networkMapTitle => 'Bản đồ mạng lưới';
 
   @override
@@ -864,7 +867,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get noLines => 'Chưa có tuyến';
 
   @override
-  String get searchStation => 'Tìm ga';
+  String get searchStation => 'Bạn muốn đi đâu?';
 
   @override
   String get all => 'Tất cả';
@@ -895,6 +898,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get trainTickets => 'Vé tàu';
+
+  @override
+  String get recentTransactions => 'Giao dịch gần đây';
 
   @override
   String get noTransactions => 'Chưa có giao dịch';
@@ -1409,18 +1415,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get methodVietQrHint => 'Mọi ngân hàng, ví điện tử · xác nhận tự động';
 
   @override
-  String get methodMock => 'Thanh toán giả (chỉ bản dev)';
-
-  @override
-  String get methodMockHint =>
-      'Cấp vé ngay, không chuyển tiền · backend cần PAYMENT_MOCK_ENABLED=true';
-
-  @override
-  String payMock(String amount) {
-    return 'Thanh toán giả · $amount';
-  }
-
-  @override
   String get routeShort => 'Lộ trình';
 
   @override
@@ -1564,12 +1558,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get continueAction => 'Tiếp tục';
-
-  @override
-  String get exploreMapHint => 'Ga gần bạn, quanh ga, tàu đang chạy';
-
-  @override
-  String get exploreRouteHint => 'Tìm đường đi và giá vé';
 
   @override
   String get parkingBookTitle => 'Đặt chỗ gửi xe';
@@ -2002,21 +1990,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get greenTitle => 'Hành trình xanh';
 
   @override
-  String get cpointScaleTitle => 'Ưu đãi theo CPoint';
-
-  @override
   String cpointAmount(String amount) {
     return '$amount CPoint';
-  }
-
-  @override
-  String cpointDiscount(String amount, int percent) {
-    return '$amount · Giảm $percent% mọi vé';
-  }
-
-  @override
-  String cpointRule(int perKg) {
-    return 'Mỗi 1 kg CO₂ bớt được = $perKg CPoint. Giảm tự động khi thanh toán, CPoint không bị trừ.';
   }
 
   @override
@@ -2032,7 +2007,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get greenFutuTipCount =>
-      'Mỗi vé lượt đi xong được cộng CO₂ đã bớt và CPoint.';
+      'Mỗi chuyến quẹt vào và ra hợp lệ đều được cộng CO₂ đã bớt và CPoint.';
 
   @override
   String get greenFutuTipSpin => 'Kéo Trái Đất sang ngang để xoay thử nha!';
@@ -2057,13 +2032,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get greenTierSeed => 'Hạt mầm';
 
   @override
-  String get greenTierSprout => 'Chồi non';
+  String get greenTierSprout => 'Chồi xanh';
 
   @override
   String get greenTierTree => 'Cây xanh';
 
   @override
-  String get greenTierForest => 'Khu rừng';
+  String get greenTierForest => 'Rừng xanh';
 
   @override
   String get greenCalculatorTitle => 'So sánh quãng đường';
@@ -2097,11 +2072,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get greenFormula => 'Quãng đường × (xe máy − Metro)';
 
   @override
-  String get greenFactors =>
-      'Mỗi km một người: ô tô 0,101 kg · xe máy 0,062 kg · Metro 0,034 kg';
-
-  @override
-  String get greenDisclaimer => 'Số ước tính, chỉ tính vé lượt đã đi xong.';
+  String get greenDisclaimer =>
+      'Hệ thống tính khi bạn quẹt ra ở cổng, theo quãng đường trên mạng lưới.';
 
   @override
   String trainsLive(Object count) {
@@ -2265,5 +2237,126 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String greenTrain(Object bikes) {
     return '1 đoàn tàu ≈ $bikes xe máy khỏi ra đường';
+  }
+
+  @override
+  String get directionsToStation => 'Chỉ đường đến ga';
+
+  @override
+  String directionsDistance(String distance, int minutes) {
+    return 'Cách bạn $distance · đi bộ khoảng $minutes phút (tính theo đường thẳng)';
+  }
+
+  @override
+  String get directionsFailed => 'Không mở được Google Maps';
+
+  @override
+  String trainTowards(String station) {
+    return 'Tàu đi $station';
+  }
+
+  @override
+  String crowdNow(String level) {
+    return 'Trong ga lúc này: $level';
+  }
+
+  @override
+  String crowdAdvicePeak(String time) {
+    return 'Giờ cao điểm đến $time. Đến ga sớm 10 phút, toa đầy thì chờ chuyến sau.';
+  }
+
+  @override
+  String crowdAdviceSoon(String time) {
+    return 'Sắp đến giờ đông. Nên đi trước $time.';
+  }
+
+  @override
+  String get crowdAdviceCalm => 'Ga đang dễ đi, bạn đi lúc nào cũng được.';
+
+  @override
+  String get crowdRoadAdvice =>
+      'Đường quanh ga dễ kẹt: nên đi bộ hoặc xe buýt và chừa thêm thời gian.';
+
+  @override
+  String get placesSection => 'Địa điểm';
+
+  @override
+  String get stationsSection => 'Ga metro';
+
+  @override
+  String get placeSearchFailed => 'Không tìm được địa điểm lúc này';
+
+  @override
+  String get placeNotFound => 'Không thấy địa điểm phù hợp';
+
+  @override
+  String destinationNearest(String station, String distance) {
+    return 'Xuống ga $station, cách điểm đến $distance';
+  }
+
+  @override
+  String originNearest(String station, String distance) {
+    return 'Lên ga $station, cách bạn $distance';
+  }
+
+  @override
+  String get walkIsEnough =>
+      'Điểm đến ở gần ga của bạn, đi bộ hoặc xe buýt sẽ tiện hơn.';
+
+  @override
+  String get openInMaps => 'Mở chỉ đường chi tiết';
+
+  @override
+  String tooFarFromMetro(String distance) {
+    return 'Điểm đến khá xa tuyến metro ($distance tới ga gần nhất).';
+  }
+
+  @override
+  String get lineDiagramTab => 'Sơ đồ tuyến';
+
+  @override
+  String get cpointRulesTitle => 'Tích và dùng CPoint';
+
+  @override
+  String cpointEarnRule(int points) {
+    return 'Đi Metro: mỗi km được $points CPoint, cộng khi quẹt ra.';
+  }
+
+  @override
+  String cpointCheckInRule(int points) {
+    return 'Thưởng thêm $points CPoint mỗi lượt vào ga.';
+  }
+
+  @override
+  String cpointUseRule(String max) {
+    return 'Dùng khi mua vé: 1 CPoint = 1 ₫, tối đa $max mỗi đơn.';
+  }
+
+  @override
+  String cpointCountRule(int min, int max, int trips) {
+    return 'Chuyến hợp lệ: khác ga, dài $min–$max phút, tối đa $trips chuyến mỗi ngày.';
+  }
+
+  @override
+  String get greenTierSapling => 'Cây non';
+
+  @override
+  String greenTierFrom(String kg) {
+    return 'Từ $kg kg CO₂';
+  }
+
+  @override
+  String greenFactorsLive(int baseline, int metro) {
+    return 'Mỗi km một người: xe máy $baseline g CO₂ · Metro $metro g CO₂';
+  }
+
+  @override
+  String useCpoint(String balance) {
+    return 'Dùng CPoint (đang có $balance)';
+  }
+
+  @override
+  String useCpointSaving(String amount) {
+    return 'Giảm $amount cho đơn này';
   }
 }

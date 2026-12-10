@@ -4,10 +4,10 @@ import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/network/domain/entities/station_detail.dart';
 import 'package:metro_mobile/features/network/presentation/mappers/place_groups.dart';
 import 'package:metro_mobile/features/network/presentation/widgets/places/nearby_place_tile.dart';
+import 'package:metro_mobile/features/network/presentation/widgets/places/place_category_bar.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
-/// Quanh ga (UC6): lọc theo nhóm (Xe buýt, Y tế, Chợ & mua sắm...),
-/// gần nhất trước. Chỉ hiện nhóm có dữ liệu.
+/// Quanh ga (UC6) ở màn chi tiết ga: lọc theo nhóm, gần nhất trước.
 class NearbyPlacesView extends StatefulWidget {
   const NearbyPlacesView({required this.detail, super.key});
 
@@ -28,43 +28,25 @@ class _NearbyPlacesViewState extends State<NearbyPlacesView> {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
     final places = NearbyPlace.of(widget.detail);
     if (places.isEmpty) {
-      return EmptyState(icon: LucideIcons.mapPinned, title: l.noAmenities);
+      return EmptyState(
+        icon: LucideIcons.mapPinned,
+        title: context.l10n.noAmenities,
+      );
     }
-    final groups = [
-      for (final g in PlaceGroup.values)
-        if (places.any((p) => p.group == g)) g,
-    ];
-    final shown = _group == null
-        ? places
-        : places.where((p) => p.group == _group).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              _chip(l.all, null),
-              for (final g in groups) _chip(placeGroupLabel(l, g), g),
-            ],
-          ),
+        PlaceCategoryBar(
+          places: places,
+          selected: _group,
+          onSelect: (g) => setState(() => _group = g),
         ),
         MetroSpacing.gapXs,
-        for (final p in shown) NearbyPlaceTile(place: p),
+        for (final p in places)
+          if (_group == null || p.group == _group) NearbyPlaceTile(place: p),
       ],
     );
   }
-
-  Widget _chip(String label, PlaceGroup? g) => Padding(
-    padding: const EdgeInsets.only(right: MetroSpacing.xs),
-    child: ChoiceChip(
-      label: Text(label),
-      showCheckmark: false,
-      selected: _group == g,
-      onSelected: (_) => setState(() => _group = g),
-    ),
-  );
 }

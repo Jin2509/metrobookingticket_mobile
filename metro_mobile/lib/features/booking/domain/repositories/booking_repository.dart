@@ -5,14 +5,14 @@ import 'package:metro_mobile/features/booking/domain/entities/ticket_type.dart';
 
 abstract interface class BookingRepository {
   Future<FareTable> getFareTable();
+
+  /// Bỏ bảng giá đã nhớ để lần sau tải lại từ server.
+  void clearCache();
   Future<OrderPreview> previewOrder(BookingRequest request);
   Future<PaymentSession> createPayment(BookingRequest request);
 
   /// QR chờ thanh toán, hoặc vé cấp ngay (0đ / thanh toán giả ở dev).
-  Future<PaymentStart> startPayment(
-    BookingRequest request, {
-    bool mock = false,
-  });
+  Future<PaymentStart> startPayment(BookingRequest request);
   Future<PaymentSession> getPayment(String orderId);
 
   /// QR hết hạn → tạo mã mới cho cùng đơn.

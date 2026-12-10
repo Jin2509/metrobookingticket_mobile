@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/notifications/presentation/controllers/inbox_controller.dart';
+import 'package:metro_mobile/features/notifications/presentation/widgets/notification_link.dart';
 import 'package:metro_mobile/features/notifications/presentation/widgets/notification_view_mappers.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
@@ -48,7 +49,9 @@ class NotificationsScreen extends ConsumerWidget {
                     unread: !n.read,
                     onTap: () {
                       unawaited(ctrl.markRead(n.id));
-                      if (n.link != null) unawaited(context.push(n.link!));
+                      if (notificationRoute(n.link) case final route?) {
+                        unawaited(context.push(route));
+                      }
                     },
                   );
                 },

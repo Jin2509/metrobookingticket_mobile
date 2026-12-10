@@ -8,7 +8,7 @@ import 'package:metro_mobile/features/home/presentation/widgets/mascot_greeting.
 import 'package:metro_mobile/features/notifications/presentation/controllers/inbox_controller.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
-/// Hàng đầu Trang chủ: Futu, lời chào, cấp CPoint và chuông thông báo.
+/// Hàng đầu Trang chủ: Futu, lời chào và chuông thông báo.
 class HomeHeader extends ConsumerWidget {
   const HomeHeader({super.key});
 
@@ -20,7 +20,7 @@ class HomeHeader extends ConsumerWidget {
         const Expanded(child: MascotGreeting()),
         MetroIconButton(
           icon: LucideIcons.bell,
-          color: MetroColors.primaryForeground,
+          color: context.colors.onSurface,
           tooltip: context.l10n.notifications,
           badgeCount: ref.watch(unreadCountProvider),
           onPressed: () => context.push(Routes.pNotifications),

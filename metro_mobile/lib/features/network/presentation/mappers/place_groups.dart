@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/network/domain/entities/station_detail.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
@@ -40,6 +41,27 @@ String amenityKindLabel(AppLocalizations l, AmenityKind k) => switch (k) {
   AmenityKind.toilet => l.kindToilet,
 };
 
+IconData placeGroupIcon(PlaceGroup g) => switch (g) {
+  PlaceGroup.bus => LucideIcons.bus,
+  PlaceGroup.health => LucideIcons.hospital,
+  PlaceGroup.market => LucideIcons.shoppingBag,
+  PlaceGroup.food => LucideIcons.utensils,
+  PlaceGroup.education => LucideIcons.graduationCap,
+  PlaceGroup.leisure => LucideIcons.trees,
+  PlaceGroup.services => LucideIcons.creditCard,
+};
+
+/// Mỗi nhóm một màu, dùng chung cho nút lọc, danh sách và ghim bản đồ.
+Color placeGroupColor(BuildContext context, PlaceGroup g) => switch (g) {
+  PlaceGroup.bus => context.metro.bus,
+  PlaceGroup.health => context.metro.destructive,
+  PlaceGroup.market => const Color(0xFF8B5CF6),
+  PlaceGroup.food => context.metro.accent,
+  PlaceGroup.education => const Color(0xFF2F6FDB),
+  PlaceGroup.leisure => context.metro.success,
+  PlaceGroup.services => context.metro.mutedForeground,
+};
+
 IconData amenityIcon(AmenityKind k) => switch (k) {
   AmenityKind.hospital => LucideIcons.hospital,
   AmenityKind.market => LucideIcons.store,
@@ -59,6 +81,14 @@ sealed class NearbyPlace {
   PlaceGroup get group;
   int get walkMinutes;
 
+  /// Khoá nối dòng trong danh sách với ghim trên bản đồ.
+  String get key;
+  String get name;
+  IconData get icon;
+
+  /// `null` nếu backend không có toạ độ.
+  (double, double)? get position;
+
   /// Gộp tiện ích + trạm buýt, gần nhất trước.
   static List<NearbyPlace> of(StationDetail d) => [
     for (final b in d.busStops) BusPlace(b),
@@ -74,6 +104,21 @@ class AmenityPlace extends NearbyPlace {
   PlaceGroup get group => placeGroupOf(amenity.kind);
 
   @override
+  String get key => 'amenity:${amenity.name}:${amenity.distanceM}';
+
+  @override
+  String get name => amenity.name;
+
+  @override
+  IconData get icon => amenityIcon(amenity.kind);
+
+  @override
+  (double, double)? get position => switch ((amenity.lat, amenity.lng)) {
+    (final lat?, final lng?) => (lat, lng),
+    _ => null,
+  };
+
+  @override
   int get walkMinutes => amenity.walkMinutes;
 }
 
@@ -83,6 +128,18 @@ class BusPlace extends NearbyPlace {
 
   @override
   PlaceGroup get group => PlaceGroup.bus;
+
+  @override
+  String get key => 'bus:${stop.id}';
+
+  @override
+  String get name => stop.name;
+
+  @override
+  IconData get icon => LucideIcons.bus;
+
+  @override
+  (double, double)? get position => (stop.lat, stop.lng);
 
   @override
   int get walkMinutes => stop.walkMinutes;

@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
+import 'package:metro_mobile/features/green/domain/green_impact.dart';
+import 'package:metro_mobile/features/green/presentation/controllers/green_controller.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
 /// Cách tính thu gọn mặc định, mở ra khi người dùng muốn xem.
-class GreenMethodCard extends StatelessWidget {
+class GreenMethodCard extends ConsumerWidget {
   const GreenMethodCard({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final rules = ref.watch(greenRulesProvider).value ?? const GreenRules();
     final l = context.l10n;
     return MetroCard(
       padding: EdgeInsets.zero,
@@ -29,7 +33,13 @@ class GreenMethodCard extends StatelessWidget {
           children: [
             Text(l.greenFormula, style: context.text.labelLarge),
             MetroSpacing.gapXxs,
-            Text(l.greenFactors, style: context.text.bodySmall),
+            Text(
+              l.greenFactorsLive(
+                rules.baselineGramsPerKm,
+                rules.metroGramsPerKm,
+              ),
+              style: context.text.bodySmall,
+            ),
             MetroSpacing.gapXxs,
             Text(l.greenDisclaimer, style: context.text.bodySmall),
           ],

@@ -6,8 +6,11 @@ import 'package:metro_mobile/design_system/organisms/metro_map/line_polyline_lay
 import 'package:metro_mobile/design_system/organisms/metro_map/live_train_layer.dart';
 import 'package:metro_mobile/design_system/organisms/metro_map/osm_attribution.dart';
 import 'package:metro_mobile/design_system/organisms/metro_map/osm_tile_layer.dart';
+import 'package:metro_mobile/design_system/organisms/metro_map/place_pin_layer.dart';
+import 'package:metro_mobile/design_system/organisms/metro_map/station_label_layer.dart';
 import 'package:metro_mobile/design_system/organisms/metro_map/station_marker_layer.dart';
 import 'package:metro_mobile/design_system/organisms/metro_map/user_location_layer.dart';
+import 'package:metro_mobile/design_system/theme/metro_colors_ext.dart';
 
 /// Bản đồ mạng lưới bằng `flutter_map` (Leaflet) + tile OSM (D2).
 class MetroMapView extends StatelessWidget {
@@ -16,6 +19,10 @@ class MetroMapView extends StatelessWidget {
     required this.stations,
     this.busStops = const [],
     this.trains = const [],
+    this.places = const [],
+    this.selectedPlaceId,
+    this.onPlaceTap,
+    this.walkCenter,
     this.overlays = const [],
     this.userLocation,
     this.highlightedStationId,
@@ -33,6 +40,17 @@ class MetroMapView extends StatelessWidget {
   final List<MapStationData> stations;
   final List<MapBusStopData> busStops;
   final List<MapTrainData> trains;
+
+  /// Tiện ích quanh ga đang chọn.
+  final List<MapPlaceData> places;
+  final String? selectedPlaceId;
+  final ValueChanged<String>? onPlaceTap;
+
+  /// Tâm vòng tròn đi bộ 5 phút (ga đang chọn).
+  final LatLng? walkCenter;
+
+  /// 5 phút đi bộ, ~75 m/phút.
+  static const walkRadiusMeters = 375.0;
 
   /// Lớp vẽ thêm phía trên (VD lớp tàu realtime tự rebuild riêng để
   /// không dựng lại marker ga mỗi giây).
@@ -57,12 +75,46 @@ class MetroMapView extends StatelessWidget {
       ),
       children: [
         if (showTiles) const OsmTileLayer(),
+        if (walkCenter != null)
+          CircleLayer(
+            circles: [
+              CircleMarker(
+                point: walkCenter!,
+                radius: walkRadiusMeters,
+                useRadiusInMeter: true,
+                color: context.colors.primary.withValues(alpha: .07),
+                borderColor: context.colors.primary.withValues(alpha: .35),
+                borderStrokeWidth: 1.5,
+              ),
+            ],
+          ),
         LinePolylineLayer(lines: lines),
+        // Nét đứt: hướng từ vị trí đang đứng đến ga đang xem.
+        if (userLocation != null && walkCenter != null)
+          PolylineLayer(
+            polylines: [
+              Polyline(
+                points: [userLocation!, walkCenter!],
+                strokeWidth: 3,
+                color: context.colors.primary,
+                pattern: StrokePattern.dashed(segments: const [8, 6]),
+              ),
+            ],
+          ),
         BusStopLayer(stops: busStops),
         StationMarkerLayer(
           stations: stations,
           highlightedId: highlightedStationId,
           onTap: onStationTap,
+        ),
+        StationLabelLayer(
+          stations: stations,
+          highlightedId: highlightedStationId,
+        ),
+        PlacePinLayer(
+          places: places,
+          selectedId: selectedPlaceId,
+          onTap: onPlaceTap,
         ),
         if (trains.isNotEmpty) LiveTrainLayer(trains: trains),
         ...overlays,

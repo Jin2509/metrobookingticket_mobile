@@ -2,50 +2,55 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/home/presentation/widgets/home_header.dart';
-import 'package:metro_mobile/features/home/presentation/widgets/quick_book_card.dart';
+import 'package:metro_mobile/features/home/presentation/widgets/home_header_shape.dart';
+import 'package:metro_mobile/features/home/presentation/widgets/home_search_bar.dart';
 
-/// Đầu Trang chủ: nền thương hiệu chạy sát mép trên, thẻ tìm ga và mua vé nằm
-/// đè lên mép dưới của nền để mắt đi thẳng vào thao tác chính.
+/// Đầu Trang chủ chiếm 3 phần màn hình (nội dung 7 phần): trắng ở trên cùng,
+/// pha dần sang xanh thương hiệu, đáy hình `\__/`.
 class HomeHero extends StatelessWidget {
   const HomeHero({super.key});
 
-  static const _cardOverlap = 120.0;
+  static const _heightFactor = .3;
 
   @override
   Widget build(BuildContext context) {
-    final m = context.metro;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
-      child: Stack(
-        children: [
-          Positioned.fill(
-            bottom: _cardOverlap,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [m.sidebar, const Color(0xFF0A4A55)],
-                ),
-                borderRadius: const BorderRadius.vertical(
-                  bottom: Radius.circular(MetroRadius.xxl),
-                ),
+      value: SystemUiOverlayStyle.dark,
+      child: ClipPath(
+        clipper: const HomeHeaderClipper(),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: [0, .35, 1],
+              colors: [
+                MetroColors.card,
+                MetroColors.secondary,
+                MetroColors.heroTint,
+              ],
+            ),
+          ),
+          child: ConstrainedBox(
+            // Cỡ chữ lớn thì mảng tự cao thêm, không cắt nội dung.
+            constraints: BoxConstraints(
+              minHeight: MediaQuery.sizeOf(context).height * _heightFactor,
+            ),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                MetroSpacing.md,
+                MediaQuery.paddingOf(context).top + MetroSpacing.sm,
+                MetroSpacing.md,
+                HomeHeaderClipper.depth + MetroSpacing.sm,
+              ),
+              child: const Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [HomeHeader(), MetroSpacing.gapSm, HomeSearchBar()],
               ),
             ),
           ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              MetroSpacing.md,
-              MediaQuery.paddingOf(context).top + MetroSpacing.sm,
-              MetroSpacing.md,
-              0,
-            ),
-            child: const Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [HomeHeader(), MetroSpacing.gapSm, QuickBookCard()],
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

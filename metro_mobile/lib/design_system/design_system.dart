@@ -1,5 +1,6 @@
 export 'atoms/line_chip.dart';
 export 'atoms/metro_button.dart';
+export 'atoms/metro_glyph.dart';
 export 'atoms/metro_icon_button.dart';
 export 'atoms/metro_image.dart';
 export 'atoms/metro_skeleton.dart';
@@ -27,8 +28,8 @@ export 'molecules/empty_state.dart';
 export 'molecules/error_state.dart';
 export 'molecules/live_status_chip.dart';
 export 'molecules/mascot_tip.dart';
-export 'molecules/metro_section_header.dart';
 export 'molecules/metro_card.dart';
+export 'molecules/metro_section_header.dart';
 export 'molecules/notification_tile.dart';
 export 'molecules/parking_pass_card.dart';
 export 'molecules/route_label.dart';

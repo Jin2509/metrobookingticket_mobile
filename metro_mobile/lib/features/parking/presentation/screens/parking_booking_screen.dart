@@ -3,66 +3,36 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/parking/domain/entities/parking_lot.dart';
 import 'package:metro_mobile/features/parking/presentation/controllers/parking_form_controller.dart';
-import 'package:metro_mobile/features/parking/presentation/widgets/parking_step_bar.dart';
-import 'package:metro_mobile/features/parking/presentation/widgets/parking_step_confirm.dart';
+import 'package:metro_mobile/features/parking/presentation/widgets/parking_pay_bar.dart';
 import 'package:metro_mobile/features/parking/presentation/widgets/parking_step_details.dart';
 import 'package:metro_mobile/features/parking/presentation/widgets/parking_step_lot.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
-/// P35. Đặt chỗ gửi xe theo từng bước (UC10-01), rồi tới màn QR thanh toán.
-class ParkingBookingScreen extends ConsumerStatefulWidget {
+/// P35. Đặt chỗ gửi xe trên một màn (UC10-01): chọn bãi, nhập biển số và gói,
+/// phí hiện ở thanh dưới, bấm là sang QR thanh toán.
+class ParkingBookingScreen extends ConsumerWidget {
   const ParkingBookingScreen({super.key});
 
   @override
-  ConsumerState<ParkingBookingScreen> createState() => _State();
-}
-
-class _State extends ConsumerState<ParkingBookingScreen> {
-  int _step = 0;
-
-  ParkingLot _lot(List<ParkingLot> lots) {
-    final id = ref.watch(parkingFormProvider.select((s) => s.lotId));
-    return lots.where((l) => l.id == id).firstOrNull ?? lots.first;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
+  Widget build(BuildContext context, WidgetRef ref) {
     final lots = ref.watch(parkingLotsProvider);
     final list = lots.value ?? const <ParkingLot>[];
+    final id = ref.watch(parkingFormProvider.select((s) => s.lotId));
+    ParkingLot pick(List<ParkingLot> all) =>
+        all.where((l) => l.id == id).firstOrNull ?? all.first;
     return Scaffold(
-      appBar: AppBar(title: Text(l.parkingBookTitle)),
-      bottomNavigationBar: list.isEmpty
-          ? null
-          : ParkingStepBar(
-              step: _step,
-              lot: _lot(list),
-              onStep: (v) => setState(() => _step = v),
-            ),
+      appBar: AppBar(title: Text(context.l10n.parkingBookTitle)),
+      bottomNavigationBar: list.isEmpty ? null : ParkingPayBar(lot: pick(list)),
       body: AsyncValueView(
         value: lots,
         onRetry: () => ref.invalidate(parkingLotsProvider),
-        data: (list) => ListView(
+        data: (all) => ListView(
           padding: const EdgeInsets.all(MetroSpacing.md),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           children: [
-            BookingStepper(
-              steps: [l.parkingStepLot, l.parkingStepInfo, l.confirm],
-              current: _step,
-            ),
+            ParkingStepLot(lots: all, lot: pick(all)),
             MetroSpacing.gapMd,
-            MascotTip(
-              text: switch (_step) {
-                0 => l.mascotParkingLot,
-                1 => l.mascotParkingInfo,
-                _ => l.mascotParkingConfirm,
-              },
-            ),
-            MetroSpacing.gapMd,
-            switch (_step) {
-              0 => ParkingStepLot(lots: list, lot: _lot(list)),
-              1 => ParkingStepDetails(lot: _lot(list)),
-              _ => ParkingStepConfirm(lot: _lot(list)),
-            },
+            ParkingStepDetails(lot: pick(all)),
           ],
         ),
       ),

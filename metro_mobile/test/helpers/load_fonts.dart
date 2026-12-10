@@ -2,13 +2,13 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 
-/// Nạp Be Vietnam Pro + Lucide để golden hiển thị chữ thật thay vì ô vuông.
+/// Nạp Quicksand + Lucide để golden hiển thị chữ thật thay vì ô vuông.
 Future<void> loadAppFonts() async {
-  final beVietnam = FontLoader('BeVietnamPro');
-  for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
-    beVietnam.addFont(_read('assets/fonts/BeVietnamPro-$w.ttf'));
+  final quicksand = FontLoader('Quicksand');
+  for (final w in [500, 600, 700]) {
+    quicksand.addFont(_read('assets/fonts/Quicksand-$w.ttf'));
   }
-  await beVietnam.load();
+  await quicksand.load();
 
   final lucide = FontLoader('packages/lucide_icons_flutter/Lucide')
     ..addFont(

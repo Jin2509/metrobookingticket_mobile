@@ -54,6 +54,7 @@ class PaymentSession {
     required this.qrContent,
     required this.expiresAt,
     this.transfer,
+    this.qrImageUrl,
   });
 
   final String orderId;
@@ -64,12 +65,15 @@ class PaymentSession {
   final String qrContent;
   final DateTime expiresAt;
 
+  /// Ảnh QR do SePay vẽ; dùng khi app không tự dựng được [qrContent].
+  final String? qrImageUrl;
+
   /// Thông tin để chuyển khoản tay khi không quét được (cùng máy).
   final BankTransfer? transfer;
 }
 
 /// Kết quả bấm "Thanh toán": hiện QR chờ chuyển khoản, hoặc vé đã được cấp
-/// ngay (vé 0đ nhờ ưu đãi/điểm, hoặc thanh toán giả ở bản dev).
+/// ngay (vé 0đ nhờ ưu đãi/điểm).
 sealed class PaymentStart {
   const PaymentStart();
 }

@@ -22,6 +22,9 @@ class BookingRepositoryImpl implements BookingRepository {
       _fares ??= await _source.fetchFareTable();
 
   @override
+  void clearCache() => _fares = null;
+
+  @override
   Future<OrderPreview> previewOrder(BookingRequest request) =>
       _source.preview(request);
 
@@ -30,10 +33,8 @@ class BookingRepositoryImpl implements BookingRepository {
       _source.createPayment(request);
 
   @override
-  Future<PaymentStart> startPayment(
-    BookingRequest request, {
-    bool mock = false,
-  }) => _source.startPayment(request, mock: mock);
+  Future<PaymentStart> startPayment(BookingRequest request) =>
+      _source.startPayment(request);
 
   @override
   Future<PaymentSession> getPayment(String orderId) =>

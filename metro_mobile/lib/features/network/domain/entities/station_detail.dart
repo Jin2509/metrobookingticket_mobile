@@ -22,10 +22,14 @@ class Amenity {
     required this.kind,
     required this.distanceM,
     this.address,
+    this.lat,
+    this.lng,
   });
 
   final String name;
   final AmenityKind kind;
+  final double? lat;
+  final double? lng;
   final int distanceM;
   final String? address;
 

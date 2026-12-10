@@ -74,7 +74,7 @@ class NotificationRemoteSource implements NotificationRepository {
       for (final j in list.cast<Json>())
         if (j['endsAt'] == null ||
             DateTime.parse(j['endsAt']! as String).isAfter(now))
-          NotificationDtos.news(j),
+          NotificationDtos.news(j, baseUrl: _dio.options.baseUrl),
     ]..sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
     return items;
   }

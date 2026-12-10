@@ -55,6 +55,14 @@ abstract final class BookingFakeCatalog {
     'accountName': 'METRO HCMC DEMO',
   };
 
+  /// Các trường ngân hàng đúng shape `PaymentInstruction` của BE
+  /// (`bank` là mã ngân hàng dạng chuỗi, không phải object).
+  static final paymentInstruction = <String, Object?>{
+    'bank': 'MBBank',
+    'accountNumber': bank['accountNumber'],
+    'accountHolder': bank['accountName'],
+  };
+
   static TicketType type(String code) =>
       fareTable.types.firstWhere((t) => t.code == code);
 }

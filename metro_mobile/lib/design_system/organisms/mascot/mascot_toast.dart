@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:metro_mobile/design_system/organisms/mascot/metro_mascot.dart';
+import 'package:metro_mobile/design_system/organisms/mascot/root_overlay.dart';
 import 'package:metro_mobile/design_system/theme/metro_colors_ext.dart';
 import 'package:metro_mobile/design_system/tokens/radius.dart';
 import 'package:metro_mobile/design_system/tokens/spacing.dart';
@@ -12,8 +13,9 @@ import 'package:metro_mobile/design_system/tokens/spacing.dart';
 class MascotToast {
   MascotToast._(this._overlay);
 
-  factory MascotToast.of(BuildContext context) =>
-      MascotToast._(Overlay.of(context, rootOverlay: true));
+  factory MascotToast.of(BuildContext context) => MascotToast._(
+    rootOverlayOf(context) ?? Overlay.of(context, rootOverlay: true),
+  );
 
   final OverlayState _overlay;
 

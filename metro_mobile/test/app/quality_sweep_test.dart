@@ -16,8 +16,8 @@ const passengerRoutes = [
   '/p/explore/lines/L1',
   '/p/explore/stations/BT',
   '/p/explore/route?from=BT&to=TD',
-  '/p/explore/map?nearby=1',
-  '/p/explore/map?panel=places&station=BT',
+  '/p/map?nearby=1',
+  '/p/map?panel=places&station=BT',
   '/p/tickets',
   '/p/tickets/history',
   '/p/green',
@@ -96,21 +96,6 @@ void main() {
         expect(tester.takeException(), isNull);
         final ctx = tester.element(find.byType(Scaffold).last);
         expect(Localizations.localeOf(ctx).languageCode, 'en');
-        await unmount(tester, c);
-      });
-    }
-  });
-
-  group('dark mode Passenger', () {
-    for (final path in [...authRoutes, ...passengerRoutes]) {
-      testWidgets(path, (tester) async {
-        tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
-        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-        final c = await _open(tester, path);
-        expect(
-          Theme.of(tester.element(find.byType(Scaffold).last)).brightness,
-          Brightness.dark,
-        );
         await unmount(tester, c);
       });
     }

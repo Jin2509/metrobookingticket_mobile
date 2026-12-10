@@ -20,7 +20,9 @@ class MetroNavButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = context.metro;
-    final color = selected ? context.colors.primary : m.mutedForeground;
+    final color = selected || item.prominent
+        ? context.colors.primary
+        : m.mutedForeground;
     return Semantics(
       button: true,
       selected: selected,
@@ -32,31 +34,54 @@ class MetroNavButton extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Badge(
-              isLabelVisible: item.badgeCount > 0,
-              label: Text('${item.badgeCount}'),
-              backgroundColor: m.destructive,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 4,
-                ),
+            if (item.prominent)
+              DecoratedBox(
                 decoration: BoxDecoration(
-                  color: selected ? color.withValues(alpha: .14) : null,
-                  borderRadius: MetroRadius.brPill,
+                  color: context.colors.primary,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: context.colors.primary.withValues(alpha: .35),
+                      blurRadius: selected ? 12 : 6,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
                 ),
-                child: Icon(item.icon, size: 22, color: color),
+                child: SizedBox.square(
+                  dimension: 40,
+                  child: Icon(
+                    item.icon,
+                    size: 22,
+                    color: context.colors.onPrimary,
+                  ),
+                ),
+              )
+            else
+              Badge(
+                isLabelVisible: item.badgeCount > 0,
+                label: Text('${item.badgeCount}'),
+                backgroundColor: m.destructive,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: selected ? color.withValues(alpha: .14) : null,
+                    borderRadius: MetroRadius.brPill,
+                  ),
+                  child: Icon(item.icon, size: 22, color: color),
+                ),
               ),
-            ),
-            const SizedBox(height: 4),
+            SizedBox(height: item.prominent ? 2 : 4),
             Text(
               item.label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: MetroTypography.label.copyWith(
                 color: color,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
               ),
             ),
           ],

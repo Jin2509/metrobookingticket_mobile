@@ -65,7 +65,7 @@ void main() {
     ('p21_line_detail', '/p/explore/lines/L1'),
     ('p22_station_detail', '/p/explore/stations/BT'),
     ('p26_route_result', '/p/explore/route?from=BS&to=DHQG'),
-    ('p23_map_nearby', '/p/explore/map?nearby=1'),
+    ('p23_map_nearby', '/p/map?nearby=1'),
   ]) {
     testWidgets(name, (tester) async {
       final c = await pumpPassengerAt(tester, path);
@@ -213,22 +213,6 @@ void main() {
           'goldens/s11_result_${valid ? 'valid' : 'invalid'}.png',
         ),
       );
-    });
-  }
-
-  // Prompt 13: dark mode Passenger.
-  for (final (name, path) in [
-    ('p10_home_dark', '/p/home'),
-    ('p40_my_tickets_dark', '/p/tickets'),
-  ]) {
-    testWidgets(name, (tester) async {
-      tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
-      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-      await withClock(Clock.fixed(fixed()), () async {
-        final c = await pumpPassengerAt(tester, path, ledgerClock: fixed);
-        await shoot(tester, name);
-        await unmount(tester, c);
-      });
     });
   }
 }

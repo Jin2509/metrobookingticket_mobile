@@ -5,6 +5,7 @@ import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/network/domain/entities/network_catalog.dart';
 import 'package:metro_mobile/features/network/presentation/controllers/catalog_providers.dart';
 import 'package:metro_mobile/features/network/presentation/widgets/explore/network_diagram_section.dart';
+import 'package:metro_mobile/features/network/presentation/widgets/network3d/dark_scene_box.dart';
 import 'package:metro_mobile/features/network/presentation/widgets/network3d/network_3d_live_view.dart';
 import 'package:metro_mobile/features/network/presentation/widgets/network3d/network_3d_toolbar.dart';
 import 'package:metro_mobile/features/network/presentation/widgets/network3d/selected_station_card.dart';
@@ -49,38 +50,37 @@ class _Network3dScreenState extends ConsumerState<Network3dScreen> {
   Widget build(BuildContext context) {
     final catalog = ref.watch(catalogProvider);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
-      child: Theme(
-        data: MetroTheme.staff,
-        child: Scaffold(
-          body: SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Network3dToolbar(
-                  is3d: _is3d,
-                  onModeChanged: (v) => setState(() => _is3d = v),
-                  lines: catalog.value?.lines ?? const [],
-                  lineId: _lineId,
-                  onLineChanged: (id) => setState(() => _lineId = id),
-                ),
-                Expanded(
-                  child: _is3d
-                      ? AsyncValueView(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        body: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Network3dToolbar(
+                is3d: _is3d,
+                onModeChanged: (v) => setState(() => _is3d = v),
+                lines: catalog.value?.lines ?? const [],
+                lineId: _lineId,
+                onLineChanged: (id) => setState(() => _lineId = id),
+              ),
+              Expanded(
+                child: _is3d
+                    ? DarkSceneBox(
+                        child: AsyncValueView(
                           value: catalog,
                           onRetry: () => ref.invalidate(catalogProvider),
                           loading: const Center(
                             child: CircularProgressIndicator(),
                           ),
                           data: _scene,
-                        )
-                      : const SingleChildScrollView(
-                          padding: EdgeInsets.all(MetroSpacing.md),
-                          child: NetworkDiagramSection(),
                         ),
-                ),
-              ],
-            ),
+                      )
+                    : const SingleChildScrollView(
+                        padding: EdgeInsets.all(MetroSpacing.md),
+                        child: NetworkDiagramSection(),
+                      ),
+              ),
+            ],
           ),
         ),
       ),

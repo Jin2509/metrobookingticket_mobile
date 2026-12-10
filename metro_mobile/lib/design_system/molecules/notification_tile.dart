@@ -61,7 +61,7 @@ class NotificationTile extends StatelessWidget {
                   Text(
                     title,
                     style: context.text.bodyMedium?.copyWith(
-                      fontWeight: unread ? FontWeight.w600 : FontWeight.w400,
+                      fontWeight: unread ? FontWeight.w700 : FontWeight.w600,
                     ),
                   ),
                   if (body != null) Text(body!, style: context.text.bodySmall),

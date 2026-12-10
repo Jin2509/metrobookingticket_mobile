@@ -14,7 +14,7 @@ TextTheme metroTextTheme(Color foreground, Color mutedForeground) {
     bodySmall: MetroTypography.label.copyWith(color: mutedForeground),
     labelLarge: MetroTypography.body.copyWith(
       color: foreground,
-      fontWeight: FontWeight.w600,
+      fontWeight: FontWeight.w700,
     ),
     labelMedium: MetroTypography.label.copyWith(color: foreground),
     labelSmall: MetroTypography.label.copyWith(color: mutedForeground),

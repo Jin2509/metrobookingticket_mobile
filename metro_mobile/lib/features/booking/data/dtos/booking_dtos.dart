@@ -12,13 +12,13 @@ int _int(Object? v) => (v as num?)?.toInt() ?? 0;
 /// `POST /api/v1/tickets` và `/api/v1/me/payment-orders`.
 abstract final class BookingDtos {
   /// Mua online chỉ có chuyển khoản VietQR qua SePay.
-  /// [method]: `SEPAY_QR`, hoặc `CARD` cho thanh toán giả ở dev.
-  static Json purchase(BookingRequest r, {String method = 'SEPAY_QR'}) => {
+  static Json purchase(BookingRequest r) => {
     'productCode': r.typeCode,
     'periods': 1,
-    'paymentMethod': method,
+    'paymentMethod': 'SEPAY_QR',
     'originStationId': ?_long(r.fromId),
     'destinationStationId': ?_long(r.toId),
+    if (r.usePoints > 0) 'pointsToUse': r.usePoints,
   };
 
   static int? _long(String? id) => id == null ? null : int.tryParse(id);
@@ -98,6 +98,7 @@ abstract final class BookingDtos {
               content: content,
             ),
       expiresAt: DateTime.parse(j['expiresAt']! as String),
+      qrImageUrl: j['qrImageUrl'] as String?,
       transfer: BankTransfer(
         bankBin: bin ?? '',
         bankName: bankCode,
@@ -113,14 +114,25 @@ abstract final class BookingDtos {
       'PAID' => PaymentStatus.success,
       'EXPIRED' => PaymentStatus.expired,
       'CANCELLED' => PaymentStatus.cancelled,
+      // BE (PaymentOrderStatus) chưa phát 2 trạng thái này; map sẵn cho A2/A4.
+      'FAILED' => PaymentStatus.failed,
+      'REFUND_PENDING' => PaymentStatus.refundPending,
       _ => PaymentStatus.pending,
     };
     final paid = status == PaymentStatus.success;
+    // Backend cho biết đơn trả cho vé hay lượt gửi xe nào: mở đúng QR, kể cả
+    // khi app vừa khởi động lại.
+    final ref = j['referenceId'] as String?;
+    ticketId ??= j['purpose'] == 'TICKET' ? ref : null;
+    parkingId ??= j['purpose'] == 'PARKING_BOOKING' ? ref : null;
     return PaymentUpdate(
       orderId: j['orderCode']! as String,
       status: status,
       ticketId: paid ? ticketId : null,
       parkingId: paid ? parkingId : null,
+      refundCode: status == PaymentStatus.refundPending
+          ? j['refundCode'] as String?
+          : null,
     );
   }
 }

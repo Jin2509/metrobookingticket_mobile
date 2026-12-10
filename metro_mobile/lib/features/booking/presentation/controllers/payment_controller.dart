@@ -85,17 +85,31 @@ class PaymentController extends Notifier<PaymentState> {
   }
 
   Future<void> renew() async {
-    final session = await ref.read(createPaymentProvider).renew(orderId);
-    if (!ref.mounted) return;
-    state = PaymentState(session: session);
-    _watch();
+    try {
+      final session = await ref.read(createPaymentProvider).renew(orderId);
+      if (!ref.mounted) return;
+      state = PaymentState(session: session);
+      _watch();
+    } on Failure catch (f) {
+      if (ref.mounted) state = state.copyWith(error: f.message);
+    }
   }
 
-  /// A3: hủy giao dịch, không tạo vé.
-  Future<void> cancel() async {
+  /// A3: hủy giao dịch, không tạo vé. Trả về thông điệp lỗi nếu backend không
+  /// cho hủy (VD tiền vừa về), khi đó tiếp tục theo dõi trạng thái.
+  Future<String?> cancel() async {
     state = state.copyWith(cancelling: true);
     // Ngừng theo dõi trạng thái; không cần chờ hủy xong.
     unawaited(_sub?.cancel());
-    await ref.read(createPaymentProvider).cancel(orderId);
+    try {
+      await ref.read(createPaymentProvider).cancel(orderId);
+      return null;
+    } on Failure catch (f) {
+      // Mã đã hết hạn thì không còn gì để hủy: cứ cho thoát.
+      if (!ref.mounted || state.expired) return null;
+      state = state.copyWith(cancelling: false);
+      _watch();
+      return f.message;
+    }
   }
 }

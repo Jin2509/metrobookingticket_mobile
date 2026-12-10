@@ -146,6 +146,18 @@ abstract class AppLocalizations {
   /// **'Lịch sử'**
   String get navHistory;
 
+  /// No description provided for @accountSectionPersonal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cá nhân'**
+  String get accountSectionPersonal;
+
+  /// No description provided for @accountSectionTickets.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vé và thanh toán'**
+  String get accountSectionTickets;
+
   /// No description provided for @accountTitle.
   ///
   /// In vi, this message translates to:
@@ -215,32 +227,8 @@ abstract class AppLocalizations {
   /// No description provided for @settingsTitle.
   ///
   /// In vi, this message translates to:
-  /// **'Cài đặt ứng dụng'**
+  /// **'Cài đặt'**
   String get settingsTitle;
-
-  /// No description provided for @appearance.
-  ///
-  /// In vi, this message translates to:
-  /// **'Giao diện'**
-  String get appearance;
-
-  /// No description provided for @appearanceSystem.
-  ///
-  /// In vi, this message translates to:
-  /// **'Theo hệ thống'**
-  String get appearanceSystem;
-
-  /// No description provided for @appearanceLight.
-  ///
-  /// In vi, this message translates to:
-  /// **'Sáng'**
-  String get appearanceLight;
-
-  /// No description provided for @appearanceDark.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tối'**
-  String get appearanceDark;
 
   /// No description provided for @language.
   ///
@@ -641,7 +629,7 @@ abstract class AppLocalizations {
   /// No description provided for @stationSearchHint.
   ///
   /// In vi, this message translates to:
-  /// **'Tìm ga, VD: ben thanh'**
+  /// **'Bạn muốn đi đâu?'**
   String get stationSearchHint;
 
   /// No description provided for @stationSearchEmptyHint.
@@ -1376,6 +1364,24 @@ abstract class AppLocalizations {
   /// **'Mở QR vé'**
   String get openTicketQr;
 
+  /// No description provided for @mapSearchHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn muốn đi đâu?'**
+  String get mapSearchHint;
+
+  /// No description provided for @routeFromHere.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đi từ đây'**
+  String get routeFromHere;
+
+  /// No description provided for @routeToHere.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến đây'**
+  String get routeToHere;
+
   /// No description provided for @networkMapTitle.
   ///
   /// In vi, this message translates to:
@@ -1661,7 +1667,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchStation.
   ///
   /// In vi, this message translates to:
-  /// **'Tìm ga'**
+  /// **'Bạn muốn đi đâu?'**
   String get searchStation;
 
   /// No description provided for @all.
@@ -1723,6 +1729,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Vé tàu'**
   String get trainTickets;
+
+  /// No description provided for @recentTransactions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao dịch gần đây'**
+  String get recentTransactions;
 
   /// No description provided for @noTransactions.
   ///
@@ -2648,24 +2660,6 @@ abstract class AppLocalizations {
   /// **'Mọi ngân hàng, ví điện tử · xác nhận tự động'**
   String get methodVietQrHint;
 
-  /// No description provided for @methodMock.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thanh toán giả (chỉ bản dev)'**
-  String get methodMock;
-
-  /// No description provided for @methodMockHint.
-  ///
-  /// In vi, this message translates to:
-  /// **'Cấp vé ngay, không chuyển tiền · backend cần PAYMENT_MOCK_ENABLED=true'**
-  String get methodMockHint;
-
-  /// No description provided for @payMock.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thanh toán giả · {amount}'**
-  String payMock(String amount);
-
   /// No description provided for @routeShort.
   ///
   /// In vi, this message translates to:
@@ -2935,18 +2929,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tiếp tục'**
   String get continueAction;
-
-  /// No description provided for @exploreMapHint.
-  ///
-  /// In vi, this message translates to:
-  /// **'Ga gần bạn, quanh ga, tàu đang chạy'**
-  String get exploreMapHint;
-
-  /// No description provided for @exploreRouteHint.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tìm đường đi và giá vé'**
-  String get exploreRouteHint;
 
   /// No description provided for @parkingBookTitle.
   ///
@@ -3710,29 +3692,11 @@ abstract class AppLocalizations {
   /// **'Hành trình xanh'**
   String get greenTitle;
 
-  /// No description provided for @cpointScaleTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Ưu đãi theo CPoint'**
-  String get cpointScaleTitle;
-
   /// No description provided for @cpointAmount.
   ///
   /// In vi, this message translates to:
   /// **'{amount} CPoint'**
   String cpointAmount(String amount);
-
-  /// No description provided for @cpointDiscount.
-  ///
-  /// In vi, this message translates to:
-  /// **'{amount} · Giảm {percent}% mọi vé'**
-  String cpointDiscount(String amount, int percent);
-
-  /// No description provided for @cpointRule.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mỗi 1 kg CO₂ bớt được = {perKg} CPoint. Giảm tự động khi thanh toán, CPoint không bị trừ.'**
-  String cpointRule(int perKg);
 
   /// No description provided for @greenFutuStart.
   ///
@@ -3755,7 +3719,7 @@ abstract class AppLocalizations {
   /// No description provided for @greenFutuTipCount.
   ///
   /// In vi, this message translates to:
-  /// **'Mỗi vé lượt đi xong được cộng CO₂ đã bớt và CPoint.'**
+  /// **'Mỗi chuyến quẹt vào và ra hợp lệ đều được cộng CO₂ đã bớt và CPoint.'**
   String get greenFutuTipCount;
 
   /// No description provided for @greenFutuTipSpin.
@@ -3797,7 +3761,7 @@ abstract class AppLocalizations {
   /// No description provided for @greenTierSprout.
   ///
   /// In vi, this message translates to:
-  /// **'Chồi non'**
+  /// **'Chồi xanh'**
   String get greenTierSprout;
 
   /// No description provided for @greenTierTree.
@@ -3809,7 +3773,7 @@ abstract class AppLocalizations {
   /// No description provided for @greenTierForest.
   ///
   /// In vi, this message translates to:
-  /// **'Khu rừng'**
+  /// **'Rừng xanh'**
   String get greenTierForest;
 
   /// No description provided for @greenCalculatorTitle.
@@ -3866,16 +3830,10 @@ abstract class AppLocalizations {
   /// **'Quãng đường × (xe máy − Metro)'**
   String get greenFormula;
 
-  /// No description provided for @greenFactors.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mỗi km một người: ô tô 0,101 kg · xe máy 0,062 kg · Metro 0,034 kg'**
-  String get greenFactors;
-
   /// No description provided for @greenDisclaimer.
   ///
   /// In vi, this message translates to:
-  /// **'Số ước tính, chỉ tính vé lượt đã đi xong.'**
+  /// **'Hệ thống tính khi bạn quẹt ra ở cổng, theo quãng đường trên mạng lưới.'**
   String get greenDisclaimer;
 
   /// No description provided for @trainsLive.
@@ -4129,6 +4087,180 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'1 đoàn tàu ≈ {bikes} xe máy khỏi ra đường'**
   String greenTrain(Object bikes);
+
+  /// No description provided for @directionsToStation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ đường đến ga'**
+  String get directionsToStation;
+
+  /// No description provided for @directionsDistance.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cách bạn {distance} · đi bộ khoảng {minutes} phút (tính theo đường thẳng)'**
+  String directionsDistance(String distance, int minutes);
+
+  /// No description provided for @directionsFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được Google Maps'**
+  String get directionsFailed;
+
+  /// No description provided for @trainTowards.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tàu đi {station}'**
+  String trainTowards(String station);
+
+  /// No description provided for @crowdNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trong ga lúc này: {level}'**
+  String crowdNow(String level);
+
+  /// No description provided for @crowdAdvicePeak.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ cao điểm đến {time}. Đến ga sớm 10 phút, toa đầy thì chờ chuyến sau.'**
+  String crowdAdvicePeak(String time);
+
+  /// No description provided for @crowdAdviceSoon.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp đến giờ đông. Nên đi trước {time}.'**
+  String crowdAdviceSoon(String time);
+
+  /// No description provided for @crowdAdviceCalm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ga đang dễ đi, bạn đi lúc nào cũng được.'**
+  String get crowdAdviceCalm;
+
+  /// No description provided for @crowdRoadAdvice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đường quanh ga dễ kẹt: nên đi bộ hoặc xe buýt và chừa thêm thời gian.'**
+  String get crowdRoadAdvice;
+
+  /// No description provided for @placesSection.
+  ///
+  /// In vi, this message translates to:
+  /// **'Địa điểm'**
+  String get placesSection;
+
+  /// No description provided for @stationsSection.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ga metro'**
+  String get stationsSection;
+
+  /// No description provided for @placeSearchFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm được địa điểm lúc này'**
+  String get placeSearchFailed;
+
+  /// No description provided for @placeNotFound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thấy địa điểm phù hợp'**
+  String get placeNotFound;
+
+  /// No description provided for @destinationNearest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuống ga {station}, cách điểm đến {distance}'**
+  String destinationNearest(String station, String distance);
+
+  /// No description provided for @originNearest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lên ga {station}, cách bạn {distance}'**
+  String originNearest(String station, String distance);
+
+  /// No description provided for @walkIsEnough.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điểm đến ở gần ga của bạn, đi bộ hoặc xe buýt sẽ tiện hơn.'**
+  String get walkIsEnough;
+
+  /// No description provided for @openInMaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở chỉ đường chi tiết'**
+  String get openInMaps;
+
+  /// No description provided for @tooFarFromMetro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điểm đến khá xa tuyến metro ({distance} tới ga gần nhất).'**
+  String tooFarFromMetro(String distance);
+
+  /// No description provided for @lineDiagramTab.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sơ đồ tuyến'**
+  String get lineDiagramTab;
+
+  /// No description provided for @cpointRulesTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tích và dùng CPoint'**
+  String get cpointRulesTitle;
+
+  /// No description provided for @cpointEarnRule.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đi Metro: mỗi km được {points} CPoint, cộng khi quẹt ra.'**
+  String cpointEarnRule(int points);
+
+  /// No description provided for @cpointCheckInRule.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thưởng thêm {points} CPoint mỗi lượt vào ga.'**
+  String cpointCheckInRule(int points);
+
+  /// No description provided for @cpointUseRule.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng khi mua vé: 1 CPoint = 1 ₫, tối đa {max} mỗi đơn.'**
+  String cpointUseRule(String max);
+
+  /// No description provided for @cpointCountRule.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyến hợp lệ: khác ga, dài {min}–{max} phút, tối đa {trips} chuyến mỗi ngày.'**
+  String cpointCountRule(int min, int max, int trips);
+
+  /// No description provided for @greenTierSapling.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cây non'**
+  String get greenTierSapling;
+
+  /// No description provided for @greenTierFrom.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ {kg} kg CO₂'**
+  String greenTierFrom(String kg);
+
+  /// No description provided for @greenFactorsLive.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi km một người: xe máy {baseline} g CO₂ · Metro {metro} g CO₂'**
+  String greenFactorsLive(int baseline, int metro);
+
+  /// No description provided for @useCpoint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng CPoint (đang có {balance})'**
+  String useCpoint(String balance);
+
+  /// No description provided for @useCpointSaving.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giảm {amount} cho đơn này'**
+  String useCpointSaving(String amount);
 }
 
 class _AppLocalizationsDelegate

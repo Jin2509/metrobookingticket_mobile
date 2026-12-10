@@ -129,6 +129,8 @@ abstract final class NetworkDtos {
       kind: kind,
       distanceM: _int(j['distanceMeters']),
       address: _text(j['address']),
+      lat: (j['latitude'] as num?)?.toDouble(),
+      lng: (j['longitude'] as num?)?.toDouble(),
     );
   }
 

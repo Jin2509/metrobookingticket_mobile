@@ -4,9 +4,9 @@ import 'package:metro_mobile/design_system/theme/metro_colors_ext.dart';
 enum MetroButtonVariant { primary, secondary, outline, ghost, destructive }
 
 enum MetroButtonSize {
-  sm(40, 12, 14),
-  md(48, 16, 14),
-  lg(56, 24, 16);
+  sm(40, 12, 15),
+  md(48, 16, 15),
+  lg(56, 24, 17);
 
   MetroButtonSize(this.height, this.paddingX, this.fontSize);
   final double height;

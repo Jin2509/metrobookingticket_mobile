@@ -1,15 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:metro_mobile/core/utils/money_formatter.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
-/// Thanh dưới P29: `Tạm tính 12.000 ₫   [Tiếp tục]`. Giá chưa trừ ưu
-/// đãi; số cuối cùng hiện ở bước Xác nhận.
+/// Thanh dưới màn mua vé: một nút `Thanh toán bằng QR · 12.000 ₫`. Ưu đãi
+/// (nếu có) được backend trừ khi tạo đơn, số cuối cùng hiện trên mã QR.
 class PurchaseBar extends StatelessWidget {
-  const PurchaseBar({required this.price, required this.onContinue, super.key});
+  const PurchaseBar({
+    required this.price,
+    required this.loading,
+    required this.onPay,
+    this.error,
+    super.key,
+  });
 
   final int? price;
-  final VoidCallback? onContinue;
+  final bool loading;
+  final VoidCallback? onPay;
+  final String? error;
 
   @override
   Widget build(BuildContext context) {
@@ -23,25 +32,28 @@ class PurchaseBar extends StatelessWidget {
         top: false,
         child: Padding(
           padding: const EdgeInsets.all(MetroSpacing.md),
-          child: Row(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(context.l10n.subtotal, style: context.text.bodySmall),
-                    Text(
-                      price == null ? '—' : money(price!),
-                      style: context.text.titleLarge,
+              if (error != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: MetroSpacing.xs),
+                  child: Text(
+                    error!,
+                    style: context.text.bodySmall?.copyWith(
+                      color: m.destructive,
                     ),
-                  ],
+                  ),
                 ),
-              ),
               MetroButton(
-                label: context.l10n.continueLabel,
+                label: price == null
+                    ? context.l10n.pay
+                    : context.l10n.payByQr(money(price!)),
+                icon: LucideIcons.qrCode,
                 size: MetroButtonSize.lg,
-                onPressed: onContinue,
+                expand: true,
+                loading: loading,
+                onPressed: onPay,
               ),
             ],
           ),

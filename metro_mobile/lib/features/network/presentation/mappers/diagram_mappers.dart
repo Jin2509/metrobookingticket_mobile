@@ -4,6 +4,7 @@ import 'package:metro_mobile/features/live_trains/domain/entities/train_position
 import 'package:metro_mobile/features/network/domain/entities/metro_line.dart';
 import 'package:metro_mobile/features/network/domain/entities/network_catalog.dart';
 import 'package:metro_mobile/features/network/domain/entities/route_plan.dart';
+import 'package:metro_mobile/features/network/presentation/mappers/network_view_mappers.dart';
 import 'package:metro_mobile/features/network/presentation/mappers/station_labels.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
@@ -29,7 +30,7 @@ List<DiagramStop> lineDiagramStops(
         subtitle: s.isInterchange
             ? [
                 for (final l in catalog.linesOf(s))
-                  if (l.id != line.id) l10n.transferTo(l.code),
+                  if (l.id != line.id) l10n.transferTo(l.displayName),
               ].join(' · ')
             : null,
       ),
@@ -58,8 +59,8 @@ List<DiagramStop> routeDiagramStops(
         interchange: !isFirst,
         highlighted: isFirst,
         subtitle: isFirst
-            ? '${line?.code} · ${l10n.stationCount(leg.hops)}'
-            : l10n.changeTo(line?.code ?? ''),
+            ? '${line?.displayName} · ${l10n.stationCount(leg.hops)}'
+            : l10n.changeTo(line?.displayName ?? ''),
       ),
     );
     if (leg.hops > 1) {

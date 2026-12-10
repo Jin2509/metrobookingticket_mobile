@@ -8,7 +8,7 @@ import 'package:metro_mobile/features/parking/presentation/widgets/capacity_bar.
 import 'package:metro_mobile/features/parking/presentation/widgets/vehicle_chips.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
-/// Bước 1: loại xe và bãi gửi, mỗi bãi hiện số chỗ trống theo loại xe đã chọn.
+/// Phần đầu màn gửi xe: loại xe và bãi gửi, mỗi bãi hiện số chỗ trống theo loại xe đã chọn.
 class ParkingStepLot extends ConsumerWidget {
   const ParkingStepLot({required this.lots, required this.lot, super.key});
 

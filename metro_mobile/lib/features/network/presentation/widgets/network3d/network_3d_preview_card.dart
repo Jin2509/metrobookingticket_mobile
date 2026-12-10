@@ -25,70 +25,47 @@ class Network3dPreviewCard extends ConsumerWidget {
         label: l.network3dTitle,
         excludeSemantics: true,
         child: MetroCard(
-          color: m.sidebar,
-          padding: EdgeInsets.zero,
+          padding: const EdgeInsets.all(MetroSpacing.sm),
           onTap: () => context.push(Routes.pExploreNetwork),
-          child: SizedBox(
-            height: 300,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  top: 64,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l.network3dTitle,
+                      style: context.text.titleMedium,
+                    ),
+                  ),
+                  Text(
+                    l.network3dOpen,
+                    style: context.text.labelMedium?.copyWith(
+                      color: context.colors.primary,
+                    ),
+                  ),
+                  MetroSpacing.gapXxs,
+                  Icon(
+                    LucideIcons.arrowUpRight,
+                    size: 16,
+                    color: context.colors.primary,
+                  ),
+                ],
+              ),
+              MetroSpacing.gapSm,
+              SizedBox(
+                height: 240,
+                child: Material(
+                  color: m.sidebar,
+                  borderRadius: MetroRadius.brLg,
+                  clipBehavior: Clip.antiAlias,
                   child: Network3dView(
                     lines: catalog.diagramLines,
                     interactive: false,
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(MetroSpacing.md),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l.network3dTitle,
-                        style: MetroTypography.title.copyWith(
-                          color: MetroColors.primaryForeground,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Positioned(
-                  right: MetroSpacing.md,
-                  bottom: MetroSpacing.md,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: m.sidebarPrimary,
-                      borderRadius: MetroRadius.brPill,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: MetroSpacing.sm,
-                        vertical: MetroSpacing.xs,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            l.network3dOpen,
-                            style: MetroTypography.label.copyWith(
-                              color: m.sidebar,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          MetroSpacing.gapXxs,
-                          Icon(
-                            LucideIcons.arrowUpRight,
-                            size: 16,
-                            color: m.sidebar,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

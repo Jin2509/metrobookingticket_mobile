@@ -20,7 +20,7 @@ void main() {
       ),
       clock: () => now,
     );
-    final c = await pumpPassengerAt(tester, '/p/explore/map', trains: trains);
+    final c = await pumpPassengerAt(tester, '/p/map', trains: trains);
     await tester.pump(const Duration(seconds: 1));
     final stations = tester.widget<StationMarkerLayer>(
       find.byType(StationMarkerLayer),

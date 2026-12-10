@@ -37,6 +37,8 @@ Failure mapDioError(Object error) {
       _retryAfter(response!),
     ),
     null => const NetworkFailure(),
+    // 503 kèm `detail` là lỗi cấu hình (VD chưa bật SePay): nói rõ cho người dùng.
+    503 when detail != null => ServerFailure(detail),
     _ => const ServerFailure(),
   };
 }

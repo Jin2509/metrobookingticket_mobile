@@ -8,8 +8,8 @@ import 'package:metro_mobile/design_system/tokens/radius.dart';
 import 'package:metro_mobile/design_system/tokens/spacing.dart';
 import 'package:metro_mobile/design_system/tokens/typography.dart';
 
-/// Ba theme của app (mục 3): light/dark cho Passenger, staff cho Staff
-/// Shell và màn Auth.
+/// Hai theme của app (mục 3): light cho Passenger, staff cho Staff Shell và
+/// màn Auth.
 abstract final class MetroTheme {
   static final ThemeData light = _build(
     brightness: Brightness.light,
@@ -18,15 +18,6 @@ abstract final class MetroTheme {
     primary: MetroColors.primary,
     onPrimary: MetroColors.primaryForeground,
     ext: MetroColorsExt.light,
-  );
-
-  static final ThemeData dark = _build(
-    brightness: Brightness.dark,
-    background: MetroColors.darkBackground,
-    foreground: MetroColors.darkForeground,
-    primary: MetroColors.sidebarPrimary,
-    onPrimary: MetroColors.sidebar,
-    ext: MetroColorsExt.dark,
   );
 
   static final ThemeData staff = _build(
@@ -92,7 +83,7 @@ abstract final class MetroTheme {
         centerTitle: false,
         titleTextStyle: MetroTypography.title.copyWith(
           color: foreground,
-          fontSize: 18,
+          fontSize: 20,
         ),
       ),
       cardTheme: CardThemeData(

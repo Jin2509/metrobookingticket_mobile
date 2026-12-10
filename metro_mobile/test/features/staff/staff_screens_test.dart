@@ -183,10 +183,7 @@ void main() {
     // Cùng DemoLedger = hai máy dùng chung backend.
     c.read(appRouterProvider).go('/p/account');
     await settle(tester);
-    await tester.tap(find.text('Đăng xuất'));
-    await settle(tester);
-    await tester.tap(find.widgetWithText(TextButton, 'Đăng xuất'));
-    await settle(tester);
+    await logout(tester);
     await login(tester, 'staff@metro.vn', 'Metro@123');
     expect(currentPath(c), '/s/scan');
 

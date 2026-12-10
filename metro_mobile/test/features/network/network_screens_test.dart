@@ -101,23 +101,27 @@ void main() {
     expect(find.text('93'), findsOneWidget);
 
     // Lọc Y tế: chỉ còn bệnh viện.
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Y tế'));
+    await tester.ensureVisible(find.text('Y tế'));
+    await settle(tester);
+    await tester.tap(find.text('Y tế'));
     await settle(tester);
     expect(find.text('Bệnh viện Sài Gòn'), findsOneWidget);
     expect(find.text('Trạm Hàm Nghi'), findsNothing);
     await unmount(tester, c);
   });
 
-  testWidgets('bản đồ gộp Quanh ga: mở sẵn ngăn và lọc theo nhóm', (
+  testWidgets('bản đồ: mở sẵn ga, tiện ích quanh ga lọc theo nhóm', (
     tester,
   ) async {
     final c = await pumpPassengerAt(
       tester,
-      '/p/explore/map?panel=places&station=TD',
+      '/p/map?panel=places&station=TD',
     );
     expect(find.byType(MetroMapView), findsOneWidget);
     expect(find.text('Bệnh viện TP. Thủ Đức'), findsOneWidget);
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Xe buýt'));
+    await tester.ensureVisible(find.text('Xe buýt'));
+    await settle(tester);
+    await tester.tap(find.text('Xe buýt'));
     await settle(tester);
     expect(find.text('Trạm Võ Văn Ngân'), findsOneWidget);
     expect(find.text('Bệnh viện TP. Thủ Đức'), findsNothing);
@@ -144,7 +148,7 @@ void main() {
   });
 
   testWidgets('P23/P24: ga gần bạn theo vị trí', (tester) async {
-    final c = await pumpPassengerAt(tester, '/p/explore/map?nearby=1');
+    final c = await pumpPassengerAt(tester, '/p/map?nearby=1');
     expect(find.byType(MetroMapView), findsOneWidget);
     expect(find.text('Ga gần bạn'), findsOneWidget);
     expect(find.byType(StationTile), findsWidgets);
@@ -156,7 +160,7 @@ void main() {
   testWidgets('P24 A1: từ chối vị trí → chọn trên bản đồ', (tester) async {
     final c = await pumpPassengerAt(
       tester,
-      '/p/explore/map?nearby=1',
+      '/p/map?nearby=1',
       location: const LocationDenied(),
     );
     expect(find.text('Bật vị trí'), findsOneWidget);
@@ -190,15 +194,19 @@ void main() {
     await unmount(tester, c);
   });
 
-  testWidgets('bản đồ: đổi qua lại Ga gần bạn và Quanh ga trên cùng màn', (
+  testWidgets('bản đồ: chọn ga gần bạn thì xem quanh ga, đóng thì về', (
     tester,
   ) async {
-    final c = await pumpPassengerAt(tester, '/p/explore/map?nearby=1');
-    expect(find.byType(StationTile), findsWidgets);
-    await tester.tap(find.text('Quanh ga'));
+    final c = await pumpPassengerAt(tester, '/p/map?nearby=1');
+    await tester.tap(find.byType(StationTile).first);
     await settle(tester);
     expect(find.byType(StationTile), findsNothing);
-    expect(currentPath(c), '/p/explore/map?nearby=1');
+    expect(find.text('Đi từ đây'), findsOneWidget);
+    expect(currentPath(c), '/p/map?nearby=1');
+
+    await tester.tap(find.byTooltip('Đóng'));
+    await settle(tester);
+    expect(find.byType(StationTile), findsWidgets);
     await unmount(tester, c);
   });
 }

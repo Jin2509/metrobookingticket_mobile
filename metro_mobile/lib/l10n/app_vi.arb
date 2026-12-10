@@ -8,6 +8,8 @@
   "navScan": "Soát vé",
   "navParking": "Gửi xe",
   "navHistory": "Lịch sử",
+  "accountSectionPersonal": "Cá nhân",
+  "accountSectionTickets": "Vé và thanh toán",
   "accountTitle": "Tài khoản",
   "rolePassenger": "Hành khách",
   "roleStaff": "Nhân viên soát vé",
@@ -26,11 +28,7 @@
       }
     }
   },
-  "settingsTitle": "Cài đặt ứng dụng",
-  "appearance": "Giao diện",
-  "appearanceSystem": "Theo hệ thống",
-  "appearanceLight": "Sáng",
-  "appearanceDark": "Tối",
+  "settingsTitle": "Cài đặt",
   "language": "Ngôn ngữ",
   "logout": "Đăng xuất",
   "logoutConfirmTitle": "Đăng xuất?",
@@ -163,7 +161,7 @@
       }
     }
   },
-  "stationSearchHint": "Tìm ga, VD: ben thanh",
+  "stationSearchHint": "Bạn muốn đi đâu?",
   "stationSearchEmptyHint": "Thử gõ tên khác, VD \"suoi tien\"",
   "recent": "Gần đây",
   "loading": "Đang tải",
@@ -397,6 +395,9 @@
   "paymentSuccess": "Thanh toán thành công",
   "openParkingQr": "Mở QR gửi xe",
   "openTicketQr": "Mở QR vé",
+  "mapSearchHint": "Bạn muốn đi đâu?",
+  "routeFromHere": "Đi từ đây",
+  "routeToHere": "Đến đây",
   "networkMapTitle": "Bản đồ mạng lưới",
   "stationDetailTitle": "Chi tiết ga",
   "stationName": "Ga {name}",
@@ -486,7 +487,7 @@
   "enableLocation": "Bật vị trí",
   "pickOnMap": "Chọn trên bản đồ",
   "noLines": "Chưa có tuyến",
-  "searchStation": "Tìm ga",
+  "searchStation": "Bạn muốn đi đâu?",
   "all": "Tất cả",
   "bus": "Buýt",
   "findNearby": "Tìm ga gần bạn",
@@ -497,6 +498,7 @@
   "structureAtGrade": "Mặt đất",
   "myTickets": "Vé của tôi",
   "trainTickets": "Vé tàu",
+  "recentTransactions": "Giao dịch gần đây",
   "noTransactions": "Chưa có giao dịch",
   "parkingEnded": "Lượt gửi xe đã kết thúc",
   "noParkingPasses": "Chưa có lượt gửi xe",
@@ -811,16 +813,6 @@
   "paymentMethod": "Phương thức thanh toán",
   "methodVietQr": "Chuyển khoản VietQR (SePay)",
   "methodVietQrHint": "Mọi ngân hàng, ví điện tử · xác nhận tự động",
-  "methodMock": "Thanh toán giả (chỉ bản dev)",
-  "methodMockHint": "Cấp vé ngay, không chuyển tiền · backend cần PAYMENT_MOCK_ENABLED=true",
-  "payMock": "Thanh toán giả · {amount}",
-  "@payMock": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "routeShort": "Lộ trình",
   "errBadCredentials": "Email hoặc mật khẩu không đúng",
   "errEmailNotVerified": "Email chưa được xác thực",
@@ -873,8 +865,6 @@
   "hcmcShort": "TP.HCM",
   "back": "Quay lại",
   "continueAction": "Tiếp tục",
-  "exploreMapHint": "Ga gần bạn, quanh ga, tàu đang chạy",
-  "exploreRouteHint": "Tìm đường đi và giá vé",
   "parkingBookTitle": "Đặt chỗ gửi xe",
   "parkingStepLot": "Chọn bãi",
   "parkingStepInfo": "Thông tin",
@@ -909,30 +899,46 @@
   "forecastMapChip": "Độ đông",
   "@forecastRoadLine": {
     "placeholders": {
-      "status": {"type": "String"}
+      "status": {
+        "type": "String"
+      }
     }
   },
   "@forecastNowPeak": {
     "placeholders": {
-      "time": {"type": "String"}
+      "time": {
+        "type": "String"
+      }
     }
   },
   "@forecastNextPeak": {
     "placeholders": {
-      "from": {"type": "String"},
-      "to": {"type": "String"}
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
     }
   },
   "@forecastTipNow": {
     "placeholders": {
-      "station": {"type": "String"},
-      "time": {"type": "String"}
+      "station": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
     }
   },
   "@forecastTipBefore": {
     "placeholders": {
-      "time": {"type": "String"},
-      "station": {"type": "String"}
+      "time": {
+        "type": "String"
+      },
+      "station": {
+        "type": "String"
+      }
     }
   },
   "studentTakePhoto": "Chụp thẻ",
@@ -971,22 +977,30 @@
   "studentUseDay": "Chọn vé ngày",
   "@studentValidUntil": {
     "placeholders": {
-      "date": {"type": "String"}
+      "date": {
+        "type": "String"
+      }
     }
   },
   "@studentRenewSoon": {
     "placeholders": {
-      "days": {"type": "int"}
+      "days": {
+        "type": "int"
+      }
     }
   },
   "@studentSubmittedAt": {
     "placeholders": {
-      "time": {"type": "String"}
+      "time": {
+        "type": "String"
+      }
     }
   },
   "@studentStillActive": {
     "placeholders": {
-      "date": {"type": "String"}
+      "date": {
+        "type": "String"
+      }
     }
   },
   "chatFutuTitle": "Mình là Futu! Hỏi mình về vé, giờ tàu, lộ trình, hoặc chọn nhanh bên dưới nha.",
@@ -1002,23 +1016,33 @@
   "staffFieldTeam": "Nhân sự",
   "@shiftLine": {
     "placeholders": {
-      "shift": {"type": "String"}
+      "shift": {
+        "type": "String"
+      }
     }
   },
   "@staffOnDuty": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "@staffOnDutyLimit": {
     "placeholders": {
-      "count": {"type": "int"},
-      "limit": {"type": "int"}
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
     }
   },
   "@lotFree": {
     "placeholders": {
-      "count": {"type": "String"}
+      "count": {
+        "type": "String"
+      }
     }
   },
   "cameraOffTitle": "Camera đang tắt",
@@ -1072,51 +1096,51 @@
   "incidentStatusResolved": "Đã xử lý",
   "@incidentReported": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "@incidentDuplicate": {
     "placeholders": {
-      "id": {"type": "String"}
+      "id": {
+        "type": "String"
+      }
     }
   },
   "@incidentPhotosTitle": {
     "placeholders": {
-      "count": {"type": "int"},
-      "max": {"type": "int"}
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
     }
   },
   "greenTitle": "Hành trình xanh",
-  "cpointScaleTitle": "Ưu đãi theo CPoint",
   "cpointAmount": "{amount} CPoint",
-  "cpointDiscount": "{amount} · Giảm {percent}% mọi vé",
-  "cpointRule": "Mỗi 1 kg CO₂ bớt được = {perKg} CPoint. Giảm tự động khi thanh toán, CPoint không bị trừ.",
   "@cpointAmount": {
     "placeholders": {
-      "amount": {"type": "String"}
-    }
-  },
-  "@cpointDiscount": {
-    "placeholders": {
-      "amount": {"type": "String"},
-      "percent": {"type": "int"}
-    }
-  },
-  "@cpointRule": {
-    "placeholders": {
-      "perKg": {"type": "int"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "greenFutuStart": "Đi chuyến đầu tiên để Trái Đất xanh hơn nha!",
   "greenFutuNext": "Còn {kg} kg nữa là lên cấp {tier} đó!",
   "greenFutuTop": "Cấp cao nhất rồi! Trái Đất cảm ơn bạn nha.",
-  "greenFutuTipCount": "Mỗi vé lượt đi xong được cộng CO₂ đã bớt và CPoint.",
+  "greenFutuTipCount": "Mỗi chuyến quẹt vào và ra hợp lệ đều được cộng CO₂ đã bớt và CPoint.",
   "greenFutuTipSpin": "Kéo Trái Đất sang ngang để xoay thử nha!",
   "greenEarthLabel": "Mô hình Trái Đất, kéo ngang để xoay",
   "@greenFutuNext": {
     "placeholders": {
-      "kg": {"type": "String"},
-      "tier": {"type": "String"}
+      "kg": {
+        "type": "String"
+      },
+      "tier": {
+        "type": "String"
+      }
     }
   },
   "greenEmpty": "Chưa có chuyến nào",
@@ -1134,9 +1158,9 @@
     }
   },
   "greenTierSeed": "Hạt mầm",
-  "greenTierSprout": "Chồi non",
+  "greenTierSprout": "Chồi xanh",
   "greenTierTree": "Cây xanh",
-  "greenTierForest": "Khu rừng",
+  "greenTierForest": "Rừng xanh",
   "greenCalculatorTitle": "So sánh quãng đường",
   "greenNoRoute": "Hai ga này chưa có lộ trình để tính.",
   "greenDistance": "≈ {km} km",
@@ -1156,8 +1180,7 @@
   },
   "greenMethodTitle": "Cách tính",
   "greenFormula": "Quãng đường × (xe máy − Metro)",
-  "greenFactors": "Mỗi km một người: ô tô 0,101 kg · xe máy 0,062 kg · Metro 0,034 kg",
-  "greenDisclaimer": "Số ước tính, chỉ tính vé lượt đã đi xong.",
+  "greenDisclaimer": "Hệ thống tính khi bạn quẹt ra ở cổng, theo quãng đường trên mạng lưới.",
   "trainsLive": "{count} tàu đang chạy",
   "@trainsLive": {
     "placeholders": {
@@ -1293,6 +1316,165 @@
   "@greenTrain": {
     "placeholders": {
       "bikes": {}
+    }
+  },
+  "directionsToStation": "Chỉ đường đến ga",
+  "directionsDistance": "Cách bạn {distance} · đi bộ khoảng {minutes} phút (tính theo đường thẳng)",
+  "@directionsDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "directionsFailed": "Không mở được Google Maps",
+  "trainTowards": "Tàu đi {station}",
+  "@trainTowards": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "crowdNow": "Trong ga lúc này: {level}",
+  "@crowdNow": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "crowdAdvicePeak": "Giờ cao điểm đến {time}. Đến ga sớm 10 phút, toa đầy thì chờ chuyến sau.",
+  "@crowdAdvicePeak": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "crowdAdviceSoon": "Sắp đến giờ đông. Nên đi trước {time}.",
+  "@crowdAdviceSoon": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "crowdAdviceCalm": "Ga đang dễ đi, bạn đi lúc nào cũng được.",
+  "crowdRoadAdvice": "Đường quanh ga dễ kẹt: nên đi bộ hoặc xe buýt và chừa thêm thời gian.",
+  "placesSection": "Địa điểm",
+  "stationsSection": "Ga metro",
+  "placeSearchFailed": "Không tìm được địa điểm lúc này",
+  "placeNotFound": "Không thấy địa điểm phù hợp",
+  "destinationNearest": "Xuống ga {station}, cách điểm đến {distance}",
+  "@destinationNearest": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "originNearest": "Lên ga {station}, cách bạn {distance}",
+  "@originNearest": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "walkIsEnough": "Điểm đến ở gần ga của bạn, đi bộ hoặc xe buýt sẽ tiện hơn.",
+  "openInMaps": "Mở chỉ đường chi tiết",
+  "tooFarFromMetro": "Điểm đến khá xa tuyến metro ({distance} tới ga gần nhất).",
+  "@tooFarFromMetro": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "lineDiagramTab": "Sơ đồ tuyến",
+  "cpointRulesTitle": "Tích và dùng CPoint",
+  "cpointEarnRule": "Đi Metro: mỗi km được {points} CPoint, cộng khi quẹt ra.",
+  "@cpointEarnRule": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "cpointCheckInRule": "Thưởng thêm {points} CPoint mỗi lượt vào ga.",
+  "@cpointCheckInRule": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "cpointUseRule": "Dùng khi mua vé: 1 CPoint = 1 ₫, tối đa {max} mỗi đơn.",
+  "@cpointUseRule": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "cpointCountRule": "Chuyến hợp lệ: khác ga, dài {min}–{max} phút, tối đa {trips} chuyến mỗi ngày.",
+  "@cpointCountRule": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "trips": {
+        "type": "int"
+      }
+    }
+  },
+  "greenTierSapling": "Cây non",
+  "greenTierFrom": "Từ {kg} kg CO₂",
+  "@greenTierFrom": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "greenFactorsLive": "Mỗi km một người: xe máy {baseline} g CO₂ · Metro {metro} g CO₂",
+  "@greenFactorsLive": {
+    "placeholders": {
+      "baseline": {
+        "type": "int"
+      },
+      "metro": {
+        "type": "int"
+      }
+    }
+  },
+  "useCpoint": "Dùng CPoint (đang có {balance})",
+  "@useCpoint": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "useCpointSaving": "Giảm {amount} cho đơn này",
+  "@useCpointSaving": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
     }
   }
 }

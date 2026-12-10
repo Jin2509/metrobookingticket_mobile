@@ -36,7 +36,6 @@ final dioProvider = Provider<Dio>((ref) {
   );
 });
 
-
 final locationServiceProvider = Provider<LocationService>(
   (_) => const GeolocatorLocationService(),
 );

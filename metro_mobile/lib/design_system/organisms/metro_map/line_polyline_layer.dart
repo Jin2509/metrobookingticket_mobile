@@ -16,9 +16,9 @@ class LinePolylineLayer extends StatelessWidget {
           Polyline(
             points: l.points,
             color: l.color,
-            strokeWidth: 5,
+            strokeWidth: 7,
             borderColor: const Color(0xFFFFFFFF),
-            borderStrokeWidth: 1.5,
+            borderStrokeWidth: 2,
             pattern: l.planned
                 ? StrokePattern.dashed(segments: const [12, 8])
                 : const StrokePattern.solid(),

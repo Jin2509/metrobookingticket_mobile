@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:metro_mobile/design_system/organisms/mascot/metro_mascot.dart';
+import 'package:metro_mobile/design_system/organisms/mascot/root_overlay.dart';
 import 'package:metro_mobile/design_system/theme/metro_colors_ext.dart';
 import 'package:metro_mobile/design_system/tokens/radius.dart';
 import 'package:metro_mobile/design_system/tokens/spacing.dart';
@@ -17,7 +18,8 @@ abstract final class MascotBoard {
     required String message,
     required MascotMood mood,
   }) {
-    final overlay = Overlay.of(context, rootOverlay: true);
+    final overlay = rootOverlayOf(context);
+    if (overlay == null) return;
     if (_current?.mounted ?? false) _current!.remove();
     late final OverlayEntry entry;
     entry = OverlayEntry(

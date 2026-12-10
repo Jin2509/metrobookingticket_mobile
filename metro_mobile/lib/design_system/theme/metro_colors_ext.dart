@@ -39,23 +39,6 @@ class MetroColorsExt extends ThemeExtension<MetroColorsExt> {
     sidebarAccent: MetroColors.sidebarAccent,
   );
 
-  static const dark = MetroColorsExt(
-    card: MetroColors.darkCard,
-    border: MetroColors.darkBorder,
-    muted: MetroColors.darkMuted,
-    mutedForeground: MetroColors.darkMutedForeground,
-    secondary: MetroColors.darkSecondary,
-    accent: MetroColors.accent,
-    accentForeground: Color(0xFFFFC58F),
-    success: Color(0xFF3CC46B),
-    destructive: MetroColors.darkDestructive,
-    bus: MetroColors.bus,
-    sidebar: MetroColors.sidebar,
-    sidebarForeground: MetroColors.sidebarForeground,
-    sidebarPrimary: MetroColors.sidebarPrimary,
-    sidebarAccent: MetroColors.sidebarAccent,
-  );
-
   /// Staff: nền navy, tương phản cao khi quét QR ngoài trời (mục 3.2).
   static const staff = MetroColorsExt(
     card: MetroColors.sidebarAccent,

@@ -17,8 +17,8 @@ void paintLabels(
         text: l.text,
         style: MetroTypography.label.copyWith(
           color: _white,
-          fontSize: l.strong ? 12 : 11,
-          fontWeight: l.strong ? FontWeight.w600 : FontWeight.w500,
+          fontSize: l.strong ? 13 : 12,
+          fontWeight: l.strong ? FontWeight.w700 : FontWeight.w600,
         ),
       ),
       textDirection: TextDirection.ltr,

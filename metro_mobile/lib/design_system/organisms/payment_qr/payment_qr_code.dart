@@ -13,17 +13,22 @@ class PaymentQrCode extends StatelessWidget {
   const PaymentQrCode({
     required this.data,
     required this.expired,
+    this.imageUrl,
     this.onRenew,
     super.key,
   });
 
   final String data;
   final bool expired;
+  final String? imageUrl;
   final VoidCallback? onRenew;
 
   @override
   Widget build(BuildContext context) {
-    const qrSize = 200.0;
+    const qrSize = 240.0;
+    final Widget qr = data.isNotEmpty || imageUrl == null
+        ? QrImage(data: data)
+        : Image.network(imageUrl!, width: qrSize, height: qrSize);
     return Container(
       padding: const EdgeInsets.all(MetroSpacing.sm),
       decoration: BoxDecoration(
@@ -39,11 +44,11 @@ class PaymentQrCode extends StatelessWidget {
               opacity: .2,
               child: ImageFiltered(
                 imageFilter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-                child: QrImage(data: data, size: qrSize),
+                child: qr,
               ),
             )
           else
-            QrImage(data: data, size: qrSize),
+            qr,
           if (expired)
             MetroButton(
               label: context.l10n.newCode,

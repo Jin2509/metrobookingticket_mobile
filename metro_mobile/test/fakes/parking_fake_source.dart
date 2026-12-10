@@ -65,13 +65,14 @@ class ParkingFakeSource implements ParkingRepository {
       'orderCode': code,
       'kind': 'PARKING',
       'amount': p.fee,
+      'amountVnd': p.fee,
       'status': 'PENDING',
       'typeName': 'Gửi xe · gói ${r.package.label.toLowerCase()}',
       'lotName': '${lot.name} · ${lot.stationName}',
       'plate': r.vehicle == 'BICYCLE' ? 'Xe đạp' : r.plate.toUpperCase(),
       'vehicle': r.vehicle,
       'validHours': p.validHours,
-      'bank': BookingFakeCatalog.bank,
+      ...BookingFakeCatalog.paymentInstruction,
       'transferContent': code,
       'expiresAt': _ledger
           .clock()

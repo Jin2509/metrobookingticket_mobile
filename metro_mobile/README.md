@@ -35,7 +35,7 @@ Luôn chạy kèm `--dart-define-from-file` (VS Code đã có sẵn cấu hình 
 | `seqr` | `qr_flutter` (vẽ) + `mobile_scanner` (quét), bọc trong `core/qr/` | Gói `seqr` không có trên pub.dev. Feature chỉ dùng `QrCodec`, `QrImage`, `CameraScanner` |
 | `core/qr/seqr_codec.dart` | `core/qr/metro_qr_codec.dart` | Như trên |
 | `lucide_icons` | `lucide_icons_flutter` | Gói cũ thiếu icon như `trainFront`. Bản mới đồng bộ với Lucide trên web |
-| `google_fonts` | Font Be Vietnam Pro bundle trong `assets/fonts/` | Chạy offline khi demo, golden ổn định |
+| `google_fonts` | Font Quicksand bundle trong `assets/fonts/` | Chạy offline khi demo, golden ổn định |
 | `golden_toolkit` | `matchesGoldenFile` của `flutter_test` | `golden_toolkit` đã ngừng phát triển |
 | Payload `/topic/trains/{lineId}` | Thêm `headsignStationId` (ga cuối theo hướng chạy) | Cần để ước tính giờ tàu đến từng ga. Cần thống nhất với backend |
 | — | `GET /api/bus-stops` cho lớp Buýt trên bản đồ | Bảng API mục 9 chưa có endpoint này |

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:metro_mobile/core/utils/money_formatter.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/green/domain/green_impact.dart';
 import 'package:metro_mobile/features/green/presentation/widgets/green_earth.dart';
@@ -58,7 +59,7 @@ class GreenHero extends StatelessWidget {
                 ),
               if (hasTrips)
                 Text(
-                  greenCpointLine(l, summary),
+                  l.cpointAmount(count(summary.cpoint)),
                   textAlign: TextAlign.center,
                   style: context.text.titleSmall?.copyWith(
                     color: MetroColors.primaryForeground,

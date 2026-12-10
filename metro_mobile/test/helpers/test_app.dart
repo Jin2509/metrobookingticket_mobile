@@ -174,6 +174,21 @@ Future<void> settle(WidgetTester tester) async {
   }
 }
 
+/// Đăng xuất từ màn Tài khoản. Nút nằm cuối danh sách nên phải cuộn tới
+/// trước khi bấm.
+Future<void> logout(WidgetTester tester) async {
+  final button = find.text('Đăng xuất');
+  await tester.scrollUntilVisible(
+    button,
+    200,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.tap(button);
+  await settle(tester);
+  await tester.tap(find.widgetWithText(TextButton, 'Đăng xuất'));
+  await settle(tester);
+}
+
 String currentPath(ProviderContainer c) =>
     c.read(appRouterProvider).state.uri.toString();
 

@@ -32,7 +32,8 @@ class WalletFakeSource implements WalletRepository {
     await _wait();
     final all = [
       for (final r in _ledger.tickets)
-        if (f.matches(r['status']! as String)) WalletDtos.ticket(r),
+        if (f.matches(r['status']! as String))
+          WalletDtos.ticket(_ticketJson(r)),
     ];
     return _slice(all, page, size);
   }
@@ -42,7 +43,7 @@ class WalletFakeSource implements WalletRepository {
     await _wait();
     final r = _ledger.tickets.where((t) => t['id'] == id).firstOrNull;
     if (r == null) throw const NotFoundFailure('Không tìm thấy vé');
-    return WalletDtos.ticket(r);
+    return WalletDtos.ticket(_ticketJson(r));
   }
 
   @override
@@ -61,7 +62,7 @@ class WalletFakeSource implements WalletRepository {
     return [
       for (final r in _ledger.parking)
         if (r['status'] == 'CHUA_GUI' || r['status'] == 'DANG_GUI')
-          WalletDtos.parking(r),
+          WalletDtos.parking(_bookingJson(r)),
     ];
   }
 
@@ -71,7 +72,7 @@ class WalletFakeSource implements WalletRepository {
     return [
       for (final r in _ledger.parking)
         if (r['status'] != 'CHUA_GUI' && r['status'] != 'DANG_GUI')
-          WalletDtos.parking(r),
+          WalletDtos.parking(_bookingJson(r)),
     ];
   }
 
@@ -80,6 +81,47 @@ class WalletFakeSource implements WalletRepository {
     await _wait();
     final r = _ledger.parking.where((p) => p['id'] == id).firstOrNull;
     if (r == null) throw const NotFoundFailure('Không tìm thấy lượt gửi xe');
-    return WalletDtos.parking(r);
+    return WalletDtos.parking(_bookingJson(r));
   }
+
+  /// Ledger giữ lượt gửi xe theo shape của app; đổi sang `BookingResponse`
+  /// của BE để test chạy qua đúng DTO thật.
+  static Map<String, Object?> _bookingJson(Map<String, Object?> r) => {
+    'id': r['id'],
+    'lotName': r['lotName'],
+    'plateNumber': r['plate'],
+    'vehicleType': r['vehicle'],
+    'endAt': r['validUntil'],
+    'checkinAt': r['since'],
+    'qrToken': r['qrToken'],
+    'status': switch (r['status']) {
+      'PENDING' => 'PENDING_PAYMENT',
+      'CHUA_GUI' => 'PAID',
+      'DANG_GUI' => 'CHECKED_IN',
+      'LAY_XE' => 'COMPLETED',
+      _ => 'EXPIRED',
+    },
+  };
+
+  /// Vé trong ledger theo shape của app → `TicketResponse` của BE.
+  static Map<String, Object?> _ticketJson(Map<String, Object?> r) => {
+    'id': r['id'],
+    'ticketCode': r['code'],
+    'productCode': r['typeCode'],
+    'productName': r['typeName'],
+    'priceVnd': r['price'],
+    'status': switch (r['status']) {
+      'PAID' => 'ACTIVE',
+      'PENDING' => 'PENDING_PAYMENT',
+      final s => s,
+    },
+    'purchasedAt': r['purchasedAt'],
+    'validFrom': r['validFrom'],
+    'validUntil': r['validUntil'],
+    'qrToken': r['qrToken'],
+    if (r['fromName'] != null)
+      'originStation': {'id': r['fromId'], 'name': r['fromName']},
+    if (r['toName'] != null)
+      'destinationStation': {'id': r['toId'], 'name': r['toName']},
+  };
 }

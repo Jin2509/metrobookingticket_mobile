@@ -11,6 +11,7 @@ class WalletTransaction {
     required this.method,
     required this.status,
     required this.createdAt,
+    this.detail,
   });
 
   final String id;
@@ -22,4 +23,7 @@ class WalletTransaction {
   /// SUCCESS, FAILED, REFUNDED, PENDING.
   final String status;
   final DateTime createdAt;
+
+  /// Mua cái gì: loại vé và chặng, hoặc bãi xe và biển số.
+  final String? detail;
 }

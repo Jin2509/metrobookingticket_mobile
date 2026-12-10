@@ -23,7 +23,8 @@ final bookedTripKgProvider = FutureProvider.autoDispose.family<double?, String>(
     final plan = await ref
         .watch(searchRouteProvider)
         .call(id(ticket.fromName), id(ticket.toName));
-    return TravelMode.motorbike.savedKg(routeKm(plan, catalog));
+    final rules = await ref.watch(greenRulesProvider.future);
+    return rules.savedKg(routeKm(plan, catalog));
   },
 );
 
@@ -40,7 +41,8 @@ class GreenBookingNote extends ConsumerWidget {
     final m = context.metro;
     final id = ticketId;
     final kg = id == null ? null : ref.watch(bookedTripKgProvider(id)).value;
-    final per10km = greenNumber(TravelMode.motorbike.savedKg(10));
+    final rules = ref.watch(greenRulesProvider).value ?? const GreenRules();
+    final per10km = greenNumber(rules.savedKg(10));
     final summary = ref.watch(greenSummaryProvider).value;
     final to = summary?.tier.toKg;
     return MetroCard(

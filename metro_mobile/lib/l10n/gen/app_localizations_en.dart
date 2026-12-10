@@ -34,6 +34,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navHistory => 'History';
 
   @override
+  String get accountSectionPersonal => 'Personal';
+
+  @override
+  String get accountSectionTickets => 'Tickets & payments';
+
+  @override
   String get accountTitle => 'Account';
 
   @override
@@ -69,19 +75,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settingsTitle => 'App settings';
-
-  @override
-  String get appearance => 'Appearance';
-
-  @override
-  String get appearanceSystem => 'System';
-
-  @override
-  String get appearanceLight => 'Light';
-
-  @override
-  String get appearanceDark => 'Dark';
+  String get settingsTitle => 'Settings';
 
   @override
   String get language => 'Language';
@@ -317,7 +311,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get stationSearchHint => 'Search stations, e.g. ben thanh';
+  String get stationSearchHint => 'Where do you want to go?';
 
   @override
   String get stationSearchEmptyHint => 'Try another name, e.g. \"suoi tien\"';
@@ -722,6 +716,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openTicketQr => 'Open ticket QR';
 
   @override
+  String get mapSearchHint => 'Where do you want to go?';
+
+  @override
+  String get routeFromHere => 'From here';
+
+  @override
+  String get routeToHere => 'To here';
+
+  @override
   String get networkMapTitle => 'Network map';
 
   @override
@@ -879,7 +882,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noLines => 'No lines yet';
 
   @override
-  String get searchStation => 'Search stations';
+  String get searchStation => 'Where do you want to go?';
 
   @override
   String get all => 'All';
@@ -910,6 +913,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trainTickets => 'Train tickets';
+
+  @override
+  String get recentTransactions => 'Recent transactions';
 
   @override
   String get noTransactions => 'No transactions yet';
@@ -1428,18 +1434,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Any bank or e-wallet · confirmed automatically';
 
   @override
-  String get methodMock => 'Mock payment (dev build only)';
-
-  @override
-  String get methodMockHint =>
-      'Issues the ticket instantly, no transfer · backend needs PAYMENT_MOCK_ENABLED=true';
-
-  @override
-  String payMock(String amount) {
-    return 'Mock pay · $amount';
-  }
-
-  @override
   String get routeShort => 'Routes';
 
   @override
@@ -1582,12 +1576,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get continueAction => 'Continue';
-
-  @override
-  String get exploreMapHint => 'Nearby stations, places, live trains';
-
-  @override
-  String get exploreRouteHint => 'Find a route and its fare';
 
   @override
   String get parkingBookTitle => 'Book parking';
@@ -2022,21 +2010,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get greenTitle => 'Green journey';
 
   @override
-  String get cpointScaleTitle => 'CPoint rewards';
-
-  @override
   String cpointAmount(String amount) {
     return '$amount CPoint';
-  }
-
-  @override
-  String cpointDiscount(String amount, int percent) {
-    return '$amount · $percent% off all tickets';
-  }
-
-  @override
-  String cpointRule(int perKg) {
-    return 'Each 1 kg of CO₂ avoided = $perKg CPoint. Discounts apply at checkout and CPoint is never spent.';
   }
 
   @override
@@ -2052,7 +2027,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get greenFutuTipCount =>
-      'Each completed single ticket adds CO₂ savings and CPoint.';
+      'Every valid tap-in and tap-out earns saved CO₂ and CPoint.';
 
   @override
   String get greenFutuTipSpin => 'Drag Earth sideways to spin it!';
@@ -2117,12 +2092,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get greenFormula => 'Distance × (motorbike − Metro)';
 
   @override
-  String get greenFactors =>
-      'Per person per km: car 0.101 kg · motorbike 0.062 kg · Metro 0.034 kg';
-
-  @override
   String get greenDisclaimer =>
-      'Estimates. Only completed single tickets count.';
+      'Calculated by the system at tap-out, using network distance.';
 
   @override
   String trainsLive(Object count) {
@@ -2285,5 +2256,126 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String greenTrain(Object bikes) {
     return '1 train ≈ $bikes motorbikes off the road';
+  }
+
+  @override
+  String get directionsToStation => 'Directions to station';
+
+  @override
+  String directionsDistance(String distance, int minutes) {
+    return '$distance away · about $minutes min walk (straight line)';
+  }
+
+  @override
+  String get directionsFailed => 'Could not open Google Maps';
+
+  @override
+  String trainTowards(String station) {
+    return 'Train to $station';
+  }
+
+  @override
+  String crowdNow(String level) {
+    return 'At the station now: $level';
+  }
+
+  @override
+  String crowdAdvicePeak(String time) {
+    return 'Rush hour until $time. Arrive 10 minutes early; if the car is full, take the next train.';
+  }
+
+  @override
+  String crowdAdviceSoon(String time) {
+    return 'Rush hour is coming. Leave before $time.';
+  }
+
+  @override
+  String get crowdAdviceCalm => 'The station is easy right now.';
+
+  @override
+  String get crowdRoadAdvice =>
+      'Roads nearby may be jammed: walk or take a bus and allow extra time.';
+
+  @override
+  String get placesSection => 'Places';
+
+  @override
+  String get stationsSection => 'Metro stations';
+
+  @override
+  String get placeSearchFailed => 'Could not search places right now';
+
+  @override
+  String get placeNotFound => 'No matching place';
+
+  @override
+  String destinationNearest(String station, String distance) {
+    return 'Get off at $station, $distance from your destination';
+  }
+
+  @override
+  String originNearest(String station, String distance) {
+    return 'Board at $station, $distance from you';
+  }
+
+  @override
+  String get walkIsEnough =>
+      'Your destination is close to your station; walking or a bus is easier.';
+
+  @override
+  String get openInMaps => 'Open detailed directions';
+
+  @override
+  String tooFarFromMetro(String distance) {
+    return 'The destination is far from the metro ($distance to the nearest station).';
+  }
+
+  @override
+  String get lineDiagramTab => 'Line map';
+
+  @override
+  String get cpointRulesTitle => 'Earning and using CPoint';
+
+  @override
+  String cpointEarnRule(int points) {
+    return 'Ride the metro: $points CPoint per km, added at tap-out.';
+  }
+
+  @override
+  String cpointCheckInRule(int points) {
+    return 'Plus $points CPoint for each check-in.';
+  }
+
+  @override
+  String cpointUseRule(String max) {
+    return 'Spend on tickets: 1 CPoint = 1 ₫, up to $max per order.';
+  }
+
+  @override
+  String cpointCountRule(int min, int max, int trips) {
+    return 'Counted trips: different stations, $min–$max minutes, up to $trips a day.';
+  }
+
+  @override
+  String get greenTierSapling => 'Sapling';
+
+  @override
+  String greenTierFrom(String kg) {
+    return 'From $kg kg CO₂';
+  }
+
+  @override
+  String greenFactorsLive(int baseline, int metro) {
+    return 'Per person per km: motorbike $baseline g CO₂ · metro $metro g CO₂';
+  }
+
+  @override
+  String useCpoint(String balance) {
+    return 'Use CPoint (you have $balance)';
+  }
+
+  @override
+  String useCpointSaving(String amount) {
+    return '$amount off this order';
   }
 }

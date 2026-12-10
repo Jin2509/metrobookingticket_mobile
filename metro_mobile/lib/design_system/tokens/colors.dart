@@ -15,6 +15,9 @@ abstract final class MetroColors {
   static const primary = Color(0xFF00767E);
   static const primaryForeground = Color(0xFFFCFCFC);
   static const secondary = Color(0xFFDDF1F2);
+
+  /// Đầu dưới của mảng pha trắng ở Trang chủ.
+  static const heroTint = Color(0xFFA9E0E3);
   static const muted = Color(0xFFEDF1F4);
   static const mutedForeground = Color(0xFF576574);
   static const accent = Color(0xFFF3821D);
@@ -43,13 +46,6 @@ abstract final class MetroColors {
   static const sidebarPrimary = Color(0xFF00BEC7);
   static const sidebarAccent = Color(0xFF142A41);
 
-  // Dark (Passenger), giống `.dark` trên web
-  static const darkBackground = Color(0xFF0A1019);
-  static const darkCard = Color(0xFF151D29);
-  static const darkForeground = Color(0xFFF8FAFC);
-  static const darkMuted = Color(0xFF212B39);
-  static const darkMutedForeground = Color(0xFF9CAABC);
+  // Nền tối của theme staff
   static const darkDestructive = Color(0xFFFF6467);
-  static const darkBorder = Color(0xFF293545);
-  static const darkSecondary = Color(0xFF17303A);
 }

@@ -9,9 +9,15 @@ import 'package:metro_mobile/features/network/domain/entities/station_detail.dar
 
 /// Entity → model hiển thị của design system.
 extension MetroLineView on MetroLine {
+  /// Tên ngắn cho người dùng: mã hệ thống như `BTS-01` đổi thành `Tuyến 1`.
+  String get displayName {
+    final number = RegExp(r'^[A-Za-z]+-0*(\d+)$').firstMatch(code)?.group(1);
+    return number == null ? code : 'Tuyến $number';
+  }
+
   LineBadgeData get badge => LineBadgeData(
     id: id,
-    code: code,
+    code: displayName,
     name: name,
     color: colorFromHex(colorHex),
     planned: !isOperating,

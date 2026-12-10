@@ -44,6 +44,6 @@ TabBarThemeData metroTabBarTheme(MetroColorsExt ext, Color primary) =>
       labelColor: primary,
       unselectedLabelColor: ext.mutedForeground,
       indicatorColor: primary,
-      labelStyle: MetroTypography.titleSmall.copyWith(fontSize: 14),
+      labelStyle: MetroTypography.titleSmall.copyWith(fontSize: 15),
       unselectedLabelStyle: MetroTypography.body,
     );

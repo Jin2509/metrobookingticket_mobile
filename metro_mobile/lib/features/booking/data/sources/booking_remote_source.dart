@@ -104,17 +104,13 @@ class BookingRemoteSource implements BookingSource {
     throw const ServerFailure('Không tạo được đơn thanh toán');
   }
 
-  /// Backend không trả `payment` khi vé đã cấp ngay: vé 0đ, hoặc thanh toán
-  /// giả `CARD` khi bật `PAYMENT_MOCK_ENABLED` (chỉ dev).
+  /// Backend không trả `payment` khi vé 0đ đã được cấp ngay.
   @override
-  Future<PaymentStart> startPayment(
-    BookingRequest r, {
-    bool mock = false,
-  }) async {
+  Future<PaymentStart> startPayment(BookingRequest r) async {
     final ticket = await _call<Json>(
       'POST',
       '/tickets',
-      body: BookingDtos.purchase(r, method: mock ? 'CARD' : 'SEPAY_QR'),
+      body: BookingDtos.purchase(r),
     );
     final payment = ticket['payment'] as Json?;
     if (payment == null) return PaidNow(ticketId: '${ticket['id']}');
@@ -140,6 +136,7 @@ class BookingRemoteSource implements BookingSource {
       orderId: orderId,
       status: u.status,
       ticketId: u.ticketId,
+      parkingId: u.parkingId,
     );
   }
 

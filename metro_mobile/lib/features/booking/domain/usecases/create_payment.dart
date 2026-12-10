@@ -7,9 +7,7 @@ class CreatePayment {
   const CreatePayment(this._repo);
   final BookingRepository _repo;
 
-  /// [mock]: thanh toán giả, chỉ bản dev.
-  Future<PaymentStart> call(BookingRequest r, {bool mock = false}) =>
-      _repo.startPayment(r, mock: mock);
+  Future<PaymentStart> call(BookingRequest r) => _repo.startPayment(r);
 
   Future<PaymentSession> load(String orderId) => _repo.getPayment(orderId);
 

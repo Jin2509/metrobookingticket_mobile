@@ -25,11 +25,15 @@ abstract final class NotificationDtos {
   );
 
   /// `AnnouncementResponse` đã duyệt. WARNING/CRITICAL là tin vận hành.
-  static NewsItem news(Json j) {
+  static NewsItem news(Json j, {String baseUrl = ''}) {
     final content = j['content'] as String? ?? '';
     final firstPara = content.split(RegExp(r'\n\s*\n')).first.trim();
     return NewsItem(
       id: '${j['id']}',
+      // Ảnh nằm trên S3, tin không có ảnh thì app hiện nền thay thế.
+      imageUrl: baseUrl.isEmpty
+          ? null
+          : '$baseUrl/api/v1/announcements/${j['id']}/image',
       title: j['title'] as String? ?? '',
       summary: firstPara.length > 140
           ? '${firstPara.substring(0, 137)}...'

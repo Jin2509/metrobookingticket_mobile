@@ -93,10 +93,8 @@ class BookingFakeSource implements BookingSource {
   }
 
   @override
-  Future<PaymentStart> startPayment(
-    BookingRequest r, {
-    bool mock = false,
-  }) async => QrPayment(await createPayment(r));
+  Future<PaymentStart> startPayment(BookingRequest r) async =>
+      QrPayment(await createPayment(r));
 
   @override
   Future<PaymentSession> createPayment(BookingRequest r) async {
@@ -107,6 +105,7 @@ class BookingFakeSource implements BookingSource {
       'orderId': 'DH$code',
       'orderCode': 'DH$code',
       'amount': amount,
+      'amountVnd': amount,
       'status': 'PENDING',
       'typeCode': r.typeCode,
       'typeName': p.typeName,
@@ -114,7 +113,7 @@ class BookingFakeSource implements BookingSource {
       'fromName': p.fromName,
       'toId': r.toId,
       'toName': p.toName,
-      'bank': BookingFakeCatalog.bank,
+      ...BookingFakeCatalog.paymentInstruction,
       'transferContent': 'DH$code',
       'expiresAt': _ledger.clock().toUtc().add(qrTtl).toIso8601String(),
     };
@@ -132,7 +131,11 @@ class BookingFakeSource implements BookingSource {
     final o = _order(orderId);
     final polls = _polls[orderId] = (_polls[orderId] ?? 0) + 1;
     if (o['status'] == 'PENDING' && polls > settlePolls) _settle(o);
-    return BookingDtos.update(o);
+    return BookingDtos.update(
+      o,
+      ticketId: o['ticketId'] as String?,
+      parkingId: o['parkingId'] as String?,
+    );
   }
 
   @override
@@ -160,7 +163,8 @@ class BookingFakeSource implements BookingSource {
     final status = switch (outcome) {
       PaymentStatus.failed => 'FAILED',
       PaymentStatus.refundPending => 'REFUND_PENDING',
-      _ => 'SUCCESS',
+      // BE chỉ có PENDING/PAID/EXPIRED/CANCELLED (PaymentOrderStatus).
+      _ => 'PAID',
     };
     o['status'] = status;
     _ledger.transactions.insert(0, {
@@ -169,11 +173,15 @@ class BookingFakeSource implements BookingSource {
       'title': o['typeName'],
       'amount': o['amount'],
       'method': 'QR',
-      'status': status == 'REFUND_PENDING' ? 'REFUNDED' : status,
+      'status': switch (status) {
+        'REFUND_PENDING' => 'REFUNDED',
+        'PAID' => 'SUCCESS',
+        _ => status,
+      },
       'createdAt': now.toIso8601String(),
     });
     if (status == 'REFUND_PENDING') o['refundCode'] = 'TS-$digits';
-    if (status != 'SUCCESS') {
+    if (status != 'PAID') {
       _ledger.notify(
         'PAYMENT',
         'Thanh toán chưa thành công',

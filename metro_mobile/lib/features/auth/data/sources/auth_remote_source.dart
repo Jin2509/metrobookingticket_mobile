@@ -80,11 +80,15 @@ class AuthRemoteSource implements AuthSource {
     final code = data is Map ? data['code'] : null;
     return switch ((code, mapDioError(e))) {
       ('EMAIL_NOT_VERIFIED', _) ||
-      (null, ForbiddenFailure(message: 'Email chưa được xác thực')) =>
-        const EmailNotVerifiedFailure(),
+      (
+        null,
+        ForbiddenFailure(message: 'Email chưa được xác thực'),
+      ) => const EmailNotVerifiedFailure(),
       ('ACCOUNT_LOCKED', _) ||
-      (null, ForbiddenFailure(message: 'Tài khoản đã bị khoá')) =>
-        const AccountLockedFailure(),
+      (
+        null,
+        ForbiddenFailure(message: 'Tài khoản đã bị khoá'),
+      ) => const AccountLockedFailure(),
       (_, RateLimitedFailure()) => const RateLimitedFailure(
         'Bạn đã nhập sai quá nhiều lần, thử lại sau 15 phút',
       ),

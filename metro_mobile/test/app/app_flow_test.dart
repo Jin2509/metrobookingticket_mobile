@@ -19,10 +19,7 @@ void main() {
 
     await tester.tap(find.text('Tài khoản').last);
     await settle(tester);
-    await tester.tap(find.text('Đăng xuất'));
-    await settle(tester);
-    await tester.tap(find.widgetWithText(TextButton, 'Đăng xuất'));
-    await settle(tester);
+    await logout(tester);
     expect(currentPath(c), '/auth/login');
 
     await login(tester, AuthDemo.staff, AuthDemo.password);

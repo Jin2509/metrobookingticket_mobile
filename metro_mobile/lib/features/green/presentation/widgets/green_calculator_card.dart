@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/green/domain/green_impact.dart';
+import 'package:metro_mobile/features/green/presentation/controllers/green_controller.dart';
 import 'package:metro_mobile/features/green/presentation/widgets/green_format.dart';
 import 'package:metro_mobile/features/network/presentation/controllers/catalog_providers.dart';
 import 'package:metro_mobile/features/network/presentation/mappers/network_view_mappers.dart';
@@ -39,6 +40,7 @@ class _State extends ConsumerState<GreenCalculatorCard> {
     final catalog = ref.watch(catalogProvider).value;
     final plan = ref.watch(routePlanProvider((_from, _to))).value;
     final km = plan == null || catalog == null ? null : routeKm(plan, catalog);
+    final rules = ref.watch(greenRulesProvider).value ?? const GreenRules();
     return SectionCard(
       title: l.greenCalculatorTitle,
       child: Column(
@@ -74,19 +76,19 @@ class _State extends ConsumerState<GreenCalculatorCard> {
             ),
             _Bar(
               l.greenModeMotorbike,
-              km * GreenFactors.motorbikeKgPerKm,
+              km * rules.baselineGramsPerKm / 1000,
               km,
               m.accent,
             ),
             _Bar(
               l.greenModeMetro,
-              km * GreenFactors.metroKgPerKm,
+              km * rules.metroGramsPerKm / 1000,
               km,
               m.success,
             ),
             MetroSpacing.gapSm,
             Text(
-              l.greenTripSaved(greenNumber(TravelMode.motorbike.savedKg(km))),
+              l.greenTripSaved(greenNumber(rules.savedKg(km))),
               style: context.text.labelLarge?.copyWith(color: m.success),
             ),
             MetroSpacing.gapXxs,

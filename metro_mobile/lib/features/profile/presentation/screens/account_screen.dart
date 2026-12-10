@@ -6,7 +6,6 @@ import 'package:metro_mobile/features/auth/presentation/controllers/auth_control
 import 'package:metro_mobile/features/profile/presentation/widgets/account_header.dart';
 import 'package:metro_mobile/features/profile/presentation/widgets/account_menu.dart';
 import 'package:metro_mobile/features/profile/presentation/widgets/account_menu_items.dart';
-import 'package:metro_mobile/features/profile/presentation/widgets/app_settings_section.dart';
 import 'package:metro_mobile/features/profile/presentation/widgets/logout_button.dart';
 import 'package:metro_mobile/features/staff/shift/presentation/widgets/staff_assignment_card.dart';
 import 'package:metro_mobile/l10n/gen/app_localizations.dart';
@@ -37,8 +36,6 @@ class AccountScreen extends ConsumerWidget {
             MetroSpacing.gapMd,
           ],
           AccountMenu(items: accountMenuFor(user.role, l)),
-          MetroSpacing.gapMd,
-          AppSettingsSection(showAppearance: user.role == Role.passenger),
           MetroSpacing.gapLg,
           const LogoutButton(),
         ],

@@ -15,8 +15,8 @@ class MetroApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Theme theo vai trò (mục 6.2): Passenger light/dark theo cài đặt,
-    // Staff và vai trò khác luôn dùng theme staff.
+    // Theme theo vai trò (mục 6.2): Passenger luôn nền sáng, Staff và vai trò
+    // khác dùng theme staff.
     final role = ref.watch(authControllerProvider.select((s) => s.value?.role));
     final settings =
         ref.watch(appSettingsProvider).value ?? const AppSettings();
@@ -64,8 +64,7 @@ class MetroApp extends ConsumerWidget {
       title: 'HopOn',
       debugShowCheckedModeBanner: Env.isDev,
       theme: isPassenger ? MetroTheme.light : MetroTheme.staff,
-      darkTheme: isPassenger ? MetroTheme.dark : MetroTheme.staff,
-      themeMode: isPassenger ? settings.themeMode : ThemeMode.dark,
+      themeMode: ThemeMode.light,
       routerConfig: ref.watch(appRouterProvider),
       builder: (ctx, child) => MascotOpening(
         title: 'HopOn',

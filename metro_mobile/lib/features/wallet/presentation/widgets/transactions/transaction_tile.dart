@@ -4,7 +4,7 @@ import 'package:metro_mobile/core/utils/date_formatter.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/wallet/domain/entities/wallet_transaction.dart';
 
-/// Một giao dịch: tiêu đề, mã đơn, thời gian, số tiền, trạng thái.
+/// Một giao dịch: tiêu đề, nội dung mua, thời gian, số tiền, trạng thái.
 class TransactionTile extends StatelessWidget {
   const TransactionTile({required this.tx, super.key});
 
@@ -26,10 +26,9 @@ class TransactionTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(tx.title, style: context.text.titleSmall),
-                Text(
-                  '${tx.orderCode} · ${dateTime(tx.createdAt)}',
-                  style: context.text.bodySmall,
-                ),
+                if (tx.detail case final detail? when detail.isNotEmpty)
+                  Text(detail, style: context.text.bodyMedium),
+                Text(dateTime(tx.createdAt), style: context.text.bodySmall),
               ],
             ),
           ),

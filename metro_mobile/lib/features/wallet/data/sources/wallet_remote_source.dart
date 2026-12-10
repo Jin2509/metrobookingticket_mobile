@@ -69,7 +69,31 @@ class WalletRemoteSource implements WalletRepository {
       'page': page,
       'size': size,
     });
-    return _page(body['transactions']! as Json, page, WalletDtos.transaction);
+    final details = await _details();
+    return _page(
+      body['transactions']! as Json,
+      page,
+      (j) => WalletDtos.transaction(j, details: details),
+    );
+  }
+
+  /// Giao dịch chỉ có id tham chiếu: lấy vé và đặt chỗ để biết đã mua gì.
+  /// Lỗi thì vẫn hiện lịch sử, chỉ thiếu phần mô tả.
+  Future<Map<String, String>> _details() async {
+    var tickets = const <Ticket>[];
+    var parking = const <ParkingPass>[];
+    try {
+      final body = await _get<Json>('/me/tickets', {'size': 100});
+      tickets = _page(body, 0, WalletDtos.ticket).items;
+    } on Failure {
+      // Bỏ qua mô tả vé.
+    }
+    try {
+      parking = await _parking();
+    } on Failure {
+      // Bỏ qua mô tả gửi xe.
+    }
+    return WalletDtos.transactionDetails(tickets, parking);
   }
 
   Future<List<ParkingPass>> _parking() async {

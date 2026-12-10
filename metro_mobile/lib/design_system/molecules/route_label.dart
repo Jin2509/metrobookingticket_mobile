@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
-/// `Bến Thành → Thủ Đức`. Mũi tên vẽ bằng icon vì font Be Vietnam Pro
+/// `Bến Thành → Thủ Đức`. Mũi tên vẽ bằng icon vì font chữ của app
 /// không có ký tự `→`.
 class RouteLabel extends StatelessWidget {
   const RouteLabel({

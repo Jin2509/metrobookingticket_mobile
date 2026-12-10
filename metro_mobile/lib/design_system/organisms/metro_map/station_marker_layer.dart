@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:metro_mobile/design_system/models/map_models.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
@@ -50,7 +51,11 @@ class _Dot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = station.interchange || highlighted ? 18.0 : 13.0;
+    final size = highlighted
+        ? 32.0
+        : station.interchange
+        ? 20.0
+        : 15.0;
     return Container(
       width: size,
       height: size,
@@ -64,6 +69,13 @@ class _Dot extends StatelessWidget {
           width: station.interchange ? 4 : 3,
         ),
       ),
+      child: highlighted
+          ? const Icon(
+              LucideIcons.trainFront,
+              size: 16,
+              color: Color(0xFFFFFFFF),
+            )
+          : null,
     );
   }
 }

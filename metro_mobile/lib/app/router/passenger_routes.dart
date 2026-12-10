@@ -8,7 +8,7 @@ import 'package:metro_mobile/features/chatbot/presentation/screens/chat_screen.d
 import 'package:metro_mobile/features/home/presentation/screens/home_screen.dart';
 import 'package:metro_mobile/features/notifications/presentation/screens/news_detail_screen.dart';
 
-/// `/p/*`: Passenger shell 4 tab (giữ state từng tab) + các màn toàn màn
+/// `/p/*`: Passenger shell 5 tab (giữ state từng tab) + các màn toàn màn
 /// hình (Trợ lý, đặt vé, thanh toán...).
 final passengerRoutes = <RouteBase>[
   StatefulShellRoute.indexedStack(
@@ -20,8 +20,9 @@ final passengerRoutes = <RouteBase>[
           GoRoute(path: Routes.pHome, builder: (_, _) => const HomeScreen()),
         ],
       ),
-      StatefulShellBranch(routes: [exploreRoute]),
       StatefulShellBranch(routes: [ticketsRoute]),
+      StatefulShellBranch(routes: [mapRoute]),
+      StatefulShellBranch(routes: [exploreRoute]),
       StatefulShellBranch(routes: [accountRoute]),
     ],
   ),

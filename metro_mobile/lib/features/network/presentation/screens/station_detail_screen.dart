@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
+import 'package:metro_mobile/features/forecast/presentation/widgets/station_crowd_alert.dart';
 import 'package:metro_mobile/features/forecast/presentation/widgets/station_forecast_card.dart';
 import 'package:metro_mobile/features/network/presentation/controllers/catalog_providers.dart';
+import 'package:metro_mobile/features/network/presentation/widgets/map/station_directions_button.dart';
 import 'package:metro_mobile/features/network/presentation/widgets/station_detail/arrivals_card.dart';
 import 'package:metro_mobile/features/network/presentation/widgets/station_detail/station_actions_bar.dart';
 import 'package:metro_mobile/features/network/presentation/widgets/station_detail/station_info_card.dart';
@@ -43,6 +45,10 @@ class StationDetailScreen extends ConsumerWidget {
                   if (d.station.active) ...[
                     MetroSpacing.gapMd,
                     ArrivalsCard(stationId: stationId, catalog: catalog),
+                    MetroSpacing.gapMd,
+                    StationCrowdAlert(stationId: stationId),
+                    MetroSpacing.gapSm,
+                    StationDirectionsButton(stationId: stationId),
                     MetroSpacing.gapMd,
                     StationForecastCard(stationId: stationId),
                   ],

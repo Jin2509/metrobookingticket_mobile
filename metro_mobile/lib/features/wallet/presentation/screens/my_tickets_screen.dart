@@ -39,6 +39,11 @@ class _Bar extends StatelessWidget implements PreferredSizeWidget {
           icon: const Icon(LucideIcons.history),
           onPressed: () => context.push(Routes.bookingHistory),
         ),
+        IconButton(
+          tooltip: context.l10n.menuTransactions,
+          icon: const Icon(LucideIcons.receipt),
+          onPressed: () => context.go(Routes.pTransactions),
+        ),
         TextButton.icon(
           onPressed: () => context.push(Routes.buy()),
           icon: const Icon(LucideIcons.ticketPlus, size: 18),

@@ -5,6 +5,9 @@
       "label": "adb reverse 8080",
       "type": "shell",
       "command": "adb reverse tcp:8080 tcp:8080",
+      "options": {
+        "env": { "PATH": "${env:PATH}:${env:HOME}/Library/Android/sdk/platform-tools" }
+      },
       "presentation": { "reveal": "silent" },
       "problemMatcher": []
     }

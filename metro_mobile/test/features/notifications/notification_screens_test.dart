@@ -24,11 +24,19 @@ void main() {
     c.read(demoLedgerProvider).notify('OPERATION', 'Tuyến 1 tạm dừng');
     await settle(tester);
     expect(_badge(tester), 2);
+    // Futu báo ngay bằng toast ở trang chủ.
+    expect(find.text('Tuyến 1 tạm dừng'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Thông báo').first);
     await settle(tester);
     expect(currentPath(c), '/p/notifications');
-    expect(find.text('Tuyến 1 tạm dừng'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(NotificationTile),
+        matching: find.text('Tuyến 1 tạm dừng'),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Đánh dấu đã đọc'));
     await settle(tester);
     expect(

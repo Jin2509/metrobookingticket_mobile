@@ -16,6 +16,7 @@ abstract final class Routes {
   static const pHome = '/p/home';
   static const pExplore = '/p/explore';
   static const pTickets = '/p/tickets';
+  static const pMap = '/p/map';
   static const bookingHistory = '$pTickets/history';
   static const pGreen = '/p/green';
   static const pStudentVerify = '/p/student/verify';
@@ -34,7 +35,6 @@ abstract final class Routes {
   static String sIncidentDetail(String id) => '$sIncidents/$id';
 
   // Khám phá (nested trong tab, giữ bottom nav)
-  static const pExploreMap = '$pExplore/map';
   static const pExploreRoute = '$pExplore/route';
   static const pExploreNetwork = '$pExplore/network';
 
@@ -42,35 +42,27 @@ abstract final class Routes {
 
   static String stationDetail(String id) => '$pExplore/stations/$id';
 
-  /// Bản đồ mở sẵn ngăn Quanh ga (P27).
-  static String places({String? stationId}) =>
-      _query(pExploreMap, {'panel': 'places', 'station': stationId});
-
   static String routeSearch({String? from, String? to}) =>
       _query(pExploreRoute, {'from': from, 'to': to});
 
   /// Bản đồ, có thể căn giữa vào một ga hoặc mở sẵn "Ga gần bạn".
-  static String map({String? stationId, bool nearby = false}) => _query(
-    pExploreMap,
-    {'station': stationId, 'nearby': nearby ? '1' : null},
-  );
+  static String map({String? stationId, bool nearby = false}) =>
+      _query(pMap, {'station': stationId, 'nearby': nearby ? '1' : null});
 
   // Đặt vé (toàn màn hình, ngoài tab)
   static const book = '/p/book';
   static const fares = '/p/fares';
 
-  /// Bước 1 luồng mua vé (P29): chọn loại vé + hành trình.
+  /// Màn mua vé (P29): chọn loại vé + hành trình rồi thanh toán.
   static const pBuy = '/p/buy';
 
   static String buy({String? type, String? from, String? to}) =>
       _query(pBuy, {'type': type, 'from': from, 'to': to});
 
   static String bookWith(String type, {String? from, String? to}) =>
-      _query(book, {'type': type, 'from': from, 'to': to});
+      buy(type: type, from: from, to: to);
 
-  /// [steps]: hiện thanh bước 3/3 (luồng mua vé tàu).
-  static String payment(String orderId, {bool steps = false}) =>
-      _query('$book/payment/$orderId', {'steps': steps ? '1' : null});
+  static String payment(String orderId) => '$book/payment/$orderId';
 
   static String paymentResult(
     String orderId,

@@ -1,5 +1,4 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 import 'package:latlong2/latlong.dart';
 
 export 'package:latlong2/latlong.dart' show LatLng;
@@ -50,6 +49,24 @@ class MapBusStopData {
   final String id;
   final String name;
   final LatLng point;
+}
+
+/// Điểm quanh ga đang chọn (tiện ích hoặc trạm buýt).
+@immutable
+class MapPlaceData {
+  const MapPlaceData({
+    required this.id,
+    required this.label,
+    required this.point,
+    required this.icon,
+    required this.color,
+  });
+
+  final String id;
+  final String label;
+  final LatLng point;
+  final IconData icon;
+  final Color color;
 }
 
 @immutable

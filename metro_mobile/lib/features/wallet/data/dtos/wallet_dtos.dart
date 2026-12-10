@@ -55,7 +55,10 @@ abstract final class WalletDtos {
   };
 
   /// `PaymentView`.
-  static WalletTransaction transaction(Json j) => WalletTransaction(
+  static WalletTransaction transaction(
+    Json j, {
+    Map<String, String> details = const {},
+  }) => WalletTransaction(
     id: '${j['id']}',
     orderCode: j['providerRef'] as String? ?? '${j['referenceId'] ?? ''}',
     title: _purposeTitle[j['purpose']] ?? 'Thanh toán',
@@ -67,7 +70,23 @@ abstract final class WalletDtos {
       final s => '${s ?? 'PENDING'}',
     },
     createdAt: _date(j['createdAt']),
+    detail: details['${j['referenceId']}'],
   );
+
+  /// Vé và đặt chỗ gửi xe → mô tả theo id, để ghép vào giao dịch.
+  static Map<String, String> transactionDetails(
+    Iterable<Ticket> tickets,
+    Iterable<ParkingPass> parking,
+  ) => {
+    for (final t in tickets)
+      t.id: [
+        t.typeName,
+        if (t.fromName != null && t.toName != null)
+          '${t.fromName} → ${t.toName}',
+      ].join(' · '),
+    for (final p in parking)
+      p.id: [p.lotName, p.plate].where((s) => s.isNotEmpty).join(' · '),
+  };
 
   /// `BookingResponse` của đặt chỗ gửi xe.
   static ParkingPass parking(Json j, {DateTime? now}) {
