@@ -8,15 +8,16 @@ import 'package:metro_mobile/design_system/tokens/radius.dart';
 import 'package:metro_mobile/design_system/tokens/spacing.dart';
 import 'package:metro_mobile/design_system/tokens/typography.dart';
 
-/// Hai theme của app (mục 3): light cho Passenger, staff cho Staff Shell và
-/// màn Auth.
+/// Hai theme của app (mục 3), cùng tông navy tối: [light] (tên cũ, giữ để
+/// không đổi chỗ gọi) cho Passenger với kiểu bo tròn thân thiện, staff cho
+/// Staff Shell và màn Auth.
 abstract final class MetroTheme {
   static final ThemeData light = _build(
-    brightness: Brightness.light,
+    brightness: Brightness.dark,
     background: MetroColors.background,
     foreground: MetroColors.foreground,
     primary: MetroColors.primary,
-    onPrimary: MetroColors.primaryForeground,
+    onPrimary: MetroColors.onPrimary,
     ext: MetroColorsExt.light,
   );
 
@@ -69,6 +70,8 @@ abstract final class MetroTheme {
       textTheme: metroTextTheme(foreground, ext.mutedForeground),
       extensions: [ext],
       dividerTheme: DividerThemeData(color: ext.border, thickness: 1),
+      // Icon Lucide 24dp, nét đều.
+      iconTheme: IconThemeData(size: 24, color: foreground),
       // Không dùng icon hệ thống: thay icon mặc định bằng Lucide.
       actionIconTheme: ActionIconThemeData(
         backButtonIconBuilder: (_) => const Icon(LucideIcons.arrowLeft),
@@ -92,7 +95,14 @@ abstract final class MetroTheme {
         margin: EdgeInsets.zero,
         shape: const RoundedRectangleBorder(borderRadius: MetroRadius.brXl),
       ),
-      chipTheme: metroChipTheme(ext, foreground, primary, onPrimary),
+      // Hành khách: chip nền secondary; staff giữ nền muted như cũ.
+      chipTheme: metroChipTheme(
+        ext,
+        foreground,
+        primary,
+        onPrimary,
+        background: ext.friendly ? ext.secondary : ext.muted,
+      ),
       segmentedButtonTheme: metroSegmentedTheme(ext, primary, onPrimary),
       tabBarTheme: metroTabBarTheme(ext, primary),
       inputDecorationTheme: InputDecorationTheme(
@@ -129,6 +139,8 @@ abstract final class MetroTheme {
         ),
       ),
       snackBarTheme: SnackBarThemeData(
+        // Hành khách: nền sáng hơn thẻ để chữ trắng đọc rõ.
+        backgroundColor: ext.friendly ? ext.secondary : null,
         behavior: SnackBarBehavior.floating,
         shape: const RoundedRectangleBorder(borderRadius: MetroRadius.brLg),
         contentTextStyle: MetroTypography.body.copyWith(

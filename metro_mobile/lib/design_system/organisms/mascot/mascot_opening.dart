@@ -91,7 +91,7 @@ class _MascotOpeningState extends State<MascotOpening>
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [m.sidebar, const Color(0xFF0A4A55)],
+                    colors: [m.sidebar, MetroColors.brandDeep],
                   ),
                 ),
                 child: Material(

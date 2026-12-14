@@ -20,7 +20,7 @@ class HomeHeader extends ConsumerWidget {
         const Expanded(child: MascotGreeting()),
         MetroIconButton(
           icon: LucideIcons.bell,
-          color: context.colors.onSurface,
+          color: MetroColors.primaryForeground,
           tooltip: context.l10n.notifications,
           badgeCount: ref.watch(unreadCountProvider),
           onPressed: () => context.push(Routes.pNotifications),

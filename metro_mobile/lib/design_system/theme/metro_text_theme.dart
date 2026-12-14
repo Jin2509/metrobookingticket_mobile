@@ -12,6 +12,7 @@ TextTheme metroTextTheme(Color foreground, Color mutedForeground) {
     bodyLarge: MetroTypography.body.copyWith(color: foreground),
     bodyMedium: MetroTypography.body.copyWith(color: foreground),
     bodySmall: MetroTypography.label.copyWith(color: mutedForeground),
+    // Chữ trên nút: đậm hẳn để nổi.
     labelLarge: MetroTypography.body.copyWith(
       color: foreground,
       fontWeight: FontWeight.w700,

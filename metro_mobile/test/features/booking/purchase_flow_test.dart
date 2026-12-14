@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
 
@@ -30,7 +29,7 @@ void main() {
     expect(find.text('40.000 ₫'), findsWidgets);
     await _tap(tester, next);
     expect(currentPath(c), '/p/book?type=DAY');
-    expect(find.text('Chuyển khoản VietQR (SePay)'), findsOneWidget);
+    expect(find.text('VNPay'), findsOneWidget);
 
     await _tap(
       tester,
@@ -38,25 +37,12 @@ void main() {
     );
     expect(currentPath(c), startsWith('/p/book/payment/DH'));
     expect(find.text('Quét mã VietQR'), findsOneWidget);
-    // BE trả `bank` là mã ngân hàng cấu hình SePay (SEPAY_BANK).
-    expect(find.text('MBBank'), findsOneWidget);
+    // Chỉ hiện mã QR, không hiện ngân hàng / tài khoản / người nhận.
+    for (final label in ['Ngân hàng', 'Số tài khoản', 'Nội dung']) {
+      expect(find.text(label), findsNothing);
+    }
     final order = c.read(demoLedgerProvider).orders.keys.last;
     expect(find.text(order), findsWidgets);
-
-    // Sao chép nội dung chuyển khoản.
-    String? copied;
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      SystemChannels.platform,
-      (call) async {
-        if (call.method == 'Clipboard.setData') {
-          copied = (call.arguments as Map)['text'] as String;
-        }
-        return null;
-      },
-    );
-    await _tap(tester, find.byTooltip('Sao chép').last);
-    expect(copied, order);
-    expect(find.text('Đã sao chép $order'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 3));
     await settle(tester);

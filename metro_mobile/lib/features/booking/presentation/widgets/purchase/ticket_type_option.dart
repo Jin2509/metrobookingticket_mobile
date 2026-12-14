@@ -61,6 +61,13 @@ class TicketTypeOption extends StatelessWidget {
                             : type.validity,
                         style: context.text.bodySmall,
                       ),
+                      if (type.cpointReward > 0)
+                        Text(
+                          l.earnCpointOnPurchase(count(type.cpointReward)),
+                          style: context.text.bodySmall?.copyWith(
+                            color: primary,
+                          ),
+                        ),
                     ],
                   ),
                 ),

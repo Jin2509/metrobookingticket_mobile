@@ -63,7 +63,11 @@ abstract final class WalletDtos {
     orderCode: j['providerRef'] as String? ?? '${j['referenceId'] ?? ''}',
     title: _purposeTitle[j['purpose']] ?? 'Thanh toán',
     amount: _int(j['amountVnd']),
-    method: j['method'] == 'SEPAY_QR' ? 'QR' : '${j['method'] ?? 'QR'}',
+    method: switch (j['method']) {
+      'SEPAY_QR' => 'QR',
+      'VNPAY' => 'VNPay',
+      final m => '${m ?? 'QR'}',
+    },
     status: switch (j['status']) {
       'SUCCEEDED' => 'SUCCESS',
       'REFUND_PENDING' => 'PENDING',

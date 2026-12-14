@@ -176,6 +176,12 @@
   "amount": "Số tiền",
   "orderCode": "Mã đơn",
   "cancelTransaction": "Hủy giao dịch",
+  "methodVnpay": "VNPay",
+  "methodVnpayHint": "Thẻ ATM nội địa, thẻ quốc tế hoặc QR ngân hàng",
+  "vnpayTitle": "Thanh toán qua VNPay",
+  "vnpayHint": "Bấm nút bên dưới để mở trang VNPay. Thanh toán xong, quay lại ứng dụng để nhận vé.",
+  "vnpayOpen": "Thanh toán qua VNPay",
+  "vnpayOpenFailed": "Không mở được trang VNPay",
   "paymentWaiting": "Đang chờ xác nhận thanh toán…",
   "trainLabel": "Tàu {id}",
   "@trainLabel": {
@@ -767,7 +773,7 @@
   "networkDiagram": "Sơ đồ",
   "diagramHint": "Chạm vào ga để xem chi tiết",
   "buyTicket": "Mua vé",
-  "lineDiagram": "Sơ đồ tuyến",
+  "lineDiagram": "Tuyến",
   "newsTagOperation": "Vận hành",
   "newsTagNews": "Tin tức",
   "newsNotFound": "Tin không còn tồn tại",
@@ -1271,7 +1277,6 @@
   "futuMorning": "Sáng rồi {name} ơi! Mình đi đâu đây?",
   "futuAfternoon": "Chiều vui nha {name}! Đi đâu nè?",
   "futuEvening": "Tối rồi {name} ơi, về nhà thôi!",
-  "futuLoginTitle": "{name} về rồi!",
   "futuLoginBody": "Futu vui quá, lên tàu thôi nào!",
   "futuLogoutTitle": "Đi thật hả?",
   "futuLogoutBody": "Futu sẽ nhớ bạn lắm đó...",
@@ -1293,11 +1298,6 @@
     }
   },
   "@futuEvening": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@futuLoginTitle": {
     "placeholders": {
       "name": {}
     }
@@ -1401,7 +1401,7 @@
       }
     }
   },
-  "lineDiagramTab": "Sơ đồ tuyến",
+  "lineDiagramTab": "Tuyến",
   "cpointRulesTitle": "Tích và dùng CPoint",
   "cpointEarnRule": "Đi Metro: mỗi km được {points} CPoint, cộng khi quẹt ra.",
   "@cpointEarnRule": {
@@ -1419,9 +1419,12 @@
       }
     }
   },
-  "cpointUseRule": "Dùng khi mua vé: 1 CPoint = 1 ₫, tối đa {max} mỗi đơn.",
+  "cpointUseRule": "Dùng khi mua vé: 1 CPoint = 1 ₫, mỗi đơn giảm từ {min} đến tối đa {max}.",
   "@cpointUseRule": {
     "placeholders": {
+      "min": {
+        "type": "String"
+      },
       "max": {
         "type": "String"
       }
@@ -1471,6 +1474,283 @@
   },
   "useCpointSaving": "Giảm {amount} cho đơn này",
   "@useCpointSaving": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earnCpointOnPurchase": "+{points} CPoint khi mua",
+  "@earnCpointOnPurchase": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "cpointBelowMin": "Cần từ {min} CPoint (1.000 CPoint = 1.000 ₫) mới dùng được cho đơn",
+  "cpointDiscount": "Giảm bằng CPoint",
+  "@cpointBelowMin": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "futuHello": "Xin chào, {name}!",
+  "@futuHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreSubtitle": "Mạng lưới Metro TP.HCM trong tầm tay",
+  "surpriseTitle": "Hôm nay đi đâu?",
+  "surpriseBody": "Để Futu chọn ngẫu nhiên một ga cho chuyến khám phá của bạn.",
+  "surpriseAction": "Gợi ý cho tôi",
+  "surpriseAgain": "Ga khác",
+  "surprisePicked": "Ghé ga {name} nhé!",
+  "@surprisePicked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "busTitle": "Xe buýt",
+  "busRoutesTitle": "Tuyến xe buýt",
+  "busRoutesSubtitle": "Giờ chạy, chuyến kế tiếp và lộ trình các tuyến buýt TP.HCM",
+  "busSearchHint": "Tìm số tuyến hoặc tên điểm (VD: 19, Bến Thành)",
+  "busNoRoute": "Không có tuyến phù hợp",
+  "busRouteTitle": "Tuyến {code}",
+  "@busRouteTitle": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "busOperating": "Đang chạy",
+  "busOffHours": "Ngoài giờ chạy",
+  "busHours": "Giờ hoạt động",
+  "busHeadway": "Giãn cách",
+  "busTripTime": "Thời gian 1 chuyến",
+  "busTripsPerDay": "Số chuyến/ngày",
+  "busDistance": "Cự ly",
+  "busMinutesRange": "{value} phút",
+  "@busMinutesRange": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "busKm": "{value} km",
+  "@busKm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "busOutbound": "Lượt đi",
+  "busInbound": "Lượt về",
+  "busToward": "Đi {place}",
+  "@busToward": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "busNextTrip": "Chuyến kế tiếp từ {place}",
+  "@busNextTrip": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "busDepartsIn": "Xuất bến sau {minutes} phút",
+  "@busDepartsIn": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "busDepartsNow": "Đang xuất bến",
+  "busArriveAt": "Tới {place} khoảng {time}",
+  "@busArriveAt": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "busThenAt": "Các chuyến sau",
+  "busNoMoreToday": "Đã hết chuyến hôm nay",
+  "busFirstTomorrow": "Chuyến đầu ngày mai: {time}",
+  "@busFirstTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "busTimetable": "Giờ xuất bến hôm nay",
+  "busAppliesOn": "Áp dụng: {days}",
+  "@busAppliesOn": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "busNoTrips": "Nguồn dữ liệu chưa có giờ từng chuyến cho chiều này",
+  "busStops": "Trạm dừng ({count})",
+  "@busStops": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "busPath": "Lộ trình",
+  "busFares": "Giá vé",
+  "busOperator": "Đơn vị vận hành",
+  "busScheduleNote": "Giờ theo biểu đồ chạy xe của TP.HCM (EBMS), không phải vị trí xe thời gian thực.",
+  "busExploreCta": "Tra cứu xe buýt",
+  "busExploreCtaBody": "Xe buýt sắp đến quanh ga metro",
+  "busTapRouteHint": "Chạm số tuyến để xem giờ chạy",
+  "busShowLess": "Thu gọn",
+  "busTabStops": "Trạm dừng",
+  "busTabTimes": "Giờ chạy",
+  "busTabInfo": "Thông tin",
+  "busEvery": "{value} phút/chuyến",
+  "@busEvery": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "busTripDuration": "Hết tuyến {minutes} phút",
+  "@busTripDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "busMetroWalk": "Ga {name} · {meters} m",
+  "@busMetroWalk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "busNoStops": "Chưa tải được danh sách trạm của tuyến",
+  "busConnectTitle": "Buýt nối ga metro",
+  "busConnectHint": "Tuyến buýt có trạm trong 500 m quanh ga. Chạm số tuyến để xem giờ chạy.",
+  "busNoBusNearby": "Chưa có tuyến buýt gần ga",
+  "busAllRoutes": "Tất cả tuyến ({count})",
+  "@busAllRoutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "busNextLabel": "Chuyến tới",
+  "busTabTodayTimes": "Giờ chạy hôm nay",
+  "busTabMetroStops": "Trạm gần ga",
+  "busTripsLeft": "Còn {count} chuyến hôm nay",
+  "@busTripsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "busNoMetroStop": "Tuyến không có trạm gần ga metro",
+  "busShowAllStops": "Xem tất cả {count} trạm",
+  "@busShowAllStops": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "busSearchStationHint": "Tìm ga metro",
+  "busArriving": "Đang đến",
+  "busMinuteUnit": "phút",
+  "busNoneSoon": "Không còn xe buýt nào sắp đến ga này hôm nay",
+  "busPickStation": "Xem xe buýt quanh ga",
+  "busNearYou": "Gần bạn",
+  "busNoneNearYou": "Không có xe buýt sắp đến trong 500 m quanh bạn. Hãy tìm theo ga.",
+  "busWalkTo": "Đi bộ tới trạm {stop}",
+  "@busWalkTo": {
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "busWalkInfo": "{distance} · khoảng {minutes} phút",
+  "@busWalkInfo": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "busWalkStraight": "{distance} theo đường thẳng · chưa tải được đường đi bộ",
+  "@busWalkStraight": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "busWalkNeedLocation": "Bật vị trí để xem đường đi bộ tới trạm",
+  "busDirections": "Chỉ đường",
+  "busMyLocation": "Vị trí của tôi",
+  "busNeedLocation": "Chưa có vị trí của bạn",
+  "busNeedLocationHint": "Cho phép vị trí để xem xe buýt sắp đến gần bạn, hoặc tìm theo ga ở ô phía trên.",
+  "busAllowLocation": "Cho phép vị trí",
+  "busOpenSettings": "Mở Cài đặt",
+  "busNoStationMatch": "Không có ga phù hợp",
+  "busAroundStation": "Quanh ga {name}",
+  "@busAroundStation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "busBackToNearMe": "Về gần bạn",
+  "busInMinutes": "{minutes} phút",
+  "@busInMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "fareCollectedCash": "Đã thu {amount} tiền mặt · Cho ra",
+  "@fareCollectedCash": {
     "placeholders": {
       "amount": {
         "type": "String"

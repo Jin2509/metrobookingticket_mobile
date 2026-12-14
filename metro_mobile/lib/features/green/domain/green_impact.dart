@@ -28,6 +28,8 @@ class GreenRules {
     this.maxTripsPerDay = 6,
     this.pointsPerCheckIn = 0,
     this.maxDiscountVnd = 0,
+    this.minDiscountVnd = 1000,
+    this.redeemStep = 1000,
   });
 
   final int baselineGramsPerKm;
@@ -41,13 +43,25 @@ class GreenRules {
   /// Mức giảm tối đa mỗi đơn; 1 CPoint = 1 đồng.
   final int maxDiscountVnd;
 
+  /// Đã dùng CPoint thì đơn phải giảm ít nhất chừng này đồng.
+  final int minDiscountVnd;
+
+  /// Dùng CPoint theo bội số này: 1000 điểm = 1.000 đ.
+  final int redeemStep;
+
   /// CO2 bớt được so với xe máy, kg.
   double savedKg(double km) =>
       km * (baselineGramsPerKm - metroGramsPerKm) / 1000;
 
-  /// Số CPoint dùng được cho đơn [price] khi đang có [balance].
-  int redeemable(int balance, int price) =>
-      [balance, price, maxDiscountVnd].reduce((a, b) => a < b ? a : b);
+  /// Số CPoint dùng được cho đơn [price] khi đang có [balance]: làm tròn
+  /// xuống theo [redeemStep]; 0 khi không đủ mức giảm tối thiểu
+  /// [minDiscountVnd]. Khớp `LoyaltyService.usable` của backend.
+  int redeemable(int balance, int price) {
+    final n = [balance, price, maxDiscountVnd].reduce((a, b) => a < b ? a : b);
+    final step = redeemStep < 1 ? 1 : redeemStep;
+    final stepped = n <= 0 ? 0 : n ~/ step * step;
+    return stepped >= minDiscountVnd && stepped > 0 ? stepped : 0;
+  }
 }
 
 /// Một đoàn tàu đầy khách tương đương bao nhiêu xe máy trên đường.

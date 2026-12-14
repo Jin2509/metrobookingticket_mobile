@@ -342,6 +342,26 @@ class AppLocalizationsVi extends AppLocalizations {
   String get cancelTransaction => 'Hủy giao dịch';
 
   @override
+  String get methodVnpay => 'VNPay';
+
+  @override
+  String get methodVnpayHint =>
+      'Thẻ ATM nội địa, thẻ quốc tế hoặc QR ngân hàng';
+
+  @override
+  String get vnpayTitle => 'Thanh toán qua VNPay';
+
+  @override
+  String get vnpayHint =>
+      'Bấm nút bên dưới để mở trang VNPay. Thanh toán xong, quay lại ứng dụng để nhận vé.';
+
+  @override
+  String get vnpayOpen => 'Thanh toán qua VNPay';
+
+  @override
+  String get vnpayOpenFailed => 'Không mở được trang VNPay';
+
+  @override
   String get paymentWaiting => 'Đang chờ xác nhận thanh toán…';
 
   @override
@@ -1332,7 +1352,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get buyTicket => 'Mua vé';
 
   @override
-  String get lineDiagram => 'Sơ đồ tuyến';
+  String get lineDiagram => 'Tuyến';
 
   @override
   String get newsTagOperation => 'Vận hành';
@@ -2199,11 +2219,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String futuLoginTitle(Object name) {
-    return '$name về rồi!';
-  }
-
-  @override
   String get futuLoginBody => 'Futu vui quá, lên tàu thôi nào!';
 
   @override
@@ -2312,7 +2327,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get lineDiagramTab => 'Sơ đồ tuyến';
+  String get lineDiagramTab => 'Tuyến';
 
   @override
   String get cpointRulesTitle => 'Tích và dùng CPoint';
@@ -2328,8 +2343,8 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String cpointUseRule(String max) {
-    return 'Dùng khi mua vé: 1 CPoint = 1 ₫, tối đa $max mỗi đơn.';
+  String cpointUseRule(String min, String max) {
+    return 'Dùng khi mua vé: 1 CPoint = 1 ₫, mỗi đơn giảm từ $min đến tối đa $max.';
   }
 
   @override
@@ -2358,5 +2373,322 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String useCpointSaving(String amount) {
     return 'Giảm $amount cho đơn này';
+  }
+
+  @override
+  String earnCpointOnPurchase(String points) {
+    return '+$points CPoint khi mua';
+  }
+
+  @override
+  String cpointBelowMin(String min) {
+    return 'Cần từ $min CPoint (1.000 CPoint = 1.000 ₫) mới dùng được cho đơn';
+  }
+
+  @override
+  String get cpointDiscount => 'Giảm bằng CPoint';
+
+  @override
+  String futuHello(String name) {
+    return 'Xin chào, $name!';
+  }
+
+  @override
+  String get exploreSubtitle => 'Mạng lưới Metro TP.HCM trong tầm tay';
+
+  @override
+  String get surpriseTitle => 'Hôm nay đi đâu?';
+
+  @override
+  String get surpriseBody =>
+      'Để Futu chọn ngẫu nhiên một ga cho chuyến khám phá của bạn.';
+
+  @override
+  String get surpriseAction => 'Gợi ý cho tôi';
+
+  @override
+  String get surpriseAgain => 'Ga khác';
+
+  @override
+  String surprisePicked(String name) {
+    return 'Ghé ga $name nhé!';
+  }
+
+  @override
+  String get busTitle => 'Xe buýt';
+
+  @override
+  String get busRoutesTitle => 'Tuyến xe buýt';
+
+  @override
+  String get busRoutesSubtitle =>
+      'Giờ chạy, chuyến kế tiếp và lộ trình các tuyến buýt TP.HCM';
+
+  @override
+  String get busSearchHint => 'Tìm số tuyến hoặc tên điểm (VD: 19, Bến Thành)';
+
+  @override
+  String get busNoRoute => 'Không có tuyến phù hợp';
+
+  @override
+  String busRouteTitle(String code) {
+    return 'Tuyến $code';
+  }
+
+  @override
+  String get busOperating => 'Đang chạy';
+
+  @override
+  String get busOffHours => 'Ngoài giờ chạy';
+
+  @override
+  String get busHours => 'Giờ hoạt động';
+
+  @override
+  String get busHeadway => 'Giãn cách';
+
+  @override
+  String get busTripTime => 'Thời gian 1 chuyến';
+
+  @override
+  String get busTripsPerDay => 'Số chuyến/ngày';
+
+  @override
+  String get busDistance => 'Cự ly';
+
+  @override
+  String busMinutesRange(String value) {
+    return '$value phút';
+  }
+
+  @override
+  String busKm(String value) {
+    return '$value km';
+  }
+
+  @override
+  String get busOutbound => 'Lượt đi';
+
+  @override
+  String get busInbound => 'Lượt về';
+
+  @override
+  String busToward(String place) {
+    return 'Đi $place';
+  }
+
+  @override
+  String busNextTrip(String place) {
+    return 'Chuyến kế tiếp từ $place';
+  }
+
+  @override
+  String busDepartsIn(int minutes) {
+    return 'Xuất bến sau $minutes phút';
+  }
+
+  @override
+  String get busDepartsNow => 'Đang xuất bến';
+
+  @override
+  String busArriveAt(String place, String time) {
+    return 'Tới $place khoảng $time';
+  }
+
+  @override
+  String get busThenAt => 'Các chuyến sau';
+
+  @override
+  String get busNoMoreToday => 'Đã hết chuyến hôm nay';
+
+  @override
+  String busFirstTomorrow(String time) {
+    return 'Chuyến đầu ngày mai: $time';
+  }
+
+  @override
+  String get busTimetable => 'Giờ xuất bến hôm nay';
+
+  @override
+  String busAppliesOn(String days) {
+    return 'Áp dụng: $days';
+  }
+
+  @override
+  String get busNoTrips =>
+      'Nguồn dữ liệu chưa có giờ từng chuyến cho chiều này';
+
+  @override
+  String busStops(int count) {
+    return 'Trạm dừng ($count)';
+  }
+
+  @override
+  String get busPath => 'Lộ trình';
+
+  @override
+  String get busFares => 'Giá vé';
+
+  @override
+  String get busOperator => 'Đơn vị vận hành';
+
+  @override
+  String get busScheduleNote =>
+      'Giờ theo biểu đồ chạy xe của TP.HCM (EBMS), không phải vị trí xe thời gian thực.';
+
+  @override
+  String get busExploreCta => 'Tra cứu xe buýt';
+
+  @override
+  String get busExploreCtaBody => 'Xe buýt sắp đến quanh ga metro';
+
+  @override
+  String get busTapRouteHint => 'Chạm số tuyến để xem giờ chạy';
+
+  @override
+  String get busShowLess => 'Thu gọn';
+
+  @override
+  String get busTabStops => 'Trạm dừng';
+
+  @override
+  String get busTabTimes => 'Giờ chạy';
+
+  @override
+  String get busTabInfo => 'Thông tin';
+
+  @override
+  String busEvery(String value) {
+    return '$value phút/chuyến';
+  }
+
+  @override
+  String busTripDuration(int minutes) {
+    return 'Hết tuyến $minutes phút';
+  }
+
+  @override
+  String busMetroWalk(String name, int meters) {
+    return 'Ga $name · $meters m';
+  }
+
+  @override
+  String get busNoStops => 'Chưa tải được danh sách trạm của tuyến';
+
+  @override
+  String get busConnectTitle => 'Buýt nối ga metro';
+
+  @override
+  String get busConnectHint =>
+      'Tuyến buýt có trạm trong 500 m quanh ga. Chạm số tuyến để xem giờ chạy.';
+
+  @override
+  String get busNoBusNearby => 'Chưa có tuyến buýt gần ga';
+
+  @override
+  String busAllRoutes(int count) {
+    return 'Tất cả tuyến ($count)';
+  }
+
+  @override
+  String get busNextLabel => 'Chuyến tới';
+
+  @override
+  String get busTabTodayTimes => 'Giờ chạy hôm nay';
+
+  @override
+  String get busTabMetroStops => 'Trạm gần ga';
+
+  @override
+  String busTripsLeft(int count) {
+    return 'Còn $count chuyến hôm nay';
+  }
+
+  @override
+  String get busNoMetroStop => 'Tuyến không có trạm gần ga metro';
+
+  @override
+  String busShowAllStops(int count) {
+    return 'Xem tất cả $count trạm';
+  }
+
+  @override
+  String get busSearchStationHint => 'Tìm ga metro';
+
+  @override
+  String get busArriving => 'Đang đến';
+
+  @override
+  String get busMinuteUnit => 'phút';
+
+  @override
+  String get busNoneSoon => 'Không còn xe buýt nào sắp đến ga này hôm nay';
+
+  @override
+  String get busPickStation => 'Xem xe buýt quanh ga';
+
+  @override
+  String get busNearYou => 'Gần bạn';
+
+  @override
+  String get busNoneNearYou =>
+      'Không có xe buýt sắp đến trong 500 m quanh bạn. Hãy tìm theo ga.';
+
+  @override
+  String busWalkTo(String stop) {
+    return 'Đi bộ tới trạm $stop';
+  }
+
+  @override
+  String busWalkInfo(String distance, int minutes) {
+    return '$distance · khoảng $minutes phút';
+  }
+
+  @override
+  String busWalkStraight(String distance) {
+    return '$distance theo đường thẳng · chưa tải được đường đi bộ';
+  }
+
+  @override
+  String get busWalkNeedLocation => 'Bật vị trí để xem đường đi bộ tới trạm';
+
+  @override
+  String get busDirections => 'Chỉ đường';
+
+  @override
+  String get busMyLocation => 'Vị trí của tôi';
+
+  @override
+  String get busNeedLocation => 'Chưa có vị trí của bạn';
+
+  @override
+  String get busNeedLocationHint =>
+      'Cho phép vị trí để xem xe buýt sắp đến gần bạn, hoặc tìm theo ga ở ô phía trên.';
+
+  @override
+  String get busAllowLocation => 'Cho phép vị trí';
+
+  @override
+  String get busOpenSettings => 'Mở Cài đặt';
+
+  @override
+  String get busNoStationMatch => 'Không có ga phù hợp';
+
+  @override
+  String busAroundStation(String name) {
+    return 'Quanh ga $name';
+  }
+
+  @override
+  String get busBackToNearMe => 'Về gần bạn';
+
+  @override
+  String busInMinutes(int minutes) {
+    return '$minutes phút';
+  }
+
+  @override
+  String fareCollectedCash(String amount) {
+    return 'Đã thu $amount tiền mặt · Cho ra';
   }
 }

@@ -24,6 +24,10 @@ class LocationServiceOff extends LocationResult {
 
 abstract interface class LocationService {
   Future<LocationResult> current();
+
+  /// Vị trí lần đầu (xin quyền nếu cần) rồi cập nhật liên tục khi di chuyển.
+  Stream<LocationResult> watch();
+
   Future<void> openSettings();
 }
 
@@ -53,6 +57,22 @@ class GeolocatorLocationService implements LocationService {
           ),
         );
         return LocationGranted(p.latitude, p.longitude);
+    }
+  }
+
+  @override
+  Stream<LocationResult> watch() async* {
+    final first = await current();
+    yield first;
+    if (first is! LocationGranted) return;
+    try {
+      await for (final p in Geolocator.getPositionStream(
+        locationSettings: const LocationSettings(distanceFilter: 5),
+      )) {
+        yield LocationGranted(p.latitude, p.longitude);
+      }
+    } on LocationServiceDisabledException {
+      yield const LocationServiceOff();
     }
   }
 

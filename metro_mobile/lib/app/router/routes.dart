@@ -38,6 +38,20 @@ abstract final class Routes {
   static const pExploreRoute = '$pExplore/route';
   static const pExploreNetwork = '$pExplore/network';
 
+  /// Tra cứu xe buýt: danh sách tuyến và lịch chạy từng tuyến.
+  static const pExploreBus = '$pExplore/bus';
+
+  /// [stop] + [outbound]: trạm đón từ danh sách "Gần bạn", để màn tuyến
+  /// mở đúng chiều, đánh dấu trạm và chỉ đường đi bộ tới đó.
+  static String busRoute(String route, {String? stop, bool? outbound}) {
+    final path = '$pExploreBus/${Uri.encodeComponent(route)}';
+    final q = {
+      'stop': ?stop,
+      if (outbound != null) 'dir': outbound ? 'out' : 'in',
+    };
+    return q.isEmpty ? path : '$path?${Uri(queryParameters: q).query}';
+  }
+
   static String lineDetail(String id) => '$pExplore/lines/$id';
 
   static String stationDetail(String id) => '$pExplore/stations/$id';
@@ -61,6 +75,10 @@ abstract final class Routes {
 
   static String bookWith(String type, {String? from, String? to}) =>
       buy(type: type, from: from, to: to);
+
+  /// Bước thanh toán (P30): xem giá, chọn dùng CPoint rồi mới tạo mã QR.
+  static String checkout(String type, {String? from, String? to}) =>
+      _query(book, {'type': type, 'from': from, 'to': to});
 
   static String payment(String orderId) => '$book/payment/$orderId';
 

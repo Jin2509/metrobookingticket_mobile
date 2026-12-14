@@ -50,7 +50,7 @@ class _StationInfoTabsState extends State<StationInfoTabs>
             controller: _tabs,
             labelPadding: const EdgeInsets.symmetric(horizontal: 4),
             labelStyle: context.text.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
             ),
             tabs: [
               Tab(text: context.l10n.tabOverview),

@@ -53,6 +53,13 @@ class GreenRemoteSource {
       maxTripsPerDay: _int(j['maxCountedTripsPerDay']),
       pointsPerCheckIn: _int(j['pointsPerCheckIn']),
       maxDiscountVnd: _int(j['maxDiscountVnd']),
+      // Backend cũ chưa trả các trường này: dùng mặc định (1000 điểm).
+      minDiscountVnd: j['minDiscountVnd'] == null
+          ? const GreenRules().minDiscountVnd
+          : _int(j['minDiscountVnd']),
+      redeemStep: j['redeemStepPoints'] == null
+          ? const GreenRules().redeemStep
+          : _int(j['redeemStepPoints']),
     );
   }
 }

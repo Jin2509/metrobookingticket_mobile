@@ -4,12 +4,22 @@ import 'package:metro_mobile/design_system/theme/metro_colors_ext.dart';
 enum MetroButtonVariant { primary, secondary, outline, ghost, destructive }
 
 enum MetroButtonSize {
-  sm(40, 12, 15),
-  md(48, 16, 15),
-  lg(56, 24, 17);
+  sm(40, 40, 14, 15),
+  md(48, 52, 20, 16),
+  lg(56, 52, 24, 17);
 
-  MetroButtonSize(this.height, this.paddingX, this.fontSize);
+  MetroButtonSize(
+    this.height,
+    this.friendlyHeight,
+    this.paddingX,
+    this.fontSize,
+  );
+
+  /// Chiều cao ở theme staff.
   final double height;
+
+  /// Chiều cao ở kiểu hành khách (`friendly`): nút chính cao 52dp.
+  final double friendlyHeight;
   final double paddingX;
   final double fontSize;
 }

@@ -113,10 +113,7 @@ void main() {
   testWidgets('bản đồ: mở sẵn ga, tiện ích quanh ga lọc theo nhóm', (
     tester,
   ) async {
-    final c = await pumpPassengerAt(
-      tester,
-      '/p/map?panel=places&station=TD',
-    );
+    final c = await pumpPassengerAt(tester, '/p/map?panel=places&station=TD');
     expect(find.byType(MetroMapView), findsOneWidget);
     expect(find.text('Bệnh viện TP. Thủ Đức'), findsOneWidget);
     await tester.ensureVisible(find.text('Xe buýt'));

@@ -5,7 +5,7 @@ import 'package:metro_mobile/features/green/domain/green_impact.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
 /// Màu nhấn của chữ và tiến độ trên nền cảnh Trái Đất.
-const greenMint = Color(0xFF7CF0B5);
+const greenMint = MetroColors.greenAccent;
 
 /// Nền cảnh Trái Đất: từ màu thương hiệu sang xanh lá đậm.
 LinearGradient greenSceneGradient(
@@ -14,7 +14,7 @@ LinearGradient greenSceneGradient(
 }) => LinearGradient(
   begin: begin,
   end: -begin,
-  colors: [context.metro.sidebar, const Color(0xFF0A5A4A)],
+  colors: [context.metro.sidebar, MetroColors.greenDeep],
 );
 
 /// Số ước tính nên không lấy nhiều chữ số lẻ: dưới 1 lấy 2, còn lại lấy 1.

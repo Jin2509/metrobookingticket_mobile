@@ -110,7 +110,7 @@ class _MascotGreetingState extends ConsumerState<MascotGreeting> {
             onTap: onTap,
             child: DecoratedBox(
               decoration: const BoxDecoration(
-                color: MetroColors.card,
+                color: MetroColors.foreground,
                 boxShadow: MetroColors.cardShadow,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(MetroRadius.lg),
@@ -130,7 +130,7 @@ class _MascotGreetingState extends ConsumerState<MascotGreeting> {
                     text,
                     key: ValueKey(text),
                     style: MetroTypography.label.copyWith(
-                      color: context.colors.onSurface,
+                      color: MetroColors.onPrimary,
                       fontSize: 15,
                     ),
                   ),

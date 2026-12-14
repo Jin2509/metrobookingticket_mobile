@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:metro_mobile/app/router/routes.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
 import 'package:metro_mobile/features/home/presentation/controllers/quick_book_controller.dart';
@@ -8,8 +9,8 @@ import 'package:metro_mobile/features/network/presentation/controllers/catalog_p
 import 'package:metro_mobile/features/network/presentation/navigation/open_map.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
-/// Bốn việc chính xếp một hàng, cùng một kiểu hình vẽ: Mua vé, Gửi
-/// xe, Bản đồ, Sơ đồ tuyến.
+/// Năm việc chính xếp một hàng, icon đặt trong ô tròn nền secondary: Mua vé,
+/// Gửi xe, Bản đồ, Xe buýt, Tuyến.
 class HomeQuickActions extends ConsumerWidget {
   const HomeQuickActions({super.key});
 
@@ -26,22 +27,27 @@ class HomeQuickActions extends ConsumerWidget {
       children: [
         for (final (i, action) in [
           _ActionTile(
-            glyph: MetroGlyphKind.ticket,
+            icon: LucideIcons.ticket,
             label: l.buyTicket,
             onTap: () => context.push(Routes.buy(from: from)),
           ),
           _ActionTile(
-            glyph: MetroGlyphKind.parking,
+            icon: LucideIcons.squareParking,
             label: l.navParking,
             onTap: () => context.push(Routes.pParkingBook),
           ),
           _ActionTile(
-            glyph: MetroGlyphKind.map,
+            icon: LucideIcons.map,
             label: l.map,
             onTap: () => openMap(context, ref, stationId: from),
           ),
           _ActionTile(
-            glyph: MetroGlyphKind.diagram,
+            icon: LucideIcons.bus,
+            label: l.busTitle,
+            onTap: () => context.push(Routes.pExploreBus),
+          ),
+          _ActionTile(
+            icon: LucideIcons.waypoints,
             label: l.lineDiagram,
             onTap: () => context.push(Routes.pExploreNetwork),
           ),
@@ -53,12 +59,12 @@ class HomeQuickActions extends ConsumerWidget {
 
 class _ActionTile extends StatelessWidget {
   const _ActionTile({
-    required this.glyph,
+    required this.icon,
     required this.label,
     required this.onTap,
   });
 
-  final MetroGlyphKind glyph;
+  final IconData icon;
   final String label;
   final VoidCallback onTap;
 
@@ -75,7 +81,16 @@ class _ActionTile extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: MetroSpacing.xxs),
           child: Column(
             children: [
-              MetroGlyph(glyph, color: context.colors.primary, size: 40),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: context.metro.secondary,
+                  shape: BoxShape.circle,
+                ),
+                child: SizedBox.square(
+                  dimension: 56,
+                  child: Icon(icon, size: 24, color: context.colors.primary),
+                ),
+              ),
               MetroSpacing.gapXs,
               Text(
                 label,

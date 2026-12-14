@@ -38,7 +38,7 @@ class GreenTierPath extends StatelessWidget {
                         color: t == current
                             ? MetroColors.primaryForeground
                             : dim,
-                        fontWeight: t == current ? FontWeight.w700 : null,
+                        fontWeight: t == current ? FontWeight.w800 : null,
                       ),
                     ),
                   ],

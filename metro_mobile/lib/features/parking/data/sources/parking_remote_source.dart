@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:metro_mobile/core/error/failure.dart';
 import 'package:metro_mobile/core/network/api_exception.dart';
 import 'package:metro_mobile/core/utils/date_formatter.dart';
+import 'package:metro_mobile/features/booking/data/dtos/booking_dtos.dart';
 import 'package:metro_mobile/features/parking/domain/entities/parking_lot.dart';
 import 'package:metro_mobile/features/parking/domain/repositories/parking_repository.dart';
 
@@ -103,7 +104,7 @@ class ParkingRemoteSource implements ParkingRepository {
         'lotId': int.parse(r.lotId),
         'vehicleType': r.vehicle,
         'plateNumber': plate,
-        'paymentMethod': 'SEPAY_QR',
+        'paymentMethod': BookingDtos.onlinePaymentMethod,
       });
     } else {
       final (start, end) = _window(r.package);
@@ -113,7 +114,7 @@ class ParkingRemoteSource implements ParkingRepository {
         'plateNumber': ?plate,
         'startAt': start.toUtc().toIso8601String(),
         'endAt': end.toUtc().toIso8601String(),
-        'paymentMethod': 'SEPAY_QR',
+        'paymentMethod': BookingDtos.onlinePaymentMethod,
       });
     }
     final payment = res['payment'] as _Json?;

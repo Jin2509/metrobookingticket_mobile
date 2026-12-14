@@ -35,5 +35,8 @@ final parkingControlRepositoryProvider = Provider<ParkingControlRepository>(
 );
 
 final scanHistoryRepositoryProvider = Provider<ScanHistoryRepository>(
-  (ref) => ScanHistoryLocalSource(ref.watch(staffScanLogProvider)),
+  (ref) => ScanHistoryRemoteSource(
+    ref.watch(dioProvider),
+    ref.watch(staffScanLogProvider),
+  ),
 );

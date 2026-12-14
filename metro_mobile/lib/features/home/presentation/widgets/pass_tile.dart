@@ -84,7 +84,7 @@ class PassTile extends StatelessWidget {
                     action,
                     style: context.text.labelMedium?.copyWith(
                       color: primary,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),

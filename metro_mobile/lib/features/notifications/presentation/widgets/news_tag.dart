@@ -22,7 +22,7 @@ class NewsTag extends StatelessWidget {
           TextSpan(
             text: (item.operational ? l.newsTagOperation : l.newsTagNews)
                 .toUpperCase(),
-            style: TextStyle(color: tint, fontWeight: FontWeight.w700),
+            style: TextStyle(color: tint, fontWeight: FontWeight.w800),
           ),
           TextSpan(text: ' · ${dateOnly(item.publishedAt)}'),
         ],

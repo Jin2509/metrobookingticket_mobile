@@ -217,6 +217,9 @@ class FakeLocation implements LocationService {
   Future<LocationResult> current() async => result;
 
   @override
+  Stream<LocationResult> watch() => Stream.value(result);
+
+  @override
   Future<void> openSettings() async => settingsOpened++;
 }
 

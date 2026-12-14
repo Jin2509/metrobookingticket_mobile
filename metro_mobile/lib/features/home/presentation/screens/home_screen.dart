@@ -42,7 +42,7 @@ class HomeScreen extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: MetroSpacing.fabClearance),
           children: [
             const HomeHero(),
-            MetroSpacing.gapSm,
+            MetroSpacing.gapLg,
             // Từng khối là con của ListView để vẫn dựng lười khi cuộn.
             for (final section in [
               const MetroCard(
@@ -63,11 +63,12 @@ class HomeScreen extends ConsumerWidget {
               const NewsCarousel(),
             ])
               Padding(
+                // Lề ngang 16dp, khoảng cách giữa các khối 24dp.
                 padding: const EdgeInsets.fromLTRB(
                   MetroSpacing.md,
                   0,
                   MetroSpacing.md,
-                  MetroSpacing.md,
+                  MetroSpacing.lg,
                 ),
                 child: section,
               ),

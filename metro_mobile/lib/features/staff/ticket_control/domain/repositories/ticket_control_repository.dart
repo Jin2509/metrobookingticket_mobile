@@ -10,9 +10,11 @@ abstract interface class TicketControlRepository {
     required String idempotencyKey,
   });
 
+  /// [fareAdjustmentMethod] (VD `CASH`): đã thu bù tiền đi quá ga.
   Future<ScanResult> checkOut({
     required String qrTokenOrCode,
     required String stationId,
     required String idempotencyKey,
+    String? fareAdjustmentMethod,
   });
 }

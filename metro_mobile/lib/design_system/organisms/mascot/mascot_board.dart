@@ -89,7 +89,7 @@ class _BoardViewState extends State<_BoardView>
       child: FadeTransition(
         opacity: _show,
         child: ColoredBox(
-          color: const Color(0x66060F1A),
+          color: const Color(0x66041D18),
           child: Center(
             child: ScaleTransition(
               scale: CurvedAnimation(parent: _show, curve: Curves.easeOutBack),

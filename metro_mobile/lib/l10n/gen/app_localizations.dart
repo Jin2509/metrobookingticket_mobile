@@ -716,6 +716,42 @@ abstract class AppLocalizations {
   /// **'Hủy giao dịch'**
   String get cancelTransaction;
 
+  /// No description provided for @methodVnpay.
+  ///
+  /// In vi, this message translates to:
+  /// **'VNPay'**
+  String get methodVnpay;
+
+  /// No description provided for @methodVnpayHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thẻ ATM nội địa, thẻ quốc tế hoặc QR ngân hàng'**
+  String get methodVnpayHint;
+
+  /// No description provided for @vnpayTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh toán qua VNPay'**
+  String get vnpayTitle;
+
+  /// No description provided for @vnpayHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bấm nút bên dưới để mở trang VNPay. Thanh toán xong, quay lại ứng dụng để nhận vé.'**
+  String get vnpayHint;
+
+  /// No description provided for @vnpayOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh toán qua VNPay'**
+  String get vnpayOpen;
+
+  /// No description provided for @vnpayOpenFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được trang VNPay'**
+  String get vnpayOpenFailed;
+
   /// No description provided for @paymentWaiting.
   ///
   /// In vi, this message translates to:
@@ -2513,7 +2549,7 @@ abstract class AppLocalizations {
   /// No description provided for @lineDiagram.
   ///
   /// In vi, this message translates to:
-  /// **'Sơ đồ tuyến'**
+  /// **'Tuyến'**
   String get lineDiagram;
 
   /// No description provided for @newsTagOperation.
@@ -4022,12 +4058,6 @@ abstract class AppLocalizations {
   /// **'Tối rồi {name} ơi, về nhà thôi!'**
   String futuEvening(Object name);
 
-  /// No description provided for @futuLoginTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'{name} về rồi!'**
-  String futuLoginTitle(Object name);
-
   /// No description provided for @futuLoginBody.
   ///
   /// In vi, this message translates to:
@@ -4199,7 +4229,7 @@ abstract class AppLocalizations {
   /// No description provided for @lineDiagramTab.
   ///
   /// In vi, this message translates to:
-  /// **'Sơ đồ tuyến'**
+  /// **'Tuyến'**
   String get lineDiagramTab;
 
   /// No description provided for @cpointRulesTitle.
@@ -4223,8 +4253,8 @@ abstract class AppLocalizations {
   /// No description provided for @cpointUseRule.
   ///
   /// In vi, this message translates to:
-  /// **'Dùng khi mua vé: 1 CPoint = 1 ₫, tối đa {max} mỗi đơn.'**
-  String cpointUseRule(String max);
+  /// **'Dùng khi mua vé: 1 CPoint = 1 ₫, mỗi đơn giảm từ {min} đến tối đa {max}.'**
+  String cpointUseRule(String min, String max);
 
   /// No description provided for @cpointCountRule.
   ///
@@ -4261,6 +4291,522 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Giảm {amount} cho đơn này'**
   String useCpointSaving(String amount);
+
+  /// No description provided for @earnCpointOnPurchase.
+  ///
+  /// In vi, this message translates to:
+  /// **'+{points} CPoint khi mua'**
+  String earnCpointOnPurchase(String points);
+
+  /// No description provided for @cpointBelowMin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần từ {min} CPoint (1.000 CPoint = 1.000 ₫) mới dùng được cho đơn'**
+  String cpointBelowMin(String min);
+
+  /// No description provided for @cpointDiscount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giảm bằng CPoint'**
+  String get cpointDiscount;
+
+  /// No description provided for @futuHello.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xin chào, {name}!'**
+  String futuHello(String name);
+
+  /// No description provided for @exploreSubtitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mạng lưới Metro TP.HCM trong tầm tay'**
+  String get exploreSubtitle;
+
+  /// No description provided for @surpriseTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay đi đâu?'**
+  String get surpriseTitle;
+
+  /// No description provided for @surpriseBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để Futu chọn ngẫu nhiên một ga cho chuyến khám phá của bạn.'**
+  String get surpriseBody;
+
+  /// No description provided for @surpriseAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý cho tôi'**
+  String get surpriseAction;
+
+  /// No description provided for @surpriseAgain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ga khác'**
+  String get surpriseAgain;
+
+  /// No description provided for @surprisePicked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghé ga {name} nhé!'**
+  String surprisePicked(String name);
+
+  /// No description provided for @busTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xe buýt'**
+  String get busTitle;
+
+  /// No description provided for @busRoutesTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tuyến xe buýt'**
+  String get busRoutesTitle;
+
+  /// No description provided for @busRoutesSubtitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ chạy, chuyến kế tiếp và lộ trình các tuyến buýt TP.HCM'**
+  String get busRoutesSubtitle;
+
+  /// No description provided for @busSearchHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm số tuyến hoặc tên điểm (VD: 19, Bến Thành)'**
+  String get busSearchHint;
+
+  /// No description provided for @busNoRoute.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có tuyến phù hợp'**
+  String get busNoRoute;
+
+  /// No description provided for @busRouteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tuyến {code}'**
+  String busRouteTitle(String code);
+
+  /// No description provided for @busOperating.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang chạy'**
+  String get busOperating;
+
+  /// No description provided for @busOffHours.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoài giờ chạy'**
+  String get busOffHours;
+
+  /// No description provided for @busHours.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ hoạt động'**
+  String get busHours;
+
+  /// No description provided for @busHeadway.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giãn cách'**
+  String get busHeadway;
+
+  /// No description provided for @busTripTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thời gian 1 chuyến'**
+  String get busTripTime;
+
+  /// No description provided for @busTripsPerDay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số chuyến/ngày'**
+  String get busTripsPerDay;
+
+  /// No description provided for @busDistance.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cự ly'**
+  String get busDistance;
+
+  /// No description provided for @busMinutesRange.
+  ///
+  /// In vi, this message translates to:
+  /// **'{value} phút'**
+  String busMinutesRange(String value);
+
+  /// No description provided for @busKm.
+  ///
+  /// In vi, this message translates to:
+  /// **'{value} km'**
+  String busKm(String value);
+
+  /// No description provided for @busOutbound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lượt đi'**
+  String get busOutbound;
+
+  /// No description provided for @busInbound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lượt về'**
+  String get busInbound;
+
+  /// No description provided for @busToward.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đi {place}'**
+  String busToward(String place);
+
+  /// No description provided for @busNextTrip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyến kế tiếp từ {place}'**
+  String busNextTrip(String place);
+
+  /// No description provided for @busDepartsIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất bến sau {minutes} phút'**
+  String busDepartsIn(int minutes);
+
+  /// No description provided for @busDepartsNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xuất bến'**
+  String get busDepartsNow;
+
+  /// No description provided for @busArriveAt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tới {place} khoảng {time}'**
+  String busArriveAt(String place, String time);
+
+  /// No description provided for @busThenAt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các chuyến sau'**
+  String get busThenAt;
+
+  /// No description provided for @busNoMoreToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hết chuyến hôm nay'**
+  String get busNoMoreToday;
+
+  /// No description provided for @busFirstTomorrow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyến đầu ngày mai: {time}'**
+  String busFirstTomorrow(String time);
+
+  /// No description provided for @busTimetable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ xuất bến hôm nay'**
+  String get busTimetable;
+
+  /// No description provided for @busAppliesOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Áp dụng: {days}'**
+  String busAppliesOn(String days);
+
+  /// No description provided for @busNoTrips.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nguồn dữ liệu chưa có giờ từng chuyến cho chiều này'**
+  String get busNoTrips;
+
+  /// No description provided for @busStops.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trạm dừng ({count})'**
+  String busStops(int count);
+
+  /// No description provided for @busPath.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lộ trình'**
+  String get busPath;
+
+  /// No description provided for @busFares.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giá vé'**
+  String get busFares;
+
+  /// No description provided for @busOperator.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đơn vị vận hành'**
+  String get busOperator;
+
+  /// No description provided for @busScheduleNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ theo biểu đồ chạy xe của TP.HCM (EBMS), không phải vị trí xe thời gian thực.'**
+  String get busScheduleNote;
+
+  /// No description provided for @busExploreCta.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tra cứu xe buýt'**
+  String get busExploreCta;
+
+  /// No description provided for @busExploreCtaBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xe buýt sắp đến quanh ga metro'**
+  String get busExploreCtaBody;
+
+  /// No description provided for @busTapRouteHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm số tuyến để xem giờ chạy'**
+  String get busTapRouteHint;
+
+  /// No description provided for @busShowLess.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thu gọn'**
+  String get busShowLess;
+
+  /// No description provided for @busTabStops.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trạm dừng'**
+  String get busTabStops;
+
+  /// No description provided for @busTabTimes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ chạy'**
+  String get busTabTimes;
+
+  /// No description provided for @busTabInfo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông tin'**
+  String get busTabInfo;
+
+  /// No description provided for @busEvery.
+  ///
+  /// In vi, this message translates to:
+  /// **'{value} phút/chuyến'**
+  String busEvery(String value);
+
+  /// No description provided for @busTripDuration.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hết tuyến {minutes} phút'**
+  String busTripDuration(int minutes);
+
+  /// No description provided for @busMetroWalk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ga {name} · {meters} m'**
+  String busMetroWalk(String name, int meters);
+
+  /// No description provided for @busNoStops.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được danh sách trạm của tuyến'**
+  String get busNoStops;
+
+  /// No description provided for @busConnectTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Buýt nối ga metro'**
+  String get busConnectTitle;
+
+  /// No description provided for @busConnectHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tuyến buýt có trạm trong 500 m quanh ga. Chạm số tuyến để xem giờ chạy.'**
+  String get busConnectHint;
+
+  /// No description provided for @busNoBusNearby.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có tuyến buýt gần ga'**
+  String get busNoBusNearby;
+
+  /// No description provided for @busAllRoutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tất cả tuyến ({count})'**
+  String busAllRoutes(int count);
+
+  /// No description provided for @busNextLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyến tới'**
+  String get busNextLabel;
+
+  /// No description provided for @busTabTodayTimes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ chạy hôm nay'**
+  String get busTabTodayTimes;
+
+  /// No description provided for @busTabMetroStops.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trạm gần ga'**
+  String get busTabMetroStops;
+
+  /// No description provided for @busTripsLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn {count} chuyến hôm nay'**
+  String busTripsLeft(int count);
+
+  /// No description provided for @busNoMetroStop.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tuyến không có trạm gần ga metro'**
+  String get busNoMetroStop;
+
+  /// No description provided for @busShowAllStops.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem tất cả {count} trạm'**
+  String busShowAllStops(int count);
+
+  /// No description provided for @busSearchStationHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm ga metro'**
+  String get busSearchStationHint;
+
+  /// No description provided for @busArriving.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang đến'**
+  String get busArriving;
+
+  /// No description provided for @busMinuteUnit.
+  ///
+  /// In vi, this message translates to:
+  /// **'phút'**
+  String get busMinuteUnit;
+
+  /// No description provided for @busNoneSoon.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không còn xe buýt nào sắp đến ga này hôm nay'**
+  String get busNoneSoon;
+
+  /// No description provided for @busPickStation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem xe buýt quanh ga'**
+  String get busPickStation;
+
+  /// No description provided for @busNearYou.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gần bạn'**
+  String get busNearYou;
+
+  /// No description provided for @busNoneNearYou.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có xe buýt sắp đến trong 500 m quanh bạn. Hãy tìm theo ga.'**
+  String get busNoneNearYou;
+
+  /// No description provided for @busWalkTo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đi bộ tới trạm {stop}'**
+  String busWalkTo(String stop);
+
+  /// No description provided for @busWalkInfo.
+  ///
+  /// In vi, this message translates to:
+  /// **'{distance} · khoảng {minutes} phút'**
+  String busWalkInfo(String distance, int minutes);
+
+  /// No description provided for @busWalkStraight.
+  ///
+  /// In vi, this message translates to:
+  /// **'{distance} theo đường thẳng · chưa tải được đường đi bộ'**
+  String busWalkStraight(String distance);
+
+  /// No description provided for @busWalkNeedLocation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật vị trí để xem đường đi bộ tới trạm'**
+  String get busWalkNeedLocation;
+
+  /// No description provided for @busDirections.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ đường'**
+  String get busDirections;
+
+  /// No description provided for @busMyLocation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vị trí của tôi'**
+  String get busMyLocation;
+
+  /// No description provided for @busNeedLocation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có vị trí của bạn'**
+  String get busNeedLocation;
+
+  /// No description provided for @busNeedLocationHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cho phép vị trí để xem xe buýt sắp đến gần bạn, hoặc tìm theo ga ở ô phía trên.'**
+  String get busNeedLocationHint;
+
+  /// No description provided for @busAllowLocation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cho phép vị trí'**
+  String get busAllowLocation;
+
+  /// No description provided for @busOpenSettings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở Cài đặt'**
+  String get busOpenSettings;
+
+  /// No description provided for @busNoStationMatch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có ga phù hợp'**
+  String get busNoStationMatch;
+
+  /// No description provided for @busAroundStation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quanh ga {name}'**
+  String busAroundStation(String name);
+
+  /// No description provided for @busBackToNearMe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về gần bạn'**
+  String get busBackToNearMe;
+
+  /// No description provided for @busInMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'{minutes} phút'**
+  String busInMinutes(int minutes);
+
+  /// No description provided for @fareCollectedCash.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã thu {amount} tiền mặt · Cho ra'**
+  String fareCollectedCash(String amount);
 }
 
 class _AppLocalizationsDelegate

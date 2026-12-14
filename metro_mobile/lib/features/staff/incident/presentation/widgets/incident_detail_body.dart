@@ -44,6 +44,13 @@ class _State extends ConsumerState<IncidentDetailBody> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final e = widget.incident;
+    final canManage =
+        ref
+            .watch(authControllerProvider)
+            .value
+            ?.permissions
+            .contains('INCIDENT_MANAGE') ??
+        false;
     final publication = incidentPublicationLabel(l, e.publication);
     return ListView(
       padding: const EdgeInsets.all(MetroSpacing.md),
@@ -103,7 +110,9 @@ class _State extends ConsumerState<IncidentDetailBody> {
           ),
         ),
         MetroSpacing.gapMd,
-        if (e.status == IncidentStatus.open) ...[
+        // Nhận/đóng sự cố cần quyền INCIDENT_MANAGE (quản lý); nhân viên chỉ
+        // có INCIDENT_REPORT nên không hiện nút để tránh lỗi 403.
+        if (canManage && e.status == IncidentStatus.open) ...[
           MetroButton(
             label: l.incidentStatusProgress,
             expand: true,
@@ -112,7 +121,7 @@ class _State extends ConsumerState<IncidentDetailBody> {
           ),
           MetroSpacing.gapXs,
         ],
-        if (e.isOpen)
+        if (canManage && e.isOpen)
           MetroButton(
             label: l.incidentStatusResolved,
             expand: true,

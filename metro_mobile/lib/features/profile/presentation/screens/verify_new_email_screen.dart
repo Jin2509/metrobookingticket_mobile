@@ -51,7 +51,7 @@ class _VerifyState extends ConsumerState<VerifyNewEmailScreen> {
               children: [
                 TextSpan(
                   text: maskEmail(widget.email),
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ],
             ),

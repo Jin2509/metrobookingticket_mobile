@@ -4,7 +4,7 @@ FLAVOR ?= local
 # adb chưa có trong PATH thì lấy từ Android SDK mặc định.
 ADB ?= $(or $(shell command -v adb),$(or $(ANDROID_HOME),$(HOME)/Library/Android/sdk)/platform-tools/adb)
 
-.PHONY: gen test golden check-size analyze run run-device
+.PHONY: gen test golden check-size analyze run run-device release-apk release-aab
 
 gen:
 	dart run build_runner build --delete-conflicting-outputs
@@ -28,3 +28,10 @@ run:
 run-device:
 	$(ADB) reverse tcp:8080 tcp:8080
 	flutter run -d $$($(ADB) get-serialno) --dart-define-from-file=config/device.json
+
+# Bản phát hành (cần android/key.properties, xem tool/create_upload_keystore.sh). FLAVOR=prod hoặc staging.
+release-apk:
+	flutter build apk --release --dart-define-from-file=config/$(FLAVOR).json --obfuscate --split-debug-info=build/symbols
+
+release-aab:
+	flutter build appbundle --release --dart-define-from-file=config/$(FLAVOR).json --obfuscate --split-debug-info=build/symbols

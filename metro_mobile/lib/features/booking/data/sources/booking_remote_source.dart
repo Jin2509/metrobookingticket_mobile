@@ -9,7 +9,7 @@ import 'package:metro_mobile/features/booking/domain/entities/payment.dart';
 import 'package:metro_mobile/features/booking/domain/entities/ticket_type.dart';
 import 'package:metro_mobile/features/network/domain/entities/network_catalog.dart';
 
-/// Mua vé = `POST /api/v1/tickets` (vé chờ thanh toán + đơn SePay), rồi poll
+/// Mua vé = `POST /api/v1/tickets` (vé chờ thanh toán + đơn VNPay/SePay), rồi poll
 /// `GET /api/v1/me/payment-orders/{orderCode}` tới khi `PAID`. `orderId` của
 /// app chính là `orderCode`.
 class BookingRemoteSource implements BookingSource {

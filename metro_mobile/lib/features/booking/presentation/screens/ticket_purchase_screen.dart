@@ -8,15 +8,15 @@ import 'package:metro_mobile/features/booking/domain/entities/booking_request.da
 import 'package:metro_mobile/features/booking/domain/entities/ticket_type.dart';
 import 'package:metro_mobile/features/booking/presentation/controllers/booking_controllers.dart';
 import 'package:metro_mobile/features/booking/presentation/controllers/purchase_controller.dart';
-import 'package:metro_mobile/features/booking/presentation/widgets/purchase/cpoint_redeem_tile.dart';
+import 'package:metro_mobile/features/booking/presentation/widgets/purchase/booking_steps.dart';
 import 'package:metro_mobile/features/booking/presentation/widgets/purchase/purchase_bar.dart';
 import 'package:metro_mobile/features/booking/presentation/widgets/purchase/purchase_form.dart';
-import 'package:metro_mobile/features/booking/presentation/widgets/purchase/start_purchase.dart';
 import 'package:metro_mobile/features/network/presentation/controllers/catalog_providers.dart';
 import 'package:metro_mobile/features/student/student_providers.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
 
-/// P29. Mua vé: chọn loại vé (+ ga nếu vé lượt) rồi sang thẳng mã QR.
+/// P29. Mua vé – bước 1/3: chọn loại vé (+ ga nếu vé lượt) rồi sang bước
+/// thanh toán (P30).
 class TicketPurchaseScreen extends ConsumerWidget {
   const TicketPurchaseScreen({required this.initial, super.key});
 
@@ -39,17 +39,6 @@ class TicketPurchaseScreen extends ConsumerWidget {
     final blocked =
         r.typeCode == studentTicketCode &&
         !(student?.isActive(clock.now()) ?? false);
-    final points = ref.watch(useCpointProvider)
-        ? ref.watch(redeemableCpointProvider(price))
-        : 0;
-    // Vé không theo chặng thì không gửi kèm ga.
-    final request = BookingRequest(
-      typeCode: r.typeCode,
-      usePoints: points,
-      fromId: needsStations ? r.fromId : null,
-      toId: needsStations ? r.toId : null,
-    );
-    final form = ref.watch(bookingControllerProvider(request));
     return Scaffold(
       appBar: AppBar(
         title: Text(context.l10n.buyTicket),
@@ -60,24 +49,38 @@ class TicketPurchaseScreen extends ConsumerWidget {
           ),
         ],
       ),
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CpointRedeemTile(price: price),
-          PurchaseBar(
-            price: price == null ? null : price - points,
-            loading: form.submitting,
-            error: form.error,
-            onPay: price == null || blocked
-                ? null
-                : () => startPurchase(context, ref, request),
-          ),
-        ],
+      bottomNavigationBar: PurchaseBar(
+        price: price,
+        // Vé không theo chặng thì không gửi kèm ga.
+        onContinue: price == null || blocked
+            ? null
+            : () => context.push(
+                Routes.checkout(
+                  r.typeCode,
+                  from: needsStations ? r.fromId : null,
+                  to: needsStations ? r.toId : null,
+                ),
+              ),
       ),
       body: AsyncValueView(
         value: table,
         onRetry: () => ref.invalidate(fareTableProvider),
-        data: (t) => PurchaseForm(initial: initial, table: t, plan: plan),
+        data: (t) => Column(
+          children: [
+            const Padding(
+              padding: EdgeInsets.fromLTRB(
+                MetroSpacing.md,
+                MetroSpacing.sm,
+                MetroSpacing.md,
+                0,
+              ),
+              child: BookingSteps(current: 0),
+            ),
+            Expanded(
+              child: PurchaseForm(initial: initial, table: t, plan: plan),
+            ),
+          ],
+        ),
       ),
     );
   }

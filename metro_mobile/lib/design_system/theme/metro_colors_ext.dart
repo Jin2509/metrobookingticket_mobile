@@ -20,6 +20,7 @@ class MetroColorsExt extends ThemeExtension<MetroColorsExt> {
     required this.sidebarForeground,
     required this.sidebarPrimary,
     required this.sidebarAccent,
+    this.friendly = false,
   });
 
   static const light = MetroColorsExt(
@@ -37,6 +38,7 @@ class MetroColorsExt extends ThemeExtension<MetroColorsExt> {
     sidebarForeground: MetroColors.sidebarForeground,
     sidebarPrimary: MetroColors.sidebarPrimary,
     sidebarAccent: MetroColors.sidebarAccent,
+    friendly: true,
   );
 
   /// Staff: nền navy, tương phản cao khi quét QR ngoài trời (mục 3.2).
@@ -72,6 +74,10 @@ class MetroColorsExt extends ThemeExtension<MetroColorsExt> {
   final Color sidebarPrimary;
   final Color sidebarAccent;
 
+  /// Kiểu hành khách: nút viên thuốc có gradient, tab có nền bo tròn. Staff
+  /// giữ kiểu phẳng.
+  final bool friendly;
+
   @override
   MetroColorsExt copyWith() => this;
 
@@ -94,6 +100,7 @@ class MetroColorsExt extends ThemeExtension<MetroColorsExt> {
       sidebarForeground: l(sidebarForeground, other.sidebarForeground),
       sidebarPrimary: l(sidebarPrimary, other.sidebarPrimary),
       sidebarAccent: l(sidebarAccent, other.sidebarAccent),
+      friendly: t < .5 ? friendly : other.friendly,
     );
   }
 }

@@ -52,14 +52,19 @@ class TicketControlRemoteSource implements TicketControlRepository {
     String path,
     String qrToken,
     String stationId,
-    ScanMode mode,
-  ) async {
+    ScanMode mode, {
+    String? fareAdjustmentMethod,
+  }) async {
     final names = await _productNames();
     ScanResult result;
     try {
       final res = await _dio.post<_Json>(
         path,
-        data: {'qrToken': qrToken, 'stationId': int.parse(stationId)},
+        data: {
+          'qrToken': qrToken,
+          'stationId': int.parse(stationId),
+          'fareAdjustmentMethod': ?fareAdjustmentMethod,
+        },
       );
       final j = res.data ?? const {};
       final code = j['ticketCode'] as String? ?? qrToken;
@@ -82,10 +87,9 @@ class TicketControlRemoteSource implements TicketControlRepository {
           at: DateTime.now(),
           reason: _reason(reason),
           code: code,
-          detail: fare != null && fare > 0
-              ? '${reason ?? 'Vé lượt ra quá ga đã mua'} '
-                    '(cần thu thêm $fare đ)'
-              : reason,
+          detail: reason,
+          fareDue: fare != null && fare > 0 ? fare : null,
+          token: qrToken,
         );
       }
     } on DioException catch (e) {
@@ -127,6 +131,12 @@ class TicketControlRemoteSource implements TicketControlRepository {
     required String qrTokenOrCode,
     required String stationId,
     required String idempotencyKey,
-  }) =>
-      _scan('/api/v1/gates/check-out', qrTokenOrCode, stationId, ScanMode.exit);
+    String? fareAdjustmentMethod,
+  }) => _scan(
+    '/api/v1/gates/check-out',
+    qrTokenOrCode,
+    stationId,
+    ScanMode.exit,
+    fareAdjustmentMethod: fareAdjustmentMethod,
+  );
 }

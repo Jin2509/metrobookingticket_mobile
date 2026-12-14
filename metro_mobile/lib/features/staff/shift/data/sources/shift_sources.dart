@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:metro_mobile/core/error/failure.dart';
 import 'package:metro_mobile/core/network/api_exception.dart';
+import 'package:metro_mobile/features/staff/scan_history/data/sources/scan_history_sources.dart';
 import 'package:metro_mobile/features/staff/scan_history/data/sources/staff_scan_log.dart';
 import 'package:metro_mobile/features/staff/shift/domain/entities/staff_shift.dart';
 import 'package:metro_mobile/features/staff/shift/domain/repositories/shift_repository.dart';
@@ -8,8 +9,8 @@ import 'package:metro_mobile/features/staff/shift/domain/repositories/shift_repo
 typedef _Json = Map<String, Object?>;
 
 /// Ga phụ trách = `GET /api/v1/me/stations` (lấy ga đầu tiên), bãi xe = bãi
-/// đầu tiên của ga đó. Backend chưa có ca làm và thống kê ca: thống kê đếm
-/// từ các lượt quét trên máy ([StaffScanLog]).
+/// đầu tiên của ga đó. Thống kê hôm nay đếm từ lịch sử soát vé trên backend
+/// (`/me/gate-validations`); mất mạng thì đếm các lượt quét trên máy.
 class ShiftRemoteSource implements ShiftRepository {
   const ShiftRemoteSource(this._dio, this._log);
   final Dio _dio;
@@ -47,7 +48,9 @@ class ShiftRemoteSource implements ShiftRepository {
 
   @override
   Future<ShiftStats> getTodayStats() async {
-    final tickets = _log.today().where((e) => !e.parking);
+    final tickets =
+        await fetchTodayTicketScans(_dio) ??
+        _log.today().where((e) => !e.parking).toList();
     return ShiftStats(
       entries: tickets.where((e) => e.valid && e.entry).length,
       exits: tickets.where((e) => e.valid && !e.entry).length,

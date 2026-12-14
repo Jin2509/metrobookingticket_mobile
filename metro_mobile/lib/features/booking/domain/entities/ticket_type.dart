@@ -12,6 +12,7 @@ class TicketType {
     required this.name,
     required this.validity,
     this.price,
+    this.cpointReward = 0,
   });
 
   /// SINGLE, DAY, THREE_DAY, MONTH, MONTH_STUDENT.
@@ -23,6 +24,10 @@ class TicketType {
 
   /// `null` với vé lượt (giá theo bậc số ga).
   final int? price;
+
+  /// CPoint được cộng mỗi kỳ khi vé được kích hoạt (VD vé 1 ngày 100, vé
+  /// lượt 30).
+  final int cpointReward;
 
   bool get needsStations => price == null;
 }

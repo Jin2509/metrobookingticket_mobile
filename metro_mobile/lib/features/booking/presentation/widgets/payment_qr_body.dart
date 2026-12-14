@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:metro_mobile/app/router/routes.dart';
-import 'package:metro_mobile/core/utils/money_formatter.dart';
 import 'package:metro_mobile/design_system/design_system.dart';
-import 'package:metro_mobile/features/booking/domain/entities/payment.dart';
 import 'package:metro_mobile/features/booking/presentation/controllers/payment_controller.dart';
 import 'package:metro_mobile/l10n/l10n.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-/// Ghép `PaymentQrSheet` với controller: mã VietQR (SePay),
-/// thông tin chuyển khoản, đếm ngược, tạo mã mới, hủy.
+/// Ghép controller với `PaymentGatewaySheet` (đơn VNPay: mở trang thanh toán
+/// trong trình duyệt) hoặc `PaymentQrSheet` (đơn SePay: mã VietQR). Đếm
+/// ngược, tạo đơn mới, hủy; app vẫn poll trạng thái đơn trong lúc khách
+/// thanh toán bên ngoài. Không hiển thị thông tin tài khoản nhận.
 class PaymentQrBody extends ConsumerWidget {
   const PaymentQrBody({required this.orderId, super.key});
 
@@ -49,26 +50,19 @@ class PaymentQrBody extends ConsumerWidget {
     context.canPop() ? context.pop() : context.go(Routes.pHome);
   }
 
-  static Widget? _details(BuildContext context, PaymentSession s) {
-    final t = s.transfer;
-    if (t == null) return null;
-    final l = context.l10n;
-    return TransferDetailsCard(
-      title: l.manualTransfer,
-      rows: [
-        TransferRow(l.bank, t.bankName),
-        TransferRow(l.accountNumber, t.accountNumber, copy: t.accountNumber),
-        TransferRow(l.accountName, t.accountName),
-        TransferRow(l.amount, money(s.amount), copy: '${s.amount}'),
-        TransferRow(
-          l.transferContent,
-          t.content,
-          copy: t.content,
-          highlight: true,
-        ),
-      ],
-      note: l.transferNote,
-    );
+  static Future<void> openGateway(BuildContext context, String url) async {
+    final failed = context.l10n.vnpayOpenFailed;
+    final toast = MascotToast.of(context);
+    var ok = false;
+    try {
+      ok = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+    } on Object {
+      ok = false;
+    }
+    if (!ok) toast(failed, mood: MascotMood.worried);
   }
 
   @override
@@ -89,19 +83,31 @@ class PaymentQrBody extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(MetroSpacing.md),
       children: [
-        PaymentQrSheet(
-          qrData: session.qrContent,
-          qrImageUrl: session.qrImageUrl,
-          amount: session.amount,
-          orderCode: session.orderCode,
-          timeLeft: left.isNegative ? Duration.zero : left,
-          expired: state.expired || left.isNegative,
-          cancelling: state.cancelling,
-          onExpired: ctrl.expire,
-          onRenew: ctrl.renew,
-          onCancel: () => confirmCancel(context, ref, orderId),
-          details: _details(context, session),
-        ),
+        if (session.isVnpay)
+          PaymentGatewaySheet(
+            amount: session.amount,
+            orderCode: session.orderCode,
+            timeLeft: left.isNegative ? Duration.zero : left,
+            expired: state.expired || left.isNegative,
+            cancelling: state.cancelling,
+            onExpired: ctrl.expire,
+            onRenew: ctrl.renew,
+            onOpen: () => openGateway(context, session.paymentUrl!),
+            onCancel: () => confirmCancel(context, ref, orderId),
+          )
+        else
+          PaymentQrSheet(
+            qrData: session.qrContent,
+            qrImageUrl: session.qrImageUrl,
+            amount: session.amount,
+            orderCode: session.orderCode,
+            timeLeft: left.isNegative ? Duration.zero : left,
+            expired: state.expired || left.isNegative,
+            cancelling: state.cancelling,
+            onExpired: ctrl.expire,
+            onRenew: ctrl.renew,
+            onCancel: () => confirmCancel(context, ref, orderId),
+          ),
       ],
     );
   }

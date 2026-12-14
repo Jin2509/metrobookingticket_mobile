@@ -356,6 +356,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancelTransaction => 'Cancel transaction';
 
   @override
+  String get methodVnpay => 'VNPay';
+
+  @override
+  String get methodVnpayHint =>
+      'Domestic ATM card, international card or banking QR';
+
+  @override
+  String get vnpayTitle => 'Pay with VNPay';
+
+  @override
+  String get vnpayHint =>
+      'Tap the button below to open VNPay. Come back to the app after paying to get your ticket.';
+
+  @override
+  String get vnpayOpen => 'Pay with VNPay';
+
+  @override
+  String get vnpayOpenFailed => 'Could not open VNPay';
+
+  @override
   String get paymentWaiting => 'Waiting for payment confirmation…';
 
   @override
@@ -1350,7 +1370,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get buyTicket => 'Buy ticket';
 
   @override
-  String get lineDiagram => 'Line map';
+  String get lineDiagram => 'Lines';
 
   @override
   String get newsTagOperation => 'Operations';
@@ -2218,11 +2238,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String futuLoginTitle(Object name) {
-    return '$name is back!';
-  }
-
-  @override
   String get futuLoginBody => 'Futu is so happy, let\'s ride!';
 
   @override
@@ -2331,7 +2346,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get lineDiagramTab => 'Line map';
+  String get lineDiagramTab => 'Lines';
 
   @override
   String get cpointRulesTitle => 'Earning and using CPoint';
@@ -2347,8 +2362,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String cpointUseRule(String max) {
-    return 'Spend on tickets: 1 CPoint = 1 ₫, up to $max per order.';
+  String cpointUseRule(String min, String max) {
+    return 'Spend on tickets: 1 CPoint = 1 ₫, $min to $max off per order.';
   }
 
   @override
@@ -2377,5 +2392,323 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String useCpointSaving(String amount) {
     return '$amount off this order';
+  }
+
+  @override
+  String earnCpointOnPurchase(String points) {
+    return '+$points CPoint on purchase';
+  }
+
+  @override
+  String cpointBelowMin(String min) {
+    return 'You need at least $min CPoint (1,000 CPoint = ₫1,000) to use them';
+  }
+
+  @override
+  String get cpointDiscount => 'CPoint discount';
+
+  @override
+  String futuHello(String name) {
+    return 'Hello, $name!';
+  }
+
+  @override
+  String get exploreSubtitle => 'HCMC Metro at your fingertips';
+
+  @override
+  String get surpriseTitle => 'Where to today?';
+
+  @override
+  String get surpriseBody =>
+      'Let Futu pick a random station for your next little trip.';
+
+  @override
+  String get surpriseAction => 'Surprise me';
+
+  @override
+  String get surpriseAgain => 'Another one';
+
+  @override
+  String surprisePicked(String name) {
+    return 'How about $name?';
+  }
+
+  @override
+  String get busTitle => 'Bus';
+
+  @override
+  String get busRoutesTitle => 'Bus routes';
+
+  @override
+  String get busRoutesSubtitle =>
+      'Hours, next departures and stops of HCMC bus routes';
+
+  @override
+  String get busSearchHint =>
+      'Search route number or place (e.g. 19, Ben Thanh)';
+
+  @override
+  String get busNoRoute => 'No matching route';
+
+  @override
+  String busRouteTitle(String code) {
+    return 'Route $code';
+  }
+
+  @override
+  String get busOperating => 'Running';
+
+  @override
+  String get busOffHours => 'Off hours';
+
+  @override
+  String get busHours => 'Operating hours';
+
+  @override
+  String get busHeadway => 'Headway';
+
+  @override
+  String get busTripTime => 'Trip time';
+
+  @override
+  String get busTripsPerDay => 'Trips/day';
+
+  @override
+  String get busDistance => 'Length';
+
+  @override
+  String busMinutesRange(String value) {
+    return '$value min';
+  }
+
+  @override
+  String busKm(String value) {
+    return '$value km';
+  }
+
+  @override
+  String get busOutbound => 'Outbound';
+
+  @override
+  String get busInbound => 'Inbound';
+
+  @override
+  String busToward(String place) {
+    return 'To $place';
+  }
+
+  @override
+  String busNextTrip(String place) {
+    return 'Next departure from $place';
+  }
+
+  @override
+  String busDepartsIn(int minutes) {
+    return 'Leaves in $minutes min';
+  }
+
+  @override
+  String get busDepartsNow => 'Departing now';
+
+  @override
+  String busArriveAt(String place, String time) {
+    return 'Arrives at $place around $time';
+  }
+
+  @override
+  String get busThenAt => 'Later departures';
+
+  @override
+  String get busNoMoreToday => 'No more trips today';
+
+  @override
+  String busFirstTomorrow(String time) {
+    return 'First trip tomorrow: $time';
+  }
+
+  @override
+  String get busTimetable => 'Today\'s departures';
+
+  @override
+  String busAppliesOn(String days) {
+    return 'Applies: $days';
+  }
+
+  @override
+  String get busNoTrips => 'No per-trip times available for this direction';
+
+  @override
+  String busStops(int count) {
+    return 'Stops ($count)';
+  }
+
+  @override
+  String get busPath => 'Route path';
+
+  @override
+  String get busFares => 'Fares';
+
+  @override
+  String get busOperator => 'Operator';
+
+  @override
+  String get busScheduleNote =>
+      'Times follow the HCMC timetable (EBMS), not live vehicle positions.';
+
+  @override
+  String get busExploreCta => 'Bus lookup';
+
+  @override
+  String get busExploreCtaBody => 'Buses arriving soon near metro stations';
+
+  @override
+  String get busTapRouteHint => 'Tap a route number for its timetable';
+
+  @override
+  String get busShowLess => 'Show less';
+
+  @override
+  String get busTabStops => 'Stops';
+
+  @override
+  String get busTabTimes => 'Times';
+
+  @override
+  String get busTabInfo => 'Info';
+
+  @override
+  String busEvery(String value) {
+    return 'every $value min';
+  }
+
+  @override
+  String busTripDuration(int minutes) {
+    return '$minutes min end to end';
+  }
+
+  @override
+  String busMetroWalk(String name, int meters) {
+    return '$name station · $meters m';
+  }
+
+  @override
+  String get busNoStops => 'Couldn\'t load this route\'s stops';
+
+  @override
+  String get busConnectTitle => 'Buses to metro';
+
+  @override
+  String get busConnectHint =>
+      'Routes with a stop within 500 m of each station. Tap a number for its map and times.';
+
+  @override
+  String get busNoBusNearby => 'No bus route nearby';
+
+  @override
+  String busAllRoutes(int count) {
+    return 'All routes ($count)';
+  }
+
+  @override
+  String get busNextLabel => 'Next';
+
+  @override
+  String get busTabTodayTimes => 'Today\'s times';
+
+  @override
+  String get busTabMetroStops => 'Near stations';
+
+  @override
+  String busTripsLeft(int count) {
+    return '$count trips left today';
+  }
+
+  @override
+  String get busNoMetroStop => 'No stop near a metro station';
+
+  @override
+  String busShowAllStops(int count) {
+    return 'Show all $count stops';
+  }
+
+  @override
+  String get busSearchStationHint => 'Search metro station';
+
+  @override
+  String get busArriving => 'Now';
+
+  @override
+  String get busMinuteUnit => 'min';
+
+  @override
+  String get busNoneSoon => 'No more buses near this station today';
+
+  @override
+  String get busPickStation => 'Buses near station';
+
+  @override
+  String get busNearYou => 'Near you';
+
+  @override
+  String get busNoneNearYou =>
+      'No buses arriving within 500 m of you. Try searching a station.';
+
+  @override
+  String busWalkTo(String stop) {
+    return 'Walk to $stop';
+  }
+
+  @override
+  String busWalkInfo(String distance, int minutes) {
+    return '$distance · about $minutes min';
+  }
+
+  @override
+  String busWalkStraight(String distance) {
+    return '$distance in a straight line · walking route unavailable';
+  }
+
+  @override
+  String get busWalkNeedLocation =>
+      'Turn on location to see the walk to the stop';
+
+  @override
+  String get busDirections => 'Directions';
+
+  @override
+  String get busMyLocation => 'My location';
+
+  @override
+  String get busNeedLocation => 'Location unavailable';
+
+  @override
+  String get busNeedLocationHint =>
+      'Allow location to see buses arriving near you, or search a station above.';
+
+  @override
+  String get busAllowLocation => 'Allow location';
+
+  @override
+  String get busOpenSettings => 'Open Settings';
+
+  @override
+  String get busNoStationMatch => 'No matching station';
+
+  @override
+  String busAroundStation(String name) {
+    return 'Around $name';
+  }
+
+  @override
+  String get busBackToNearMe => 'Back to near me';
+
+  @override
+  String busInMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String fareCollectedCash(String amount) {
+    return 'Collected $amount cash · Let out';
   }
 }

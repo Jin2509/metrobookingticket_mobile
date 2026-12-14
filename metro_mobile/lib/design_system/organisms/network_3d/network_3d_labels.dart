@@ -18,7 +18,7 @@ void paintLabels(
         style: MetroTypography.label.copyWith(
           color: _white,
           fontSize: l.strong ? 13 : 12,
-          fontWeight: l.strong ? FontWeight.w700 : FontWeight.w600,
+          fontWeight: l.strong ? FontWeight.w800 : FontWeight.w700,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -30,7 +30,7 @@ void paintLabels(
     taken.add(rect);
     canvas.drawRRect(
       RRect.fromRectAndRadius(rect, const Radius.circular(8)),
-      Paint()..color = const Color(0xB3081320),
+      Paint()..color = const Color(0xB3041D18),
     );
     painter.paint(canvas, origin);
   }

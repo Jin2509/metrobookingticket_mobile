@@ -62,9 +62,18 @@ class ScanInvalid extends ScanResult {
     this.route,
     this.currentStation,
     this.detail,
+    this.fareDue,
+    this.token,
   });
 
   final RejectReason reason;
+
+  /// Vé lượt ra quá ga đã mua: số tiền phải thu bù (đ). Thu xong thì
+  /// check-out lại kèm phương thức thu để cho khách ra.
+  final int? fareDue;
+
+  /// Token/mã đã quét, để gửi lại khi thu bù.
+  final String? token;
 
   /// Lý do backend soạn sẵn, ưu tiên hiển thị hơn [reason].
   final String? detail;

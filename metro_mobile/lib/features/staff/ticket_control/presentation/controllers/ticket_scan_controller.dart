@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:metro_mobile/core/error/failure.dart';
 import 'package:metro_mobile/core/qr/camera_scanner.dart';
+import 'package:metro_mobile/features/staff/scan_history/presentation/controllers/scan_history_providers.dart';
 import 'package:metro_mobile/features/staff/shift/presentation/controllers/shift_providers.dart';
 import 'package:metro_mobile/features/staff/staff_providers.dart';
 import 'package:metro_mobile/features/staff/ticket_control/domain/entities/scan_entities.dart';
@@ -68,6 +69,13 @@ class TicketScanController extends Notifier<TicketScanState> {
   Future<void> submitCode(String code) =>
       _handle((p, station) => p.code(code, state.mode, station));
 
+  /// Đã thu bù tiền mặt cho vé đi quá ga: check-out lại để cho khách ra.
+  Future<void> settleFare(ScanInvalid r) async {
+    final token = r.token;
+    if (token == null) return;
+    await _handle((p, station) => p.settleFare(token, station));
+  }
+
   Future<void> _handle(
     Future<ScanResult?> Function(ProcessTicketScan, String) run,
   ) async {
@@ -84,7 +92,9 @@ class TicketScanController extends Notifier<TicketScanState> {
         state = TicketScanState(mode: state.mode, seq: state.seq);
         return;
       }
-      ref.invalidate(shiftStatsProvider);
+      ref
+        ..invalidate(shiftStatsProvider)
+        ..invalidate(scanHistoryProvider);
       _emit(result: result);
     } on Failure catch (f) {
       if (ref.mounted) _emit(toast: f.message);

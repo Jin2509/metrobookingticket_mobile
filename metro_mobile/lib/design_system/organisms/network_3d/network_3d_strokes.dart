@@ -19,7 +19,7 @@ void paintGround(Canvas canvas, Size size, Network3dCamera camera) {
     ], true);
   canvas.drawPath(plate, Paint()..color = const Color(0x2E2F7F8F));
   final grid = Paint()
-    ..color = const Color(0x1FBFEAF0)
+    ..color = const Color(0x1FBFF0DC)
     ..strokeWidth = 1;
   for (var i = 0; i <= cells; i++) {
     final t = -half + half * 2 * i / cells;

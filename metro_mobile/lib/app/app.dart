@@ -21,9 +21,9 @@ class MetroApp extends ConsumerWidget {
     final settings =
         ref.watch(appSettingsProvider).value ?? const AppSettings();
     final isPassenger = role == null || role == Role.passenger;
-    // Futu chạy qua màn hình ngay khi đăng nhập xong; ai tắt chuyển động thì
-    // chỉ hiện bảng chào. Khôi phục phiên lúc mở app không tính vì trạng thái
-    // trước đó còn đang tải.
+    // Đăng nhập xong: đoàn tàu chạy qua rồi Futu chào "Xin chào"; ai tắt
+    // chuyển động thì chỉ hiện bảng chào. Khôi phục phiên lúc mở app không
+    // tính vì trạng thái trước đó còn đang tải.
     ref.listen(authControllerProvider, (prev, next) {
       final user = next.value;
       if (user == null || prev == null || prev.isLoading) return;
@@ -32,16 +32,20 @@ class MetroApp extends ConsumerWidget {
         final ctx = rootNavigatorKey.currentContext;
         if (ctx == null || !ctx.mounted) return;
         final l = AppLocalizations.of(ctx);
-        final title = l.futuLoginTitle(user.name.split(' ').last);
+        final greeting = l.futuHello(user.name.split(' ').last);
         if (MediaQuery.disableAnimationsOf(ctx)) {
           MascotBoard.show(
             ctx,
-            title: title,
+            title: greeting,
             message: l.futuLoginBody,
             mood: MascotMood.happy,
           );
         } else {
-          MascotRunIntro.show(ctx, title: title, message: l.futuLoginBody);
+          MascotRunIntro.show(
+            ctx,
+            greeting: greeting,
+            message: l.futuLoginBody,
+          );
         }
       });
     });

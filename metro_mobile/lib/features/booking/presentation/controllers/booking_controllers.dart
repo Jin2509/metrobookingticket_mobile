@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:metro_mobile/core/error/failure.dart';
 import 'package:metro_mobile/features/booking/booking_providers.dart';
 import 'package:metro_mobile/features/booking/domain/entities/booking_request.dart';
+import 'package:metro_mobile/features/booking/domain/entities/order_preview.dart';
 import 'package:metro_mobile/features/booking/domain/entities/payment.dart';
 import 'package:metro_mobile/features/booking/domain/entities/ticket_type.dart';
 
@@ -10,6 +11,12 @@ import 'package:metro_mobile/features/booking/domain/entities/ticket_type.dart';
 final fareTableProvider = FutureProvider<FareTable>(
   (ref) => ref.watch(getFareTableProvider).call(),
 );
+
+/// P30: giá gốc và ưu đãi của đơn trước khi tạo mã QR.
+final orderPreviewProvider = FutureProvider.autoDispose
+    .family<OrderPreview, BookingRequest>(
+      (ref, r) => ref.watch(previewOrderProvider).call(r),
+    );
 
 @immutable
 class BookingFormState {

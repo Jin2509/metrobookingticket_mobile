@@ -46,13 +46,16 @@ class BookingStepper extends StatelessWidget {
             MetroSpacing.gapXxs,
             Flexible(
               flex: 3,
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  fontWeight: i == current ? FontWeight.w700 : null,
-                  color: i == current ? null : m.mutedForeground,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    fontWeight: i == current ? FontWeight.w800 : null,
+                    color: i == current ? null : m.mutedForeground,
+                  ),
                 ),
               ),
             ),

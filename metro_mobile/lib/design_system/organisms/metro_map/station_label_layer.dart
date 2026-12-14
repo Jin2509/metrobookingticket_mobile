@@ -65,7 +65,7 @@ class _Label extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: context.text.labelSmall?.copyWith(
             color: strong ? Colors.white : context.colors.onSurface,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w700,
           ),
         ),
       ),

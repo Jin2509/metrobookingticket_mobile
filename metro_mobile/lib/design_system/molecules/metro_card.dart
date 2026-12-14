@@ -4,8 +4,8 @@ import 'package:metro_mobile/design_system/tokens/colors.dart';
 import 'package:metro_mobile/design_system/tokens/radius.dart';
 import 'package:metro_mobile/design_system/tokens/spacing.dart';
 
-/// Thẻ nổi trên nền bằng bóng mềm (nền tối dùng màu bề mặt), không viền.
-/// Có `onTap` thì có hiệu ứng chạm.
+/// Thẻ bo 20dp tách khỏi nền trắng nhờ bóng mềm `cardShadow` (nền tối chỉ
+/// dùng màu bề mặt). Có `onTap` thì có hiệu ứng chạm.
 class MetroCard extends StatelessWidget {
   const MetroCard({
     required this.child,

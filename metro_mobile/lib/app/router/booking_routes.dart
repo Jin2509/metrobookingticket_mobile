@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:metro_mobile/app/router/routes.dart';
 import 'package:metro_mobile/features/booking/domain/entities/booking_request.dart';
 import 'package:metro_mobile/features/booking/domain/entities/payment.dart';
+import 'package:metro_mobile/features/booking/presentation/screens/booking_confirm_screen.dart';
 import 'package:metro_mobile/features/booking/presentation/screens/fare_table_screen.dart';
 import 'package:metro_mobile/features/booking/presentation/screens/payment_qr_screen.dart';
 import 'package:metro_mobile/features/booking/presentation/screens/payment_result_screen.dart';
@@ -11,7 +12,7 @@ import 'package:metro_mobile/features/notifications/presentation/screens/notific
 import 'package:metro_mobile/features/parking/presentation/screens/parking_booking_screen.dart';
 import 'package:metro_mobile/features/student/presentation/screens/student_verify_screen.dart';
 
-/// Màn toàn màn hình ngoài tab: mua vé + thanh toán (P29, P31–P34),
+/// Màn toàn màn hình ngoài tab: mua vé + thanh toán (P29–P34),
 /// gửi xe (P35), hộp thông báo (P60).
 final bookingRoutes = <RouteBase>[
   GoRoute(
@@ -20,6 +21,19 @@ final bookingRoutes = <RouteBase>[
       final q = s.uri.queryParameters;
       return TicketPurchaseScreen(
         initial: BookingRequest(
+          typeCode: q['type'] ?? 'SINGLE',
+          fromId: q['from'],
+          toId: q['to'],
+        ),
+      );
+    },
+  ),
+  GoRoute(
+    path: Routes.book,
+    builder: (_, s) {
+      final q = s.uri.queryParameters;
+      return BookingConfirmScreen(
+        request: BookingRequest(
           typeCode: q['type'] ?? 'SINGLE',
           fromId: q['from'],
           toId: q['to'],

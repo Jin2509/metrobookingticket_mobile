@@ -24,7 +24,7 @@ class MetroBottomNav extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: m.card,
-        boxShadow: const [BoxShadow(color: Color(0x12101B2B), blurRadius: 20)],
+        boxShadow: const [BoxShadow(color: Color(0x140C1F1A), blurRadius: 20)],
       ),
       child: SafeArea(
         top: false,

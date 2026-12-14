@@ -68,7 +68,12 @@ class MetroNavButton extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: selected ? color.withValues(alpha: .14) : null,
+                    // Hành khách: nền secondary bo tròn sau icon đang chọn.
+                    color: !selected
+                        ? null
+                        : m.friendly
+                        ? m.secondary
+                        : color.withValues(alpha: .14),
                     borderRadius: MetroRadius.brPill,
                   ),
                   child: Icon(item.icon, size: 22, color: color),
@@ -81,7 +86,8 @@ class MetroNavButton extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: MetroTypography.label.copyWith(
                 color: color,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
               ),
             ),
           ],

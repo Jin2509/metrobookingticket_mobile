@@ -37,15 +37,18 @@ class MetroButtonContent extends StatelessWidget {
         else if (icon != null)
           Icon(icon, size: iconSize, color: color),
         if (loading || icon != null) MetroSpacing.gapXs,
+        // Màn hẹp (360dp) thì thu nhỏ chữ một chút thay vì cắt mất số tiền.
         Flexible(
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: MetroTypography.body.copyWith(
-              color: color,
-              fontSize: size.fontSize,
-              fontWeight: FontWeight.w600,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              style: MetroTypography.body.copyWith(
+                color: color,
+                fontSize: size.fontSize,
+                fontWeight: FontWeight.w800,
+              ),
             ),
           ),
         ),

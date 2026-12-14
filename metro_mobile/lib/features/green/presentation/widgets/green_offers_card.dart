@@ -28,7 +28,12 @@ class GreenOffersCard extends ConsumerWidget {
           Text(l.cpointEarnRule(rules.pointsPerKm)),
           if (rules.pointsPerCheckIn > 0)
             Text(l.cpointCheckInRule(rules.pointsPerCheckIn)),
-          Text(l.cpointUseRule(money(rules.maxDiscountVnd))),
+          Text(
+            l.cpointUseRule(
+              money(rules.minDiscountVnd),
+              money(rules.maxDiscountVnd),
+            ),
+          ),
           Text(
             l.cpointCountRule(
               rules.minTripMinutes,

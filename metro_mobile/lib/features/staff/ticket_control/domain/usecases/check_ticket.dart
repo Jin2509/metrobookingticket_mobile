@@ -19,10 +19,15 @@ class CheckOutTicket {
   const CheckOutTicket(this._repo);
   final TicketControlRepository _repo;
 
-  Future<ScanResult> call(String tokenOrCode, String stationId, String key) =>
-      _repo.checkOut(
-        qrTokenOrCode: tokenOrCode,
-        stationId: stationId,
-        idempotencyKey: key,
-      );
+  Future<ScanResult> call(
+    String tokenOrCode,
+    String stationId,
+    String key, {
+    String? fareAdjustmentMethod,
+  }) => _repo.checkOut(
+    qrTokenOrCode: tokenOrCode,
+    stationId: stationId,
+    idempotencyKey: key,
+    fareAdjustmentMethod: fareAdjustmentMethod,
+  );
 }

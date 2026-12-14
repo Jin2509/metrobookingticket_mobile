@@ -1,4 +1,3 @@
-import 'package:metro_mobile/core/payment/vietqr.dart';
 import 'package:metro_mobile/features/booking/domain/entities/booking_request.dart';
 import 'package:metro_mobile/features/booking/domain/entities/order_preview.dart';
 import 'package:metro_mobile/features/booking/domain/entities/payment.dart';
@@ -11,11 +10,14 @@ int _int(Object? v) => (v as num?)?.toInt() ?? 0;
 /// JSON ↔ entity cho `/api/v1/public/ticket-products`, `/public/fares`,
 /// `POST /api/v1/tickets` và `/api/v1/me/payment-orders`.
 abstract final class BookingDtos {
-  /// Mua online chỉ có chuyển khoản VietQR qua SePay.
+  /// Cổng thanh toán online: VNPay (backend trả `paymentUrl`). Đổi thành
+  /// `SEPAY_QR` để quay lại chuyển khoản VietQR.
+  static const onlinePaymentMethod = 'VNPAY';
+
   static Json purchase(BookingRequest r) => {
     'productCode': r.typeCode,
     'periods': 1,
-    'paymentMethod': 'SEPAY_QR',
+    'paymentMethod': onlinePaymentMethod,
     'originStationId': ?_long(r.fromId),
     'destinationStationId': ?_long(r.toId),
     if (r.usePoints > 0) 'pointsToUse': r.usePoints,
@@ -37,6 +39,7 @@ abstract final class BookingDtos {
             name: p['name']! as String,
             validity: _validity(p),
             price: p['singleJourney'] == true ? null : _int(p['priceVnd']),
+            cpointReward: _int(p['cpointReward']),
           ),
       ],
       singleFare: single == null
@@ -76,36 +79,18 @@ abstract final class BookingDtos {
     discounts: const [],
   );
 
-  /// `PaymentInstruction`: tự dựng chuỗi VietQR từ ngân hàng + số TK.
-  /// Không biết mã BIN của ngân hàng thì [PaymentSession.qrContent] rỗng.
+  /// `PaymentInstruction`: đơn VNPay có `paymentUrl`; đơn SePay có chuỗi
+  /// VietQR, không có thì dùng ảnh QR ([PaymentSession.qrImageUrl]).
   static PaymentSession session(Json j) {
     final orderCode = j['orderCode']! as String;
-    final amount = _int(j['amountVnd']);
-    final bankCode = j['bank'] as String? ?? '';
-    final bin = VietQr.binOf(bankCode);
-    final account = '${j['accountNumber'] ?? ''}';
-    final content = j['transferContent'] as String? ?? orderCode;
     return PaymentSession(
       orderId: orderCode,
       orderCode: orderCode,
-      amount: amount,
-      qrContent: bin == null
-          ? ''
-          : VietQr.build(
-              bankBin: bin,
-              accountNumber: account,
-              amount: amount,
-              content: content,
-            ),
+      amount: _int(j['amountVnd']),
+      qrContent: j['qrContent'] as String? ?? '',
       expiresAt: DateTime.parse(j['expiresAt']! as String),
       qrImageUrl: j['qrImageUrl'] as String?,
-      transfer: BankTransfer(
-        bankBin: bin ?? '',
-        bankName: bankCode,
-        accountNumber: account,
-        accountName: j['accountHolder'] as String? ?? '',
-        content: content,
-      ),
+      paymentUrl: j['paymentUrl'] as String?,
     );
   }
 

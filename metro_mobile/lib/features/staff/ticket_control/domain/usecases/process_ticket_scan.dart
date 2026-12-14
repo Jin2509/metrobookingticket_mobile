@@ -43,6 +43,19 @@ class ProcessTicketScan {
     return await code(p.token, mode, stationId);
   }
 
+  /// Thu bù xong (tiền mặt) → check-out lại để cho khách ra. Không qua bộ
+  /// chống trùng vì đây là thao tác chủ động của nhân viên.
+  Future<ScanResult> settleFare(
+    String token,
+    String stationId, {
+    String method = 'CASH',
+  }) => _checkOut(
+    token,
+    stationId,
+    'FARE-$token-${_random.nextInt(1 << 32)}',
+    fareAdjustmentMethod: method,
+  );
+
   /// Token QR hoặc mã vé nhập tay.
   Future<ScanResult?> code(
     String tokenOrCode,

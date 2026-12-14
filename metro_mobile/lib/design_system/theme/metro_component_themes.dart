@@ -4,14 +4,15 @@ import 'package:metro_mobile/design_system/tokens/radius.dart';
 import 'package:metro_mobile/design_system/tokens/spacing.dart';
 import 'package:metro_mobile/design_system/tokens/typography.dart';
 
-/// Chip dạng pill phủ nền, không viền.
+/// Chip dạng pill phủ nền [background], không viền.
 ChipThemeData metroChipTheme(
   MetroColorsExt ext,
   Color foreground,
   Color primary,
-  Color onPrimary,
-) => ChipThemeData(
-  backgroundColor: ext.muted,
+  Color onPrimary, {
+  required Color background,
+}) => ChipThemeData(
+  backgroundColor: background,
   selectedColor: primary,
   side: BorderSide.none,
   shape: const RoundedRectangleBorder(borderRadius: MetroRadius.brPill),

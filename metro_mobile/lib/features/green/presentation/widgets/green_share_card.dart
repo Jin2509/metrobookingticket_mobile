@@ -26,7 +26,7 @@ class GreenShareCard extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [m.sidebar, const Color(0xFF0A5A4A)],
+            colors: [m.sidebar, MetroColors.greenDeep],
           ),
         ),
         child: Padding(

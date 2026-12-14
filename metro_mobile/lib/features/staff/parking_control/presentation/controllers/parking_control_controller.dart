@@ -4,6 +4,7 @@ import 'package:metro_mobile/core/error/failure.dart';
 import 'package:metro_mobile/core/qr/camera_scanner.dart';
 import 'package:metro_mobile/features/staff/parking_control/domain/entities/parking_control_entities.dart';
 import 'package:metro_mobile/features/staff/parking_control/domain/usecases/parking_control_usecases.dart';
+import 'package:metro_mobile/features/staff/scan_history/presentation/controllers/scan_history_providers.dart';
 import 'package:metro_mobile/features/staff/shift/presentation/controllers/shift_providers.dart';
 import 'package:metro_mobile/features/staff/staff_providers.dart';
 import 'package:metro_mobile/features/staff/ticket_control/domain/usecases/dedupe_scan.dart';
@@ -62,7 +63,8 @@ class ParkingControlController extends Notifier<ParkingControlState> {
     }
     ref
       ..invalidate(parkedVehiclesProvider)
-      ..invalidate(lotStatusProvider);
+      ..invalidate(lotStatusProvider)
+      ..invalidate(scanHistoryProvider);
     return true;
   }
 }

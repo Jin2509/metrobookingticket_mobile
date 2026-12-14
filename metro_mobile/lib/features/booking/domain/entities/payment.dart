@@ -22,29 +22,8 @@ enum PaymentStatus {
   };
 }
 
-/// Tài khoản nhận + nội dung chuyển khoản (SePay). SePay nhận biến động
-/// số dư, khớp [content] với đơn rồi gọi webhook backend → đơn SUCCESS.
-@immutable
-class BankTransfer {
-  const BankTransfer({
-    required this.bankBin,
-    required this.bankName,
-    required this.accountNumber,
-    required this.accountName,
-    required this.content,
-  });
-
-  /// Mã BIN NAPAS của ngân hàng, VD `970422` (MB Bank).
-  final String bankBin;
-  final String bankName;
-  final String accountNumber;
-  final String accountName;
-
-  /// Nội dung chuyển khoản bắt buộc, VD `DH80021`.
-  final String content;
-}
-
-/// QR thanh toán có hiệu lực 10 phút (mục 10.2).
+/// Đơn thanh toán có hiệu lực 10 phút (mục 10.2): trang VNPay
+/// ([paymentUrl]) hoặc mã VietQR (SePay).
 @immutable
 class PaymentSession {
   const PaymentSession({
@@ -53,8 +32,8 @@ class PaymentSession {
     required this.amount,
     required this.qrContent,
     required this.expiresAt,
-    this.transfer,
     this.qrImageUrl,
+    this.paymentUrl,
   });
 
   final String orderId;
@@ -68,8 +47,11 @@ class PaymentSession {
   /// Ảnh QR do SePay vẽ; dùng khi app không tự dựng được [qrContent].
   final String? qrImageUrl;
 
-  /// Thông tin để chuyển khoản tay khi không quét được (cùng máy).
-  final BankTransfer? transfer;
+  /// Link trang thanh toán VNPay (đã ký); có thì mở trình duyệt thay vì
+  /// hiện QR. Null khi đơn không còn chờ.
+  final String? paymentUrl;
+
+  bool get isVnpay => paymentUrl != null && paymentUrl!.isNotEmpty;
 }
 
 /// Kết quả bấm "Thanh toán": hiện QR chờ chuyển khoản, hoặc vé đã được cấp

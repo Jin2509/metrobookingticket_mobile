@@ -35,7 +35,7 @@ class LoginLayout extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [m.sidebar, const Color(0xFF0A3A47)],
+                      colors: [m.sidebar, MetroColors.brandDeep],
                     ),
                   ),
                 ),

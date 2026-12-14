@@ -60,7 +60,7 @@ class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
               children: [
                 TextSpan(
                   text: maskEmail(widget.login.email),
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ],
             ),

@@ -48,3 +48,6 @@ app.*.map.json
 .widget_preview/
 
 design-prototype.md
+
+# Ảnh lỗi do golden test sinh ra
+test/app/failures/

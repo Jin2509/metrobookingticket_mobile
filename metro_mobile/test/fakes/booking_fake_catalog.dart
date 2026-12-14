@@ -47,20 +47,9 @@ abstract final class BookingFakeCatalog {
   static const tierLabel = 'Cây xanh · 635 CPoint (-5%)';
   static const tierPercent = 5;
 
-  /// Tài khoản nhận demo (không phải tài khoản thật, không chuyển tiền).
-  static const bank = {
-    'bin': '970422',
-    'name': 'MB Bank',
-    'accountNumber': 'VQRDEMO0001',
-    'accountName': 'METRO HCMC DEMO',
-  };
-
-  /// Các trường ngân hàng đúng shape `PaymentInstruction` của BE
-  /// (`bank` là mã ngân hàng dạng chuỗi, không phải object).
+  /// Phần QR của `PaymentInstruction` của BE (chuỗi demo, không chuyển tiền).
   static final paymentInstruction = <String, Object?>{
-    'bank': 'MBBank',
-    'accountNumber': bank['accountNumber'],
-    'accountHolder': bank['accountName'],
+    'qrContent': 'METROPAY|DEMO',
   };
 
   static TicketType type(String code) =>

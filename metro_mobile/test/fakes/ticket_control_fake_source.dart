@@ -29,6 +29,7 @@ class TicketControlFakeSource implements TicketControlRepository {
     required String qrTokenOrCode,
     required String stationId,
     required String idempotencyKey,
+    String? fareAdjustmentMethod,
   }) => _run(qrTokenOrCode, stationId, idempotencyKey, ScanMode.exit);
 
   Future<ScanResult> _run(

@@ -79,7 +79,7 @@ class _Texts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final weight = stop.highlighted ? FontWeight.w700 : FontWeight.w500;
+    final weight = stop.highlighted ? FontWeight.w800 : FontWeight.w700;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
